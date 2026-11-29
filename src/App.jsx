@@ -18,7 +18,11 @@ const seen = () => { try { return sessionStorage.getItem("preloaded") === "1"; }
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
-  const [loading, setLoading] = useState(() => path === "/" && !seen() && !reduced());
+  const [loading, setLoading] = useState(() => {
+    const show = path === "/" && !seen() && !reduced();
+    if (show) document.documentElement.classList.add("loading"); // set before children read it
+    return show;
+  });
   const [wipe, setWipe] = useState("idle"); // idle | in | out
 
   useEffect(() => {

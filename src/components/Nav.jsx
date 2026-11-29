@@ -56,7 +56,7 @@ export default function Nav() {
   }, [home, path]);
 
   return (
-    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""} ${home && top ? "nav--cover" : ""}`}>
+    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""}`}>
       <div className="wrap nav__inner">
         <Link to="/" className="nav__logo" data-cursor="Home" onClick={() => home && window.scrollTo({ top: 0, behavior: "smooth" })}>
           <Logo className="nav__mark" title="" />

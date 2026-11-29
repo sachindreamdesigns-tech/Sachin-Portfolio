@@ -1,16 +1,20 @@
-import React from "react";
+import React, { useId } from "react";
 
-// Sachin's mark: three stacked layers. Two wireframes behind, one solid in front with an S cut out.
-// Design becoming a built product. It draws itself in, and the layers fan out on hover.
-export default function Logo({ className = "", show = true, title = "Sachin M" }) {
+// Sachin's mark: a geometric S with a diagonal cut through its spine and two corner flags.
+// data-state: "hidden" (nothing) → "draw" (thin outline draws in) → "final" (bold, cut, flags).
+export default function Logo({ className = "", state = "final", title = "Sachin M" }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg className={`logo ${show ? "is-in" : ""} ${className}`} viewBox="0 0 64 64" role="img" aria-label={title}>
-      <rect className="l1 draw" x="4" y="4" width="38" height="38" rx="9" pathLength="1" />
-      <rect className="l2 draw" x="12" y="12" width="38" height="38" rx="9" pathLength="1" />
-      <g className="l3">
-        <rect x="20" y="20" width="40" height="40" rx="9" />
-        <path className="s" d="M48 32 C48 26 32 26 32 34 C32 42 48 38 48 46 C48 54 32 54 32 48" />
-      </g>
+    <svg className={`logo ${className}`} data-state={state} viewBox="0 0 100 100" role={title ? "img" : "presentation"} aria-label={title || undefined} aria-hidden={title ? undefined : true}>
+      <defs>
+        <mask id={`cut${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#fff" />
+          <line className="cut" x1="22" y1="30" x2="78" y2="70" stroke="#000" />
+        </mask>
+      </defs>
+      <path className="s" mask={`url(#cut${id})`} pathLength="1" d="M80 26 H46 A12 12 0 0 0 46 50 H54 A12 12 0 0 1 54 74 H20" />
+      <path className="flag" d="M80 19 H93 L80 32 Z" />
+      <path className="flag" d="M20 81 H7 L20 68 Z" />
     </svg>
   );
 }

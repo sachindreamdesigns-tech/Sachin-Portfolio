@@ -1,51 +1,52 @@
 import React, { useEffect, useRef, useState } from "react";
-import { reduced } from "./motion.jsx";
+import Logo from "./Logo.jsx";
 
-const ease = (t) => 1 - Math.pow(1 - t, 3);
-const pad = (n, l = 2) => String(n).padStart(l, "0");
-
-// Counts to 100 with a film-style timecode. Any key or click skips it.
+// Opening sequence: the S draws itself as a thin outline, fills in solid,
+// then flies to the corner of the nav. Any key or click skips ahead.
 export default function Preloader({ onDone }) {
-  const [n, setN] = useState(0);
-  const [ms, setMs] = useState(0);
+  const [state, setState] = useState("hidden");
   const [out, setOut] = useState(false);
-  const done = useRef(false);
+  const wrap = useRef(null);
+  const flown = useRef(false);
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("loading");
-    const t0 = performance.now(), dur = 2000;
-    let raf;
-    const finish = () => {
-      if (done.current) return;
-      done.current = true;
-      setN(100); setOut(true);
-      setTimeout(() => { root.classList.remove("loading"); onDone(); }, 950);
+    const timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+    const fly = () => {
+      if (flown.current) return;
+      flown.current = true;
+      timers.forEach(clearTimeout);
+      setState("final");
+      const target = document.querySelector(".nav__logo .logo")?.getBoundingClientRect();
+      const from = wrap.current.getBoundingClientRect();
+      const done = () => { root.classList.remove("loading"); onDone(); };
+      if (!target) return setTimeout(done, 400);
+      setOut(true); // overlay background fades while the mark travels
+      const dx = target.left + target.width / 2 - (from.left + from.width / 2);
+      const dy = target.top + target.height / 2 - (from.top + from.height / 2);
+      const k = target.width / from.width;
+      const a = wrap.current.animate(
+        [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
+        { duration: 1000, delay: 250, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" }
+      );
+      a.onfinish = done;
     };
-    const tick = (now) => {
-      const k = Math.min((now - t0) / dur, 1);
-      setN(Math.round(ease(k) * 100)); setMs(now - t0);
-      if (k < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 250);
-    };
-    raf = requestAnimationFrame(tick);
-    window.addEventListener("keydown", finish);
-    window.addEventListener("pointerdown", finish);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", finish); window.removeEventListener("pointerdown", finish); root.classList.remove("loading"); };
+
+    at(350, () => setState("draw"));    // thin line draws
+    at(2000, () => setState("final"));  // swells into the solid mark
+    at(3300, fly);                      // settles into the nav
+    window.addEventListener("keydown", fly);
+    window.addEventListener("pointerdown", fly);
+    return () => { timers.forEach(clearTimeout); window.removeEventListener("keydown", fly); window.removeEventListener("pointerdown", fly); root.classList.remove("loading"); };
   }, []);
 
-  const f = Math.floor((ms / 1000) * 24) % 24;
-  const s = Math.floor(ms / 1000);
   return (
-    <div className={`pre ${out ? "is-out" : ""}`} style={{ "--n": n / 100 }} role="status" aria-label={`Loading ${n}%`}>
-      <div className="pre__top"><span>SACHIN M</span><span>00:00:{pad(s)}:{pad(f)}</span></div>
-      <svg className="pre__art" viewBox="0 0 200 140" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <rect key={i} x={30 + i * 14} y={20 + i * 14} width="110" height="70" rx="8" pathLength="1" style={{ "--d": i }} />
-        ))}
-      </svg>
-      <div className="pre__count"><b>{pad(n, 3)}</b><span>%</span></div>
-      <div className="pre__bar"><i /></div>
-      <div className="pre__bot"><span>Press any key to skip</span><span>Product designer &amp; developer</span></div>
+    <div className={`pre ${out ? "is-out" : ""}`} role="status" aria-label="Loading">
+      <div ref={wrap} className="pre__logo"><Logo state={state} title="" /></div>
+      <p className="pre__skip">Press any key to skip</p>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "../router.jsx";
 import Scene from "./Scene.jsx";
-import Logo from "./Logo.jsx";
 import { HeroTitle, Magnetic, reduced } from "./motion.jsx";
 import { profile, hero, about } from "../data.js";
 
@@ -17,12 +16,10 @@ const STEPS = [
   { mode: "BUILD", title: about.values[1].title, body: about.values[1].body },
   { mode: "SHIP", title: about.values[2].title, body: about.values[2].body },
 ];
-const RING = "Product designer & developer · Bengaluru · ";
 
 // Opens on your name and logo. Scrolling brings in the headline, then the pinned 3D story.
 export default function Story() {
   const ref = useRef(null);
-  const coverRef = useRef(null);
   const p = useRef(0);
   const hud = useRef(null);
   const [stage, setStage] = useState(-2); // -2 cover, -1 headline, 0..3 steps
@@ -53,19 +50,6 @@ export default function Story() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, [still]);
 
-  // The logo drifts a little toward the cursor.
-  useEffect(() => {
-    if (still || !window.matchMedia("(pointer: fine)").matches) return;
-    const move = (e) => {
-      const el = coverRef.current;
-      if (!el) return;
-      el.style.setProperty("--mx", ((e.clientX / window.innerWidth - 0.5) * 2).toFixed(3));
-      el.style.setProperty("--my", ((e.clientY / window.innerHeight - 0.5) * 2).toFixed(3));
-    };
-    window.addEventListener("pointermove", move);
-    return () => window.removeEventListener("pointermove", move);
-  }, [still]);
-
   const jump = (i) => {
     const r = ref.current;
     const top = window.scrollY + r.getBoundingClientRect().top;
@@ -82,14 +66,7 @@ export default function Story() {
         <Scene progress={p} onFrame={onFrame} still={still} />
 
         {/* 1 · name and logo */}
-        <div ref={coverRef} className={`cover ${onCover ? "" : "is-gone"}`} aria-hidden={!onCover && !still}>
-          <div className="cover__logo">
-            <svg className="cover__ring" viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" /></defs>
-              <text><textPath href="#ring" textLength="533" lengthAdjust="spacing">{RING}</textPath></text>
-            </svg>
-            <Logo show={still || (ready && onCover)} />
-          </div>
+        <div className={`cover ${onCover ? "" : "is-gone"}`} aria-hidden={!onCover && !still}>
           <HeroTitle lines={["Sachin M"]} show={still || (ready && onCover)} className="cover__name" />
           <p className="cover__role label">{profile.title}</p>
         </div>
