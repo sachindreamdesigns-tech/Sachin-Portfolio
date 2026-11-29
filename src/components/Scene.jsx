@@ -98,6 +98,7 @@ export default function Scene({ progress, onFrame, still = false }) {
       dp += (progress.current - dp) * 0.08;
       ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05;
       const p = still ? 0.62 : dp;
+      const lead = still ? 1 : ease(clamp((p - 0.03) / 0.1)); // cover → story: scene slides right and brightens
 
       const spread = ease(clamp((p - 0.12) / 0.3)) * (1 - 0.8 * ease(clamp((p - 0.8) / 0.18)));
       const fillA = ease(clamp((p - 0.3) / 0.3));
@@ -107,7 +108,7 @@ export default function Scene({ progress, onFrame, still = false }) {
       const pitch = -0.32 + ptr.y * 0.18 + p * 0.12;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const D = 9.5, F = Math.min(W, H * 1.35) * (W > 800 ? 0.95 : 1.05);
-      const cx0 = W * (W > 800 ? 0.64 : 0.5), cy0 = H * (W > 800 ? 0.5 : 0.25);
+      const cx0 = W * (W > 800 ? 0.5 + 0.14 * lead : 0.5), cy0 = H * (W > 800 ? 0.5 : 0.25);
 
       const proj = (x, y, z) => {
         const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
@@ -117,6 +118,7 @@ export default function Scene({ progress, onFrame, still = false }) {
       };
 
       ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = 0.3 + 0.7 * lead;
 
       // floor grid
       ctx.lineWidth = 1;

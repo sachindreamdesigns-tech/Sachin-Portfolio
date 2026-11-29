@@ -26,6 +26,7 @@ export default function Nav() {
   const home = path === "/";
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [top, setTop] = useState(true);
   const [active, setActive] = useState("");
   const [theme, toggleTheme] = useTheme();
 
@@ -34,7 +35,7 @@ export default function Nav() {
     let last = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      setSolid(y > 24);
+      setSolid(y > 24); setTop(y < 70);
       if (Math.abs(y - last) > 8) { setHidden(y > last && y > 240); last = y; }
     };
     on();
@@ -54,10 +55,11 @@ export default function Nav() {
   }, [home, path]);
 
   return (
-    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""}`}>
+    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""} ${home && top ? "nav--cover" : ""}`}>
       <div className="wrap nav__inner">
         <Link to="/" className="nav__logo" data-cursor="Home" onClick={() => home && window.scrollTo({ top: 0, behavior: "smooth" })}>
-          Sachin<span>.</span>
+          <img className="nav__avatar" src="/doodles/avatar-designer.webp" alt="" aria-hidden="true" />
+          <b>Sachin<span>.</span></b>
         </Link>
         <nav className="nav__links" aria-label="Main">
           {links.map((l) => (

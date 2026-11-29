@@ -95,7 +95,7 @@ export function ScrollText({ text, className = "" }) {
 }
 
 // Headline that slides in word by word, then lifts letters near the cursor.
-export function HeroTitle({ lines }) {
+export function HeroTitle({ lines, show = true, className = "" }) {
   const ref = useRef(null);
   useEffect(() => {
     const root = ref.current;
@@ -119,7 +119,7 @@ export function HeroTitle({ lines }) {
   }, []);
   let n = 0;
   return (
-    <h1 className="hero__title" ref={ref} aria-label={lines.join(" ")}>
+    <h1 className={`hero__title ${className} ${show ? "is-in" : ""}`} ref={ref} aria-label={lines.join(" ")}>
       {lines.map((line, li) => (
         <span className="hero__line" key={li} aria-hidden="true">
           {line.split(" ").map((word, wi) => (
