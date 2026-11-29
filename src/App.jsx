@@ -1,29 +1,54 @@
-import React, { useEffect } from "react";
-import { usePath, navigate } from "./router.jsx";
+import React, { useEffect, useState } from "react";
+import { usePath } from "./router.jsx";
 import Nav from "./components/Nav.jsx";
-import { Cursor } from "./components/motion.jsx";
+import Hud from "./components/Hud.jsx";
+import Preloader from "./components/Preloader.jsx";
+import { Cursor, reduced } from "./components/motion.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 
 // Old links keep working and land on the matching section of the home page.
 const redirects = {
   "/about": "/#about", "/experience": "/#experience", "/education": "/#experience",
-  "/projects": "/#work", "/contact": "/#contact", "/lab": "/", "/builder": "/",
+  "/projects": "/#work", "/contact": "/#contact", "/lab": "/#lab", "/builder": "/",
 };
+
+const seen = () => { try { return sessionStorage.getItem("preloaded") === "1"; } catch { return true; } };
 
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
+  const [loading, setLoading] = useState(() => path === "/" && !seen() && !reduced());
+  const [wipe, setWipe] = useState("idle"); // idle | in | out
 
-  useEffect(() => { if (target) { window.history.replaceState({}, "", target); window.dispatchEvent(new PopStateEvent("popstate")); const h = target.split("#")[1]; if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView(), 60); } }, [target]);
+  useEffect(() => {
+    if (!target) return;
+    window.history.replaceState({}, "", target);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    const h = target.split("#")[1];
+    if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView(), 80);
+  }, [target]);
+
+  // A panel wipes across the screen between pages.
+  useEffect(() => {
+    window.__routeTransition = (go) => {
+      if (reduced()) return go();
+      setWipe("in");
+      setTimeout(() => { go(); setWipe("out"); setTimeout(() => setWipe("idle"), 750); }, 650);
+    };
+    return () => { delete window.__routeTransition; };
+  }, []);
 
   const page = path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />;
   return (
     <>
+      {loading && <Preloader onDone={() => { try { sessionStorage.setItem("preloaded", "1"); } catch {} setLoading(false); }} />}
       <a href="#main" className="skip">Skip to content</a>
       <Cursor />
       <Nav />
+      <Hud />
       <main id="main" key={path} className="page">{page}</main>
+      <div className={`wipe wipe--${wipe}`} aria-hidden="true"><span>Sachin<i>.</i></span></div>
     </>
   );
 }

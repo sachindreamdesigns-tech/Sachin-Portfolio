@@ -11,15 +11,19 @@ function scrollToHash(hash, tries = 12) {
 export function navigate(to) {
   const [p, hash] = to.split("#");
   const pathname = p || "/";
-  if (pathname !== window.location.pathname) {
+  const change = pathname !== window.location.pathname;
+  const go = () => {
     window.history.pushState({}, "", to);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    if (!hash) window.scrollTo(0, 0);
-  } else {
-    window.history.pushState({}, "", to);
-  }
-  if (hash) scrollToHash(hash);
-  else if (pathname === window.location.pathname) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (change) {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      if (!hash) window.scrollTo(0, 0);
+    }
+    if (hash) scrollToHash(hash);
+    else if (!change) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  // App registers a page-wipe; it calls go() once the screen is covered.
+  if (change && window.__routeTransition) window.__routeTransition(go);
+  else go();
 }
 
 export function usePath() {

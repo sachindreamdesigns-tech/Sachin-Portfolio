@@ -4,6 +4,7 @@ import { Link, usePath } from "../router.jsx";
 
 const links = [
   { label: "Work", id: "work" },
+  { label: "Lab", id: "lab" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Contact", id: "contact" },
@@ -60,7 +61,7 @@ export default function Nav() {
         </Link>
         <nav className="nav__links" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "is-active" : ""}>{l.label}</Link>
+            <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "is-active" : ""}>{l.label}<sup>{String(links.indexOf(l) + 1).padStart(2, "0")}</sup></Link>
           ))}
           <button type="button" className="nav__theme" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             {theme === "dark" ? <FiSun /> : <FiMoon />}

@@ -179,3 +179,34 @@ export function Cursor() {
     </>
   );
 }
+
+// Click-to-copy with a clear "COPIED" confirmation.
+export function CopyButton({ text, children }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch {} t.remove();
+    }
+    setDone(true); setTimeout(() => setDone(false), 1800);
+  };
+  return (
+    <button type="button" className={`copy ${done ? "is-done" : ""}`} onClick={copy} data-cursor={done ? "Copied" : "Copy"}>
+      <span className="copy__text">{children}</span>
+      <span className="copy__tag" aria-live="polite">{done ? "Copied ✓" : "Click to copy"}</span>
+    </button>
+  );
+}
+
+// An endless strip of words. Slows to a stop on hover.
+export function Marquee({ items }) {
+  const row = [...items, ...items];
+  return (
+    <div className="marquee" aria-label={items.join(", ")}>
+      <div className="marquee__track" aria-hidden="true">
+        {row.map((t, i) => <span key={i}>{t}<i>✦</i></span>)}
+      </div>
+    </div>
+  );
+}
