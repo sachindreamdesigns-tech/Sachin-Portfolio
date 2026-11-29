@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "../router.jsx";
 import Scene from "./Scene.jsx";
+import Logo from "./Logo.jsx";
 import { HeroTitle, Magnetic, reduced } from "./motion.jsx";
 import { profile, hero, about } from "../data.js";
 
@@ -87,7 +88,7 @@ export default function Story() {
               <defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" /></defs>
               <text><textPath href="#ring" textLength="533" lengthAdjust="spacing">{RING}</textPath></text>
             </svg>
-            <img src="/doodles/avatar-designer.webp" alt="Sachin M" />
+            <Logo show={still || (ready && onCover)} />
           </div>
           <HeroTitle lines={["Sachin M"]} show={still || (ready && onCover)} className="cover__name" />
           <p className="cover__role label">{profile.title}</p>

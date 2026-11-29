@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { Link, usePath } from "../router.jsx";
+import Logo from "./Logo.jsx";
 
 const links = [
   { label: "Work", id: "work" },
@@ -58,7 +59,7 @@ export default function Nav() {
     <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""} ${home && top ? "nav--cover" : ""}`}>
       <div className="wrap nav__inner">
         <Link to="/" className="nav__logo" data-cursor="Home" onClick={() => home && window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <img className="nav__avatar" src="/doodles/avatar-designer.webp" alt="" aria-hidden="true" />
+          <Logo className="nav__mark" title="" />
           <b>Sachin<span>.</span></b>
         </Link>
         <nav className="nav__links" aria-label="Main">
