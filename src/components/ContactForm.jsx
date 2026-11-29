@@ -25,37 +25,21 @@ export default function ContactForm() {
   };
 
   if (status === "sent") {
-    return <div className="form-note form-note--ok">Thanks! Your message is on its way. I usually reply within a day.</div>;
+    return <p className="form-ok">Thank you. Your message is on its way, and I usually reply within a day.</p>;
   }
 
   return (
-    <form className="contact-form" onSubmit={submit}>
-      <div className="field-row">
-        <label className="field">
-          <span>Name</span>
-          <input name="name" required autoComplete="name" />
-        </label>
-        <label className="field">
-          <span>Email</span>
-          <input name="email" type="email" required autoComplete="email" />
-        </label>
-      </div>
-      <label className="field">
-        <span>Company or role (optional)</span>
-        <input name="company" autoComplete="organization" />
-      </label>
-      <label className="field">
-        <span>Message</span>
-        <textarea name="message" rows="5" required />
-      </label>
+    <form className="form" onSubmit={submit}>
+      <label className="field"><input name="name" placeholder=" " required autoComplete="name" /><span>Your name</span></label>
+      <label className="field"><input name="email" type="email" placeholder=" " required autoComplete="email" /><span>Your email</span></label>
+      <label className="field"><input name="company" placeholder=" " autoComplete="organization" /><span>Company or role (optional)</span></label>
+      <label className="field"><textarea name="message" rows="4" placeholder=" " required /><span>Tell me about it</span></label>
       <input className="hp" name="company_website" tabIndex="-1" autoComplete="off" aria-hidden="true" />
-      <button className="btn btn--primary" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message"}
+      <button className="btn" disabled={status === "sending"} data-cursor="Send">
+        {status === "sending" ? "Sending…" : "Send message"} <i aria-hidden="true">→</i>
       </button>
       {status === "error" && (
-        <p className="form-note form-note--err">
-          That didn't go through. Email me directly at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-        </p>
+        <p className="form-err">That didn't go through. Email me directly at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
       )}
     </form>
   );

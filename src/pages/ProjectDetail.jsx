@@ -1,8 +1,31 @@
-import React from "react";
-import Layout, { usePageTitle } from "../components/Layout.jsx";
-import ProjectCard, { ProjectImage } from "../components/ProjectCard.jsx";
+import React, { useEffect, useRef } from "react";
 import { Link } from "../router.jsx";
+import ProjectImage from "../components/ProjectImage.jsx";
+import { Reveal, reduced } from "../components/motion.jsx";
+import { usePageTitle } from "./Home.jsx";
 import { projects } from "../data.js";
+
+// The cover image drifts slightly as you scroll.
+function Parallax({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    let raf;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        el.style.setProperty("--py", `${p * -40}px`);
+      });
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
+  }, []);
+  return <div ref={ref} className="shot">{children}</div>;
+}
 
 export default function ProjectDetail({ slug }) {
   const idx = projects.findIndex((p) => p.slug === slug);
@@ -11,63 +34,48 @@ export default function ProjectDetail({ slug }) {
 
   if (!p) {
     return (
-      <Layout>
-        <section className="container page-head">
-          <h1>That project doesn't exist.</h1>
-          <Link to="/projects" className="btn btn--primary">View all projects</Link>
-        </section>
-      </Layout>
+      <section className="wrap case">
+        <h1 className="case__title">That project doesn't exist.</h1>
+        <Link to="/#work" className="btn">Back to work <i aria-hidden="true">→</i></Link>
+      </section>
     );
   }
-
-  const related = [1, 2].map((n) => projects[(idx + n) % projects.length]);
+  const next = projects[(idx + 1) % projects.length];
 
   return (
-    <Layout>
-      <article className="case container">
-        <Link to="/projects" className="back">← All projects</Link>
-        <p className="eyebrow">{p.industry}</p>
+    <>
+      <article className="wrap case">
+        <Link to="/#work" className="back" data-cursor="Back">← Work</Link>
+        <p className="label case__eyebrow">{p.industry} · {p.year}</p>
         <h1 className="case__title">{p.title}</h1>
         <p className="case__lead">{p.summary}</p>
 
-        <dl className="case__facts">
-          <div><dt>Industry</dt><dd>{p.industry}</dd></div>
+        <dl className="facts">
           <div><dt>Client</dt><dd>{p.client}</dd></div>
-          <div><dt>Service</dt><dd>{p.service}</dd></div>
+          <div><dt>Role</dt><dd>{p.service}</dd></div>
           <div><dt>Year</dt><dd>{p.year}</dd></div>
-          {p.metric && <div><dt>Impact</dt><dd className="case__metric">{p.metric.value} {p.metric.label}</dd></div>}
+          {p.metric && <div><dt>Impact</dt><dd>{p.metric.value} {p.metric.label}</dd></div>}
         </dl>
-      </article>
 
-      <div className="container case__hero">
-        <ProjectImage src={p.images[0]} alt={p.title} size={2048} className="case__img" />
-      </div>
-      {p.note && <p className="container case__note">{p.note}</p>}
+        {p.images[0] && <Parallax><ProjectImage src={p.images[0]} alt={p.title} size={2048} className="shot__img" /></Parallax>}
+        {p.note && <p className="case__note">{p.note}</p>}
 
-      <article className="case container">
         {p.sections.map((s) => (
-          <section key={s.heading} className="case__section">
-            <h2>{s.heading}</h2>
+          <Reveal key={s.heading} className="block">
+            <h2 className="label">{s.heading}</h2>
             <p>{s.body}</p>
-          </section>
+          </Reveal>
+        ))}
+
+        {p.images.slice(1).map((img, i) => (
+          <Parallax key={img}><ProjectImage src={img} alt={`${p.title} screen ${i + 2}`} size={2048} className="shot__img" /></Parallax>
         ))}
       </article>
 
-      {p.images.slice(1).map((img, i) => (
-        <div key={img} className="container case__hero">
-          <ProjectImage src={img} alt={`${p.title} screen ${i + 2}`} size={2048} className="case__img" />
-        </div>
-      ))}
-
-      <section className="section container">
-        <div className="section__head section__head--row">
-          <h2>Related projects</h2>
-          <Link to="/projects" className="text-link">View all projects →</Link>
-        </div>
-        <div className="work-grid">
-          {related.map((r) => <ProjectCard key={r.slug} p={r} />)}
-        </div>
-      </section>
-    </Layout>
+      <Link to={`/projects/${next.slug}`} className="next" data-cursor="Next">
+        <span className="label">Next project</span>
+        <span className="next__t">{next.title} <i aria-hidden="true">→</i></span>
+      </Link>
+    </>
   );
 }

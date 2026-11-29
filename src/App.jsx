@@ -1,68 +1,29 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { usePath, navigate } from "./router.jsx";
-import { counterpart } from "./flipMap.js";
+import Nav from "./components/Nav.jsx";
+import { Cursor } from "./components/motion.jsx";
 import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
-import Projects from "./pages/Projects.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
-import Experience from "./pages/Experience.jsx";
-import Education from "./pages/Education.jsx";
-import Contact from "./pages/Contact.jsx";
-import Lab from "./pages/Lab.jsx";
-import CoinFlip from "./components/CoinFlip.jsx";
-import FlipButton from "./components/FlipButton.jsx";
-import { useScrollReveal, ScrollProgress } from "./components/motion.jsx";
 
-// The builder side only downloads when someone flips, so recruiters get a fast first page.
-const loadBuilder = () => import("./builder/BuilderApp.jsx");
-const BuilderApp = lazy(loadBuilder);
+// Old links keep working and land on the matching section of the home page.
+const redirects = {
+  "/about": "/#about", "/experience": "/#experience", "/education": "/#experience",
+  "/projects": "/#work", "/contact": "/#contact", "/lab": "/", "/builder": "/",
+};
 
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
-  const onBuilder = path.startsWith("/builder");
-  const [flip, setFlip] = useState(null);
-  useScrollReveal();
+  const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
 
-  // Old links like /work/finance still work
-  useEffect(() => {
-    if (path.startsWith("/work/")) navigate(path.replace("/work/", "/projects/"));
-  }, [path]);
+  useEffect(() => { if (target) { window.history.replaceState({}, "", target); window.dispatchEvent(new PopStateEvent("popstate")); const h = target.split("#")[1]; if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView(), 60); } }, [target]);
 
-  const startFlip = () => {
-    // On the two home pages, the hero itself performs the transformation.
-    if (path === "/" || path === "/builder") return window.dispatchEvent(new Event("hero-flip"));
-    const target = counterpart(path);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return navigate(target);
-    if (!onBuilder) loadBuilder(); // warm up while the coin spins
-    setFlip({ from: onBuilder ? "builder" : "designer", to: onBuilder ? "designer" : "builder", target });
-  };
-
-  let page;
-  if (onBuilder) page = <BuilderApp path={path} />;
-  else if (path === "/about") page = <About />;
-  else if (path === "/projects") page = <Projects />;
-  else if (path.startsWith("/projects/")) page = <ProjectDetail slug={path.split("/")[2]} />;
-  else if (path === "/experience") page = <Experience />;
-  else if (path === "/education") page = <Education />;
-  else if (path === "/lab") page = <Lab />;
-  else if (path === "/contact") page = <Contact />;
-  else page = <Home />;
-
+  const page = path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />;
   return (
-    <div className={onBuilder ? "side-builder" : "side-designer"}>
-      <ScrollProgress />
-      <Suspense fallback={<div className="loading" />}>
-        <div key={path} className="page-enter">{page}</div>
-      </Suspense>
-      <FlipButton onBuilder={onBuilder} onClick={startFlip} />
-      {flip && (
-        <CoinFlip
-          from={flip.from}
-          to={flip.to}
-          onLanded={() => navigate(flip.target)}
-          onDone={() => setFlip(null)}
-        />
-      )}
-    </div>
+    <>
+      <a href="#main" className="skip">Skip to content</a>
+      <Cursor />
+      <Nav />
+      <main id="main" key={path} className="page">{page}</main>
+    </>
   );
 }

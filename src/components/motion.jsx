@@ -1,50 +1,26 @@
 import React, { useEffect, useRef, useState } from "react";
 
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const finePointer = () => window.matchMedia("(pointer: fine)").matches;
 
-// Elements that fade/slide in as you scroll. Add a selector here to animate more things.
-const REVEAL = [
-  ".section__head", ".work-card", ".stat", ".timeline__item", ".value", ".skill-card", ".tools",
-  ".edu__card", ".cert", ".case__section", ".case__hero", ".mini-exp", ".split > div:first-child",
-  ".about__photo", ".about__text", ".contact__item", ".contact__form-card", ".cta-band", ".page-head",
-  ".loud__card", ".loud__stat", ".journey__item", ".principle", ".stack-card", ".lab-box", ".lab-title",
-  ".gh__repo", ".gh__empty", ".d2c__panel", ".loud__section > h2", ".loud__row", ".flow li",
-  ".loud__talk", ".loud__footer-cta", ".devcase__facts", ".devcase__section", ".loud-contact__info", ".loud-contact__form",
-].join(",");
-
-// Watches the page for new content (route changes, lazy pages) and reveals it on scroll.
-export function useScrollReveal() {
+// Fades and lifts its children in the first time they scroll into view.
+export function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
   useEffect(() => {
-    if (reduced() || !("IntersectionObserver" in window)) return;
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        io.unobserve(el);
-        el.classList.add("is-in");
-        // Hand control back to the element's own hover transitions once revealed.
-        const delay = parseFloat(getComputedStyle(el).getPropertyValue("--i") || 0) * 80;
-        setTimeout(() => el.classList.remove("reveal", "is-in"), 900 + delay);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-
-    let t;
-    const scan = () => {
-      document.querySelectorAll(REVEAL).forEach((el) => {
-        if (el.dataset.rv) return;
-        el.dataset.rv = "1";
-        const siblings = el.parentElement ? [...el.parentElement.children] : [];
-        el.style.setProperty("--i", Math.min(siblings.indexOf(el), 6));
-        el.classList.add("reveal");
-        io.observe(el);
-      });
-    };
-    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 30); });
-    mo.observe(document.getElementById("root"), { childList: true, subtree: true });
-    scan();
-    return () => { mo.disconnect(); io.disconnect(); clearTimeout(t); };
+    const el = ref.current;
+    if (!el || reduced() || !("IntersectionObserver" in window)) return setOn(true);
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setOn(true); io.disconnect(); }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+  return (
+    <Tag ref={ref} className={`rv ${on ? "in" : ""} ${className}`} style={{ "--d": `${delay}ms` }} {...rest}>
+      {children}
+    </Tag>
+  );
 }
 
 // "20+" counts up from 0 when it scrolls into view.
@@ -53,41 +29,153 @@ export function CountUp({ value }) {
   const target = m ? parseInt(m[2], 10) : 0;
   const [n, setN] = useState(reduced() || !m ? target : 0);
   const ref = useRef(null);
-
   useEffect(() => {
     if (!m || reduced()) return;
-    const el = ref.current;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      const start = performance.now(), dur = 1100;
+      const start = performance.now(), dur = 1200;
       const tick = (now) => {
         const p = Math.min((now - start) / dur, 1);
-        setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        setN(Math.round(target * (1 - Math.pow(1 - p, 4))));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    io.observe(el);
+    }, { threshold: 0.5 });
+    io.observe(ref.current);
     return () => io.disconnect();
   }, [target]);
-
   if (!m) return <>{value}</>;
   return <span ref={ref}>{m[1]}{n}{m[3]}</span>;
 }
 
-// Thin bar at the top showing how far down the page you are.
-export function ScrollProgress() {
+// Pulls its child gently toward the cursor when it gets close.
+export function Magnetic({ children, strength = 0.3, className = "" }) {
   const ref = useRef(null);
   useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (ref.current) ref.current.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
+    const el = ref.current;
+    if (!el || reduced() || !finePointer()) return;
+    let on = false;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const reach = Math.max(r.width, r.height) / 2 + 70;
+      if (Math.hypot(dx, dy) < reach) { on = true; el.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`; }
+      else if (on) { on = false; el.style.transform = ""; }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, [strength]);
+  return <span ref={ref} className={`magnetic ${className}`}>{children}</span>;
+}
+
+// A paragraph whose words light up one by one as you scroll through it.
+export function ScrollText({ text, className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const spans = el.querySelectorAll("span");
+    if (reduced()) { spans.forEach((s) => (s.style.opacity = 1)); return; }
+    let raf;
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.82 - r.top) / (r.height + vh * 0.25)));
+      const n = p * spans.length;
+      spans.forEach((s, i) => { s.style.opacity = 0.2 + 0.8 * Math.min(1, Math.max(0, n - i)); });
+    };
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, [text]);
+  return <p ref={ref} className={className}>{text.split(" ").map((w, i) => <span key={i}>{w} </span>)}</p>;
+}
+
+// Headline that slides in word by word, then lifts letters near the cursor.
+export function HeroTitle({ lines }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || reduced() || !finePointer()) return;
+    const chars = [...root.querySelectorAll(".ch")];
+    let raf, mx = -999, my = -999;
+    const tick = () => {
+      raf = 0;
+      for (const c of chars) {
+        const r = c.getBoundingClientRect();
+        const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+        const k = Math.max(0, 1 - d / 170);
+        c.style.setProperty("--k", (k * k).toFixed(3));
+      }
+    };
+    const move = (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(tick); };
+    const leave = () => { mx = my = -999; if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener("pointermove", move);
+    document.addEventListener("pointerleave", leave);
+    return () => { window.removeEventListener("pointermove", move); document.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
   }, []);
-  return <div className="scroll-progress" ref={ref} aria-hidden="true" />;
+  let n = 0;
+  return (
+    <h1 className="hero__title" ref={ref} aria-label={lines.join(" ")}>
+      {lines.map((line, li) => (
+        <span className="hero__line" key={li} aria-hidden="true">
+          {line.split(" ").map((word, wi) => (
+            <React.Fragment key={wi}>
+              <span className="w">
+                <span className="wi" style={{ "--n": n++ }}>
+                  {[...word].map((c, ci) => <span className="ch" key={ci}>{c}</span>)}
+                </span>
+              </span>{" "}
+            </React.Fragment>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+// Small ring that follows the mouse, grows over links and can show a word.
+export function Cursor() {
+  const ring = useRef(null);
+  const dot = useRef(null);
+  const [label, setLabel] = useState("");
+  useEffect(() => {
+    if (!finePointer() || reduced()) return;
+    document.documentElement.classList.add("has-cursor");
+    let x = -100, y = -100, rx = x, ry = y, raf;
+    const move = (e) => {
+      x = e.clientX; y = e.clientY;
+      dot.current.style.transform = `translate(${x}px, ${y}px)`;
+      const t = e.target.closest?.("a, button, summary, [data-cursor]");
+      ring.current.classList.toggle("is-hot", !!t);
+      setLabel(e.target.closest?.("[data-cursor]")?.getAttribute("data-cursor") || "");
+    };
+    const loop = () => {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      ring.current.style.transform = `translate(${rx}px, ${ry}px)`;
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+    const hide = () => ring.current?.classList.add("is-away");
+    const show = () => ring.current?.classList.remove("is-away");
+    window.addEventListener("pointermove", move);
+    document.addEventListener("pointerleave", hide);
+    document.addEventListener("pointerenter", show);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", hide);
+      document.removeEventListener("pointerenter", show);
+      document.documentElement.classList.remove("has-cursor");
+    };
+  }, []);
+  return (
+    <>
+      <div ref={ring} className={`cursor ${label ? "has-label" : ""}`} aria-hidden="true"><span><em>{label}</em></span></div>
+      <div ref={dot} className="cursor-dot" aria-hidden="true" />
+    </>
+  );
 }

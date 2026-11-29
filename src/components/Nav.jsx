@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { Link, usePath } from "../router.jsx";
-import { nav } from "../data.js";
+
+const links = [
+  { label: "Work", id: "work" },
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
+];
 
 function useTheme() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme || "dark");
@@ -16,38 +22,51 @@ function useTheme() {
 
 export default function Nav() {
   const path = usePath();
-  const [scrolled, setScrolled] = useState(false);
+  const home = path === "/";
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [active, setActive] = useState("");
   const [theme, toggleTheme] = useTheme();
-  const isActive = (to) => (to === "/" ? path === "/" : path.startsWith(to));
 
+  // Hide on scroll down, come back on scroll up.
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 20);
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setSolid(y > 24);
+      if (Math.abs(y - last) > 8) { setHidden(y > last && y > 240); last = y; }
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  // Highlight the section you're reading.
+  useEffect(() => {
+    setActive("");
+    if (!home) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach((l) => { const el = document.getElementById(l.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [home, path]);
+
   return (
-    <>
-      <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${path === "/" ? "nav--over" : ""}`}>
-        <div className="container nav__inner">
-          <Link to="/" className="nav__logo">
-            <img className="nav__avatar" src="/doodles/avatar-designer.webp" alt="" aria-hidden="true" />
-            SACHIN<span className="nav__logo-dot">.</span>
-          </Link>
-          <nav className="nav__links" aria-label="Main">
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} className={isActive(n.to) ? "is-active" : ""} aria-current={isActive(n.to) ? "page" : undefined}>{n.label}</Link>
-            ))}
-          </nav>
-          <div className="nav__actions">
-            <button type="button" className="pill pill--light pill--sm" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
-              {theme === "dark" ? <FiSun /> : <FiMoon />} {theme === "dark" ? "Light" : "Dark"}
-            </button>
-            <Link to="/contact" className="pill pill--dark pill--sm nav__talk">Let's talk <span className="nav__talk-dot" aria-hidden="true" /></Link>
-          </div>
-        </div>
-      </header>
-    </>
+    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""}`}>
+      <div className="wrap nav__inner">
+        <Link to="/" className="nav__logo" data-cursor="Home" onClick={() => home && window.scrollTo({ top: 0, behavior: "smooth" })}>
+          Sachin<span>.</span>
+        </Link>
+        <nav className="nav__links" aria-label="Main">
+          {links.map((l) => (
+            <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "is-active" : ""}>{l.label}</Link>
+          ))}
+          <button type="button" className="nav__theme" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+            {theme === "dark" ? <FiSun /> : <FiMoon />}
+          </button>
+        </nav>
+      </div>
+    </header>
   );
 }
