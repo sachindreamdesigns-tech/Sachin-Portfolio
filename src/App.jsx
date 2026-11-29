@@ -13,13 +13,11 @@ const redirects = {
   "/projects": "/#work", "/contact": "/#contact", "/lab": "/#lab", "/builder": "/",
 };
 
-const seen = () => { try { return sessionStorage.getItem("preloaded") === "1"; } catch { return true; } };
-
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
   const [loading, setLoading] = useState(() => {
-    const show = path === "/" && !seen() && !reduced();
+    const show = path === "/"; // plays on every visit to the home page
     if (show) document.documentElement.classList.add("loading"); // set before children read it
     return show;
   });
@@ -46,7 +44,7 @@ export default function App() {
   const page = path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />;
   return (
     <>
-      {loading && <Preloader onDone={() => { try { sessionStorage.setItem("preloaded", "1"); } catch {} setLoading(false); }} />}
+      {loading && <Preloader onDone={() => setLoading(false)} />}
       <a href="#main" className="skip">Skip to content</a>
       <Cursor />
       <Nav />
