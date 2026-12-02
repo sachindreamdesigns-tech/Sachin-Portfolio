@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { FiMoon, FiSun } from "react-icons/fi";
+import { FiMoon, FiSun, FiArrowDown } from "react-icons/fi";
+import { profile } from "../data.js";
 import { Link, usePath } from "../router.jsx";
 import Logo from "./Logo.jsx";
 
 const links = [
-  { label: "Work", id: "work" },
-  { label: "Lab", id: "lab" },
   { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
+  { label: "Work", id: "work" },
+  { label: "Journey", id: "experience" },
+  { label: "Lab", id: "lab" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -25,20 +26,14 @@ function useTheme() {
 export default function Nav() {
   const path = usePath();
   const home = path === "/";
-  const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
-  const [top, setTop] = useState(true);
+  const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("");
   const [theme, toggleTheme] = useTheme();
 
-  // Hide on scroll down, come back on scroll up.
+  // The bar turns solid once you scroll; it always stays in view.
   useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      setSolid(y > 24); setTop(y < 70);
-      if (Math.abs(y - last) > 8) { setHidden(y > last && y > 240); last = y; }
-    };
+    const on = () => setSolid(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -55,22 +50,40 @@ export default function Nav() {
     return () => io.disconnect();
   }, [home, path]);
 
+  // Mobile menu: Escape closes it, and the page behind doesn't scroll while it is open.
+  useEffect(() => {
+    if (!menu) return;
+    const key = (e) => e.key === "Escape" && setMenu(false);
+    document.documentElement.style.overflow = "hidden";
+    addEventListener("keydown", key);
+    return () => { document.documentElement.style.overflow = ""; removeEventListener("keydown", key); };
+  }, [menu]);
+
   return (
-    <header className={`nav ${solid ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""}`}>
+    <header className={`nav ${solid ? "nav--solid" : ""} ${menu ? "nav--menu" : ""}`}>
       <div className="wrap nav__inner">
         <Link to="/" className="nav__logo" data-cursor="Home" onClick={() => home && window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <Logo className="nav__mark" title="" />
+          <span className="nav__mark" aria-hidden="true"><Logo variant="small" title="" /><Logo variant="full" title="" /></span>
           <b>Sachin<span>.</span></b>
         </Link>
         <nav className="nav__links" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "is-active" : ""}>{l.label}<sup>{String(links.indexOf(l) + 1).padStart(2, "0")}</sup></Link>
+            <Link key={l.id} to={`/#${l.id}`} className={`nav__a ${active === l.id ? "is-active" : ""}`}><span data-scramble>{l.label}</span><sup>{String(links.indexOf(l) + 1).padStart(2, "0")}</sup></Link>
           ))}
           <button type="button" className="nav__theme" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             {theme === "dark" ? <FiSun /> : <FiMoon />}
           </button>
+          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="nav__cv" data-cursor="PDF">
+            <span data-scramble>Resume</span><i aria-hidden="true"><FiArrowDown /></i>
+          </a>
+          <button type="button" className="nav__burger" aria-expanded={menu} aria-controls="nav-menu" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}><i /><i /></button>
         </nav>
       </div>
+      <nav id="nav-menu" className="nav__sheet" aria-label="Sections" hidden={!menu}>
+        {links.map((l, i) => (
+          <Link key={l.id} to={`/#${l.id}`} onClick={() => setMenu(false)} style={{ "--i": i }}><sup>{String(i + 1).padStart(2, "0")}</sup>{l.label}</Link>
+        ))}
+      </nav>
     </header>
   );
 }

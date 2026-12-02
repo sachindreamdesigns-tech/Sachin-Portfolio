@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { usePath } from "../router.jsx";
 
 const SECTIONS = [
-  { id: "top", name: "Intro" }, { id: "work", name: "Work" }, { id: "lab", name: "Lab" },
-  { id: "about", name: "About" }, { id: "experience", name: "Experience" }, { id: "contact", name: "Contact" },
+  { id: "top", name: "Prologue" }, { id: "about", name: "I Person" }, { id: "work", name: "II Work" },
+  { id: "experience", name: "III Journey" }, { id: "lab", name: "IV Proof" }, { id: "contact", name: "Epilogue" },
 ];
 
 // Small technical readouts pinned to the corners: a live clock, and where you are on the page.

@@ -18,7 +18,7 @@ export default function Lab() {
   const tab = TABS[i];
   return (
     <section id="lab" className="section wrap">
-      <Reveal className="section__head"><p className="label"><span className="sec-n">02</span> The Lab · live demos</p><span className="label">Don't take my word for it. Click.</span></Reveal>
+      <Reveal className="section__head"><p className="label"><span className="sec-n">IV</span> The proof · live demos</p><span className="label">Don't take my word for it. Click.</span></Reveal>
       <Reveal className="tabs" role="tablist" style={{ "--i": i }}>
         {TABS.map((t, k) => (
           <button key={t.id} type="button" role="tab" aria-selected={i === k} className={i === k ? "is-on" : ""} onClick={() => setI(k)} data-cursor="Open">

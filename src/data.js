@@ -19,34 +19,14 @@ export const profile = {
   instagram: "", // TODO: your Instagram profile URL (leave empty to hide)
   resume: "/Sachin_Resume.pdf",
   talk: "https://www.youtube.com/", // TODO: link to your "AI Impact on UI/UX Design" talk
-  photo: F("Ufb8dlyqg3aFluttEX8dGZS0s.jpg"),
+  photo: "/about/sachin.webp",
 };
-
-export const nav = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Projects", to: "/projects" },
-  { label: "Experience", to: "/experience" },
-  { label: "Education", to: "/education" },
-  { label: "Lab", to: "/lab" },
-  { label: "Contact", to: "/contact" },
-];
 
 export const hero = {
   eyebrow: "Product Designer · Developer",
   headline: "I design products and ship them in React.",
   sub: "5 years designing regulated pharma, fintech and enterprise products, from user research to production code.",
 };
-
-// What the designer doodle says when someone clicks "Let me introduce myself".
-export const introScript = [
-  "Hi, I'm Sachin, a product designer from Bengaluru.",
-  "For five years I've designed for pharma, fintech and enterprise teams at Strides, Geekyants and Cognizant.",
-  "Here's my twist: I also build what I design, in React.",
-  "Scroll down to see my work, or flip the coin to meet my builder side.",
-];
-
-export const heroDevSkills = ["React", "JavaScript", "Tailwind CSS", "HTML & CSS", "Git", "APIs"];
 
 export const stats = [
   { value: "5", label: "years designing products" },
@@ -251,12 +231,6 @@ export const experience = [
     ],
     projects: ["Loblaw web platforms", "Etex website"],
   },
-];
-
-export const achievements = [
-  "Gave a talk on \"AI Impact on UI/UX Design\" at the GeekyAnts design meetup (YouTube live).",
-  "Led design system work that reduced design inconsistencies by 50% across enterprise apps.",
-  "Managed client relationships and led junior designers on several projects at once.",
 ];
 
 // ---------- EDUCATION ----------

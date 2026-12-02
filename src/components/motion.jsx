@@ -210,3 +210,34 @@ export function Marquee({ items }) {
     </div>
   );
 }
+
+// Hover any [data-scramble] element and its text decodes from random glyphs, left to right.
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
+export function scramble(el) {
+  if (!el || el.dataset.busy) return;
+  const text = el.dataset.text ?? (el.dataset.text = el.textContent);
+  el.dataset.busy = "1";
+  let f = 0;
+  const total = Math.min(28, 10 + text.length);
+  const step = () => {
+    const done = (f / total) * text.length;
+    el.textContent = [...text].map((ch, i) => (ch === " " || i < done ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
+    if (++f <= total) requestAnimationFrame(step);
+    else { el.textContent = text; delete el.dataset.busy; }
+  };
+  step();
+}
+export function useScrambleHover() {
+  useEffect(() => {
+    if (reduced()) return;
+    const on = (e) => { const el = e.target.closest?.("[data-scramble]"); if (el && !el.contains(e.relatedTarget)) scramble(el); };
+    document.addEventListener("pointerover", on);
+    return () => document.removeEventListener("pointerover", on);
+  }, []);
+}
+
+// A fill that enters from the side the pointer came in, and leaves toward the side it went out.
+export const dirHover = {
+  onPointerEnter: (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.dataset.dir = e.clientY < r.top + r.height / 2 ? "top" : "bottom"; },
+  onPointerLeave: (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.dataset.dir = e.clientY < r.top + r.height / 2 ? "top" : "bottom"; },
+};

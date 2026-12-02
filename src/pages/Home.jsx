@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "../router.jsx";
 import Story from "../components/Story.jsx";
-import Work from "../components/Work.jsx";
+import Showcase from "../components/Showcase.jsx";
+import Way from "../components/Way.jsx";
+import Kintsugi from "../components/Kintsugi.jsx";
 import Lab from "../components/Lab.jsx";
 import ProjectImage from "../components/ProjectImage.jsx";
 import ContactForm from "../components/ContactForm.jsx";
-import { Reveal, CountUp, Magnetic, ScrollText, CopyButton, Marquee } from "../components/motion.jsx";
+import { Reveal, CountUp, Magnetic, ScrollText, CopyButton, Marquee, reduced } from "../components/motion.jsx";
 import { profile, stats, about, skills, tools, experience, education, certifications } from "../data.js";
 
 export function usePageTitle(title) {
@@ -15,16 +17,32 @@ export function usePageTitle(title) {
 }
 
 /* ---------- About ---------- */
+// The photo enters on the left, covering the text, and glides to the right.
+// The text is revealed behind it as it passes.
 function About() {
+  const top = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = top.current;
+    const measure = () => {
+      const t = el.querySelector(".about__text"), p = el.querySelector(".portrait");
+      if (t && p) el.style.setProperty("--shift", `${p.offsetLeft - t.offsetLeft}px`);
+    };
+    measure();
+    addEventListener("resize", measure);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => { io.disconnect(); removeEventListener("resize", measure); };
+  }, []);
   return (
     <section id="about" className="section wrap">
-      <Reveal className="section__head"><p className="label"><span className="sec-n">03</span> About</p></Reveal>
-      <div className="about__top">
-        <Reveal className="portrait" data-cursor="Hi">
+      <Reveal className="section__head"><p className="label"><span className="sec-n">I</span> The person</p></Reveal>
+      <div ref={top} className={`about__top ${inView ? "is-in" : ""}`}>
+        <div className="about__text"><ScrollText className="statement" text={`${about.intro} ${about.paragraphs[0]}`} /></div>
+        <div className="portrait" data-cursor="Hi">
           <ProjectImage src={profile.photo} alt="Sachin M" size={900} />
           <span className="portrait__cap">FIG. 00 — Sachin M, Bengaluru</span>
-        </Reveal>
-        <ScrollText className="statement" text={`${about.intro} ${about.paragraphs[0]}`} />
+        </div>
       </div>
       <div className="stats">
         {stats.map((s, i) => (
@@ -46,48 +64,12 @@ function About() {
   );
 }
 
-/* ---------- Experience: an accordion ---------- */
-function Experience() {
-  const [open, setOpen] = useState(0);
-  return (
-    <section id="experience" className="section wrap">
-      <Reveal className="section__head"><p className="label"><span className="sec-n">04</span> Experience</p></Reveal>
-      <div className="xp">
-        {experience.map((x, i) => (
-          <Reveal key={x.company} delay={i * 70} className={`xp__item ${open === i ? "is-open" : ""}`}>
-            <button type="button" className="xp__head" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} data-cursor={open === i ? "Close" : "Open"}>
-              <span className="xp__co">{x.company}</span>
-              <span className="xp__role">{x.role}</span>
-              <span className="xp__when">{x.period}</span>
-              <span className="xp__plus" aria-hidden="true" />
-            </button>
-            <div className="xp__body"><div>
-              <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <p className="xp__proj">{x.projects.join("  ·  ")}</p>
-            </div></div>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="meta">
-        <div>
-          <p className="label">Education</p>
-          {education.map((e) => <p key={e.title}>{e.title}<br /><span className="muted">{e.school}, {e.period}</span></p>)}
-        </div>
-        <div>
-          <p className="label">Certifications</p>
-          <p>{certifications.map((c) => c.title).join(", ")}</p>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 /* ---------- Contact ---------- */
 function Contact() {
   const socials = [["LinkedIn", profile.linkedin], ["Behance", profile.behance], ["GitHub", profile.github], ["Instagram", profile.instagram]].filter(([, u]) => u);
   return (
     <section id="contact" className="section wrap contact">
-      <Reveal className="section__head"><p className="label"><span className="sec-n">05</span> Contact</p></Reveal>
+      <Reveal className="section__head"><p className="label"><span className="sec-n">Epilogue</span> Next chapter</p></Reveal>
       <div className="contact__grid">
         <div>
           <Reveal as="h2" className="contact__title">Let's make something <em>good.</em></Reveal>
@@ -95,8 +77,8 @@ function Contact() {
             <Magnetic strength={0.15}><CopyButton text={profile.email}>{profile.email}</CopyButton></Magnetic>
           </Reveal>
           <Reveal delay={160} className="contact__links">
-            <a href={`mailto:${profile.email}`}>Write an email ↗</a>
-            {socials.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer">{l} ↗</a>)}
+            <a href={`mailto:${profile.email}`}><span data-scramble>Write an email</span> ↗</a>
+            {socials.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer"><span data-scramble>{l}</span> ↗</a>)}
             <a href={profile.resume} target="_blank" rel="noreferrer">Resume ↗</a>
           </Reveal>
         </div>
@@ -120,11 +102,15 @@ export default function Home() {
   return (
     <>
       <Story />
-      <Marquee items={tools} />
-      <Work />
-      <Lab />
       <About />
-      <Experience />
+      <Kintsugi id="break-2" kanji="The repair" before="Products crack in real hands." after="I find the cracks. I fill them."
+        note="Confusing flows, forms that lose data, screens that fail an audit. That's where the work begins." />
+      <Showcase />
+      <Marquee items={tools} />
+      <Kintsugi id="break-1" before="Every path has a break." after="Mine are filled with gold."
+        note="Kintsugi is the craft of mending what broke with gold. Engineer to designer, designer to developer. Each switch felt like a break, and each one made the work better." />
+      <Way />
+      <Lab />
       <Contact />
     </>
   );

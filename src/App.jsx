@@ -3,7 +3,7 @@ import { usePath } from "./router.jsx";
 import Nav from "./components/Nav.jsx";
 import Hud from "./components/Hud.jsx";
 import Preloader from "./components/Preloader.jsx";
-import { Cursor, reduced } from "./components/motion.jsx";
+import { Cursor, reduced, useScrambleHover } from "./components/motion.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 
@@ -22,6 +22,7 @@ export default function App() {
     return show;
   });
   const [wipe, setWipe] = useState("idle"); // idle | in | out
+  useScrambleHover();
 
   useEffect(() => {
     if (!target) return;
