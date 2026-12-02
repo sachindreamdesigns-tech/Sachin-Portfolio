@@ -33,7 +33,7 @@ export function Wing() {
                 <p className="tnum flex items-baseline gap-3 text-wall-text-soft">
                   <span className="text-room font-semibold text-wall-text">{n}</span>
                   <span className="text-meta">
-                    Room {n}
+                    Room
                     <br />
                     {p.industry}
                   </span>

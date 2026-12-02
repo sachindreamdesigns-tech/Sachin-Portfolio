@@ -58,7 +58,7 @@ export function GitHubRepos() {
             rel="noreferrer"
             className="station grid h-full content-start gap-2 p-5 transition-transform duration-200 ease-out hover:-translate-y-1"
           >
-            <strong className="text-[1.0625rem] font-semibold">{r.name}</strong>
+            <strong className="text-body font-semibold">{r.name}</strong>
             <span className="text-meta text-ink-soft">{r.description || "No description yet."}</span>
             <span className="tnum mt-2 flex flex-wrap gap-3 text-meta text-ink-soft">
               {r.language && <span>{r.language}</span>}

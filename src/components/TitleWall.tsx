@@ -10,9 +10,9 @@ export function TitleWall() {
     <section aria-labelledby="title" className="relative">
       <div className="flex min-h-svh flex-col lg:flex-row">
         {/* The title wall */}
-        <div id="top" data-plan className="relative flex flex-col justify-end bg-wall pb-[calc(clamp(28px,5vh,56px)+5vh)] pt-32 lg:w-[60%] lg:pt-0">
+        <div id="top" data-plan className="relative flex flex-col justify-end bg-wall pb-[calc(clamp(28px,5vh,56px)+5vh)] pt-28 lg:w-[60%] lg:pt-0">
           <div className="px-[var(--margin)]">
-            <h1 id="title" className="text-display font-semibold text-ink lg:text-[clamp(4.25rem,12.4vw,13.5rem)]">
+            <h1 id="title" className="text-display font-semibold text-ink lg:text-display-beside">
               <span className="mask"><span className="block" data-load="line">Designed</span></span>
               <span className="mask"><span className="block" data-load="line">and built.</span></span>
             </h1>
@@ -33,6 +33,7 @@ export function TitleWall() {
         {/* Room 1, seen through the doorway */}
         <div
           id={`room-${first.slug}`}
+          data-plan
           className="relative flex flex-col justify-center overflow-hidden px-[var(--margin)] pb-[calc(clamp(28px,5vh,56px)+48px)] pt-16 text-wall-text lg:w-[40%] lg:pt-24"
           style={{ background: first.wall }}
           data-load="room"

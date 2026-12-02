@@ -70,7 +70,7 @@ export function ContactForm() {
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
         {status === "error" && (
-          <p role="alert" className="text-meta text-[#B42318]">
+          <p role="alert" className="text-meta text-error">
             {message} Email me directly at{" "}
             <a className="underline" href={`mailto:${profile.email}`}>
               {profile.email}

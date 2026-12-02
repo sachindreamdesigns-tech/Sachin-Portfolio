@@ -17,10 +17,18 @@ colors:
   room-graphite: "#3B4048"
   room-ochre: "#6B4913"
   room-ultramarine: "#2B3BA8"
+  error: "#B42318"
+  ok: "#0B6B3A"
 typography:
   display-wall:
     fontFamily: "Switzer, ui-sans-serif, sans-serif"
-    fontSize: "clamp(4.25rem, 17vw, 13.5rem)" # 12.4vw from 1024px, where the title wall is 60% wide
+    fontSize: "clamp(4.25rem, 21.5vw, 13.5rem)"
+    fontWeight: 600
+    lineHeight: 0.84
+    letterSpacing: "-0.055em"
+  display-beside:
+    fontFamily: "Switzer, ui-sans-serif, sans-serif"
+    fontSize: "clamp(4.25rem, 12.4vw, 13.5rem)"
     fontWeight: 600
     lineHeight: 0.84
     letterSpacing: "-0.055em"
@@ -53,6 +61,18 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
+    letterSpacing: "0em"
+  ui:
+    fontFamily: "Switzer, ui-sans-serif, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  micro:
+    fontFamily: "Switzer, ui-sans-serif, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
     letterSpacing: "0em"
   label:
     fontFamily: "Switzer, ui-sans-serif, sans-serif"
@@ -143,12 +163,13 @@ Strategy: **contextual / full palette.** The neutral world (wall, ink, floor, la
 
 One family: **Switzer** (Indian Type Foundry, variable 100–900 with italics), self-hosted woff2 under the ITF Free Font License. A neo-grotesk is what museum vinyl lettering is cut in; the identity comes from scale and setting, not from a novelty face.
 
-- `display-wall`: the title wall. 600 weight, 0.84 leading, −0.055em tracking. Lines broken by hand ("Designed / and built.").
+- `display-wall`: the title wall below 1024px, where it spans the full width (21.5vw, so "Designed" fills the measure). `display-beside`: the same at 12.4vw from 1024px, where the title wall is 60% wide beside room 1. 600 weight, 0.84 leading, −0.055em tracking. Lines broken by hand ("Designed / and built.").
 - `heading-wall`: section titles on walls (Interactive room, Chronology, Information desk).
 - `room-number`: the big numeral in each room's corner. Tabular figures.
 - `title`: work titles on labels at large size and case-study section heads.
 - `lead`, `body`: case-study wall texts; measure 60–68ch.
-- `label`: tombstone labels, nav, metadata. 14px minimum; nothing functional below 13px.
+- `label` (Tailwind `text-meta`): tombstone details and metadata, 14px. `ui` (15px): nav links and signs. `micro` (13px): the sign's second line only. Nothing functional below 13px.
+- Utility names: `text-display`, `text-display-beside`, `text-heading`, `text-room`, `text-title`, `text-lead`, `text-body`, `text-ui`, `text-meta`, `text-micro`. Size tokens never share a name with a colour token (`wall`, `label` are colours).
 - Scale contrast on the title wall: ~13:1 against body.
 - Rules: sentence case everywhere; no all-caps tracked labels; no italic accent words; `text-wrap: balance` on headings, `pretty` on paragraphs; real dashes and quotes; tabular numerals for years and metrics.
 
@@ -157,7 +178,7 @@ One family: **Switzer** (Indian Type Foundry, variable 100–900 with italics), 
 - **Grid:** 12 columns, gutter 24px, outer margin `clamp(20px, 3.9vw, 56px)`. Max content width 1600px; rooms are full-bleed.
 - **Title wall (first viewport):** columns 1–7 carry the display lettering, intro and visit line, left-aligned. Columns 8–12 are room 1, bleeding off the right edge, with the first work hung and its label. Floor strip along the bottom.
 - **Rooms:** each room is one viewport tall (`min-height: 100svh`). The work hangs off-centre (alternating sides room to room: right, left, right…), 52–60% of viewport width on desktop. The label sits beside the work at eye level, on the inner side. Room number in the outer bottom corner. Wall text (one-sentence summary) above the label.
-- **NDA rooms:** an empty frame (outlined, no image) at the same size, label reads "Not on view. Under NDA." with the summary as wall text.
+- **NDA rooms:** an empty frame (1.5px outline, no image) at the same size, holding one label-paper notice: "Temporarily off view." and the reason ("Under NDA, still in progress."). Said once; the tombstone does not repeat it.
 - **Interactive room:** light wall, heading "Please touch", four stations (tabs) with the live demos at full width.
 - **Chronology:** a two-column wall: years in `room-number` style on the left, entries right; the portrait hangs small beside the heading.
 - **Information desk:** email in `heading-wall` size as the primary action, form on the right, links below; colophon footer.
@@ -169,8 +190,8 @@ One family: **Switzer** (Indian Type Foundry, variable 100–900 with italics), 
 
 Physical, not decorative: depth only where a real gallery has it.
 
-- Hung work: `0 30px 50px -22px rgb(0 0 0 / .55), 0 2px 6px rgb(0 0 0 / .32)`; on hover the shadow deepens and the frame lifts 4px.
-- Picture light: a soft warm radial (`rgb(255 240 214 / .22)` to transparent) cast down the wall above each work; brightens on hover.
+- Shadow tokens (CSS custom properties in `globals.css`): `--shadow-hung` `0 30px 50px -22px rgb(0 0 0 / .55), 0 2px 6px rgb(0 0 0 / .32)`; `--shadow-hung-lifted` on hover/focus, with a 4px lift; `--shadow-label` `0 1px 2px rgb(0 0 0 / .18)`; `--shadow-sign` for the wayfinding signs; `--shadow-floor` the inset edge of the concrete strip.
+- Picture light: a soft warm radial (`rgb(255 240 214 / .2)` to transparent) that fades out inside its own box (no hard edges), on hung works in the rooms only; brightens on hover. Not used on case-study heroes.
 - Room wall edge: an inset shadow where a room meets the white title wall.
 - Nothing else casts shadows. No glass, no blur panels.
 
@@ -180,7 +201,7 @@ Gallery architecture is rectilinear: 0px radius on walls, frames, labels and car
 
 ## Components
 
-- **Floor plan (nav):** top-right on desktop. A tiny plan of the exhibition (title wall, rooms 1–8, interactive room, chronology, desk) drawn as rectangles; the current room fills with its wall colour. Text links beside it: Work, Interactive room, Chronology, Contact, and "Catalogue (PDF)" for the resume. On phones: "Rooms" button opens a full-screen plan sheet.
+- **Floor plan (nav):** top-right on desktop, on a label-paper sign. Drawn as a plan: an entrance cell (32×24) then eight contiguous 24×24 rooms sharing 1.5px ink walls. Each room is tinted with its paint (22% into label paper); the current room fills with its full wall colour, the entrance fills with ink. The cells are a mouse shortcut (out of the tab order); keyboard users have the text links. Text links beside it: Work, Interactive room, Chronology, Contact, and "Catalogue (PDF)" for the resume. On phones: "Rooms" button opens a full-screen plan sheet.
 - **Hung work:** framed screen (label-white mat, `frame` padding) with shadow and picture light. The whole frame is the link to the case study; "View the case" appears on the label on hover/focus.
 - **Tombstone label:** title (600), year, medium (role and platform), client, result line (metric if stated). Paper-white card, ink text.
 - **Room number:** large numeral plus the word "Room", outer bottom corner.

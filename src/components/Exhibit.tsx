@@ -30,9 +30,11 @@ export function Frame({
           />
         </span>
       ) : (
-        <span className="frame frame--empty grid place-items-center text-center">
-          <span className="relative z-10 max-w-[18ch] px-6 text-meta text-wall-text-soft">
-            Not on view. {project.note}
+        <span className="frame frame--empty grid place-items-center p-6">
+          {/* The museum's notice for absent work, on label paper inside the empty frame */}
+          <span className="tombstone w-full max-w-[30ch] text-center">
+            <span className="block font-semibold">Temporarily off view.</span>
+            {project.note}
           </span>
         </span>
       )}
@@ -67,7 +69,7 @@ export function HungWork({
 export function Tombstone({ project, linked = true }: { project: Project; linked?: boolean }) {
   return (
     <div className="tombstone w-full max-w-[300px]" data-label>
-      <p className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em]">{project.title}</p>
+      <p className="text-body font-semibold leading-snug tracking-[-0.01em]">{project.title}</p>
       <p className="tnum">{project.year}</p>
       <p className="mt-1 text-ink-soft">
         {project.role}. {project.client}.
@@ -77,7 +79,6 @@ export function Tombstone({ project, linked = true }: { project: Project; linked
           {project.metric.value} {project.metric.label}
         </p>
       )}
-      {project.nda && <p className="mt-1 font-medium">Not on view. Under NDA.</p>}
       {linked && (
         <Link href={`/work/${project.slug}`} className="u-link mt-3 inline-block font-medium" tabIndex={-1}>
           View the case

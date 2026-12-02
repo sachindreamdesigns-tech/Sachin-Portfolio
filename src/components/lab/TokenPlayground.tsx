@@ -10,7 +10,11 @@ const SWATCHES = [
   { name: "Ink", hex: "#16181B" },
 ];
 
-/** Change a design token and watch a small UI and its CSS update together. */
+/**
+ * Change a design token and watch a small UI and its CSS update together.
+ * The specimen card keeps its own type scale and colours on purpose: it demonstrates
+ * someone else's design tokens, not the exhibition's, so its sizes are not site tokens.
+ */
 export function TokenPlayground() {
   const [primary, setPrimary] = useState(SWATCHES[0].hex);
   const [radius, setRadius] = useState(14);

@@ -54,7 +54,7 @@ function SignupDemo({ on }: { on: Record<Key, boolean> }) {
       <label className={labelCls} htmlFor="demo-email">Email</label>
       <input
         id="demo-email"
-        className={`${input} ${showError ? "border-[#B42318]" : "border-ink/25"}`}
+        className={`${input} ${showError ? "border-error" : "border-ink/25"}`}
         value={email}
         aria-invalid={showError}
         aria-describedby="demo-email-hint"
@@ -65,8 +65,8 @@ function SignupDemo({ on }: { on: Record<Key, boolean> }) {
         onBlur={() => setTouched(true)}
       />
       <p id="demo-email-hint" className="min-h-6 text-[0.875rem]">
-        {showError && <span className="text-[#B42318]">Enter a valid email address.</span>}
-        {!showError && valid && on.validation && <span className="text-[#0B6B3A]">Looks good.</span>}
+        {showError && <span className="text-error">Enter a valid email address.</span>}
+        {!showError && valid && on.validation && <span className="text-ok">Looks good.</span>}
       </p>
 
       <button
@@ -85,7 +85,11 @@ function SignupDemo({ on }: { on: Record<Key, boolean> }) {
   );
 }
 
-/** Flip a switch and feel the sign-up form get better or fall apart. */
+/**
+ * Flip a switch and feel the sign-up form get better or fall apart.
+ * The specimen form has its own scale on purpose (the "small targets" switch shrinks it),
+ * so its sizes are the specimen's, not site tokens.
+ */
 export function UxLab() {
   const [on, setOn] = useState<Record<Key, boolean>>(() => Object.fromEntries(FACTORS.map((f) => [f.key, true])) as Record<Key, boolean>);
   const score = FACTORS.reduce((s, f) => s + (on[f.key] ? f.weight : 0), 0);

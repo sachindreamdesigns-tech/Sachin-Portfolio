@@ -93,7 +93,7 @@ export const projects: Project[] = [
     role: "Design and frontend",
     year: "2025 to now",
     nda: true,
-    note: "Under NDA and still in progress, so the screens aren't on view yet.",
+    note: "Under NDA, still in progress.",
     summary:
       "An AI-assisted tool that helps investigators identify deviations in pharma manufacturing, without losing a single response from the audit trail.",
     wall: "#4A4D52",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     role: "Design and development",
     year: "2025 to now",
     nda: true,
-    note: "An internal tool, so the screens aren't on view.",
+    note: "An internal tool, under NDA.",
     summary:
       "An internal platform that monitors data health and usage across systems, which I designed and built end to end.",
     wall: "#3B4048",

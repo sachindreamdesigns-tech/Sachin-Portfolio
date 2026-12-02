@@ -71,43 +71,46 @@ export function FloorPlan() {
           onClick={jump("top")}
           className="sign pointer-events-auto flex min-h-11 flex-col justify-center px-4 py-2"
         >
-          <span className="text-[0.9375rem] font-semibold leading-tight tracking-[-0.01em]">Sachin M</span>
-          <span className="text-[0.8125rem] leading-tight text-ink-soft">Designed and built</span>
+          <span className="text-ui font-semibold leading-tight tracking-[-0.01em]">Sachin M</span>
+          <span className="text-micro leading-tight text-ink-soft">Designed and built</span>
         </Link>
 
         {/* Desktop: the floor plan and the wayfinding links */}
         <nav aria-label="Main" className="sign pointer-events-auto hidden items-center gap-6 py-2 pl-4 pr-2 lg:flex">
-          <ol className="flex items-end" aria-label="Rooms">
+          {/* The plan: an entrance, then eight rooms sharing walls. Tinted with each room's paint; you are in the filled one. */}
+          <ol className="flex" aria-label="Floor plan">
+            <li>
+              <Link
+                href="/"
+                onClick={jump("top")}
+                aria-label="Entrance: the title wall"
+                aria-current={current === "top" ? "location" : undefined}
+                tabIndex={-1} /* a mouse shortcut; keyboard users have the text links */
+                title="Entrance"
+                className="block h-6 w-8 border-[1.5px] border-ink transition-colors duration-300"
+                style={{ background: current === "top" ? "var(--color-ink)" : "var(--color-wall)" }}
+              />
+            </li>
             {projects.map((p, i) => {
               const id = `room-${p.slug}`;
               const on = current === id;
               return (
-                <li key={p.slug}>
+                <li key={p.slug} className="-ml-[1.5px]">
                   <Link
                     href={`/#${id}`}
                     onClick={jump(id)}
                     aria-label={`Room ${i + 1}: ${p.title}`}
                     aria-current={on ? "location" : undefined}
-                    tabIndex={-1} /* a mouse shortcut; keyboard users reach the rooms through "Work" */
+                    tabIndex={-1}
                     title={`Room ${i + 1}: ${p.title}`}
-                    className="flex h-7 w-6 items-end justify-center"
-                  >
-                    {/* a 24px-tall hit area around a small drawn room */}
-                    <span
-                      aria-hidden
-                      className="block w-3.5 transition-[height] duration-300 ease-out"
-                      style={{
-                        background: on ? p.wall : "transparent",
-                        boxShadow: `inset 0 0 0 1.5px ${p.wall}`,
-                        height: on ? 26 : 20,
-                      }}
-                    />
-                  </Link>
+                    className="block h-6 w-6 border-[1.5px] border-ink transition-colors duration-300"
+                    style={{ background: on ? p.wall : `color-mix(in srgb, ${p.wall} 22%, var(--color-label))` }}
+                  />
                 </li>
               );
             })}
           </ol>
-          <ul className="flex items-center gap-5 text-[0.9375rem]">
+          <ul className="flex items-center gap-5 text-ui">
             {LINKS.map((l) => (
               <li key={l.id}>
                 <Link
@@ -129,7 +132,7 @@ export function FloorPlan() {
         {/* Phone and tablet: a sign that opens the plan */}
         <button
           type="button"
-          className="sign pointer-events-auto min-h-11 px-4 text-[0.9375rem] font-medium lg:hidden"
+          className="sign pointer-events-auto min-h-11 px-4 text-ui font-medium lg:hidden"
           aria-expanded={open}
           aria-controls="plan-sheet"
           onClick={() => setOpen(!open)}
@@ -155,12 +158,12 @@ export function FloorPlan() {
                 >
                   <span aria-hidden className="h-8 w-5 shrink-0" style={{ background: p.wall }} />
                   <span className="tnum w-6 text-ink-soft">{i + 1}</span>
-                  <span className="text-[1.25rem] font-semibold tracking-[-0.02em]">{p.title}</span>
+                  <span className="text-lead font-semibold tracking-[-0.02em]">{p.title}</span>
                 </Link>
               </li>
             ))}
           </ol>
-          <ul className="mt-8 grid gap-1 text-[1.5rem] font-semibold tracking-[-0.03em]">
+          <ul className="mt-8 grid gap-1 text-title font-semibold">
             {LINKS.slice(1).map((l) => (
               <li key={l.id}>
                 <Link href={`/#${l.id}`} onClick={jump(l.id)} className="block py-2">

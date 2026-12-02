@@ -64,7 +64,7 @@ export function AuditTrail() {
         <button className="btn btn--ink justify-self-start" type="submit">
           Save and sign
         </button>
-        <p role="alert" className="min-h-6 text-meta font-medium text-[#B42318]">
+        <p role="alert" className="min-h-6 text-meta font-medium text-error">
           {error}
         </p>
       </form>

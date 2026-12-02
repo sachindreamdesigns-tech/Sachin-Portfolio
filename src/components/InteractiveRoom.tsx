@@ -74,7 +74,7 @@ export function InteractiveRoom() {
               aria-controls={`station-${t.id}`}
               tabIndex={i === k ? 0 : -1}
               onClick={() => setI(k)}
-              className={`relative min-h-12 shrink-0 whitespace-nowrap py-3 text-[1.0625rem] transition-colors ${
+              className={`relative min-h-12 shrink-0 whitespace-nowrap py-3 text-body transition-colors ${
                 i === k ? "font-semibold text-ink" : "text-ink-soft hover:text-ink"
               }`}
             >
