@@ -20,7 +20,7 @@ colors:
 typography:
   display-wall:
     fontFamily: "Switzer, ui-sans-serif, sans-serif"
-    fontSize: "clamp(4.25rem, 13.6vw, 13.5rem)"
+    fontSize: "clamp(4.25rem, 12.4vw, 13.5rem)"
     fontWeight: 600
     lineHeight: 0.84
     letterSpacing: "-0.055em"
