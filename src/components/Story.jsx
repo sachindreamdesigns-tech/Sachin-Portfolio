@@ -7,8 +7,8 @@ import { profile, hero } from "../data.js";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const BUILD = { blueprint: 300, real: 2500, name: 4100, done: 5600 }; // ms after the seal lands
-const HERO = 0.42; // after this point the "what I do" screen takes over
+const BUILD = { blueprint: 120, real: 900, name: 1500, done: 2200 }; // ms after the intro lands
+const HERO = 0.3; // after this point the "what I do" screen takes over
 const PHOTO = "/kanasu/day.webp"; // light mode shows it as is; dark mode grades it to blue hour
 const PHOTO_SET = "/kanasu/day-1080.webp 1080w, /kanasu/day.webp 1920w";
 const STAGE = { paper: "Drawing", blueprint: "Drawing", real: "Developing", name: "Developing", done: "Developing" };
@@ -71,7 +71,7 @@ export default function Story() {
       raf = requestAnimationFrame(draw);
       cur += (target - cur) * 0.12;
       const p = cur;
-      ref.current.style.setProperty("--out", ease(clamp((p - 0.08) / 0.3)).toFixed(4)); // name leaves, scene dims
+      ref.current.style.setProperty("--out", ease(clamp((p - 0.04) / 0.24)).toFixed(4)); // name leaves, scene dims
       if (p > 0.01 && skip.current) skip.current();
       const s = p < HERO ? -2 : -1;
       setStage((prev) => (prev === s ? prev : s));
@@ -89,7 +89,7 @@ export default function Story() {
       <div className="story__stick">
         <div className="kz__scene" aria-hidden="true">
           <div className="kz__bp"><Blueprint /></div>
-          <div className="kz__real"><img className="kz__img" src={PHOTO} srcSet={PHOTO_SET} sizes="100vw" alt="" fetchpriority="high" /></div>
+          <div className="kz__real"><img className="kz__img" src={PHOTO} srcSet={PHOTO_SET} sizes="100vw" alt="" fetchPriority="high" /></div>
           <div className="kz__night" />
           <div className="kz__scrim" />
         </div>
@@ -103,8 +103,9 @@ export default function Story() {
         {/* the name rises from the bottom to the centre */}
         <div className={`kz__name ${onName ? "" : "is-gone"}`}>
           <p className="kz__hello label">Hello, I'm</p>
-          <h2 className="kz__sachin">Sachin</h2>
+          <p className="kz__sachin">Sachin</p>
           <p className="kz__role">{profile.title}</p>
+          <p className="kz__sub">{hero.sub}</p>
         </div>
         <p className={`kz__cue label ${onName ? "" : "is-gone"}`}><span /> Scroll</p>
 

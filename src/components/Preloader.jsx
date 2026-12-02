@@ -26,12 +26,12 @@ export default function Preloader({ onDone }) {
       if (!target || reduced()) return setTimeout(done, 450);
       const a = wrap.current.animate(
         [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${target.left + target.width / 2 - (from.left + from.width / 2)}px, ${target.top + target.height / 2 - (from.top + from.height / 2)}px) scale(${target.width / from.width})` }],
-        { duration: 800, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" }
+        { duration: 600, delay: 60, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" }
       );
       a.onfinish = done;
     };
-    at(reduced() ? 0 : 450, () => setPhase("stamp"));
-    at(reduced() ? 700 : 450 + 2950, fly); // the S draws, the blade slashes, the halves snap back: then it flies
+    at(reduced() ? 0 : 150, () => setPhase("stamp"));
+    at(reduced() ? 500 : 150 + 1500, fly); // the S draws, the blade slashes, the halves snap back: then it flies
     const skip = () => fly();
     addEventListener("keydown", skip); addEventListener("pointerdown", skip);
     return () => { timers.forEach(clearTimeout); removeEventListener("keydown", skip); removeEventListener("pointerdown", skip); root.classList.remove("loading"); };

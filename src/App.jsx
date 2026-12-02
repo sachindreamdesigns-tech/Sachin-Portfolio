@@ -17,7 +17,10 @@ export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
   const [loading, setLoading] = useState(() => {
-    const show = path === "/"; // plays on every visit to the home page
+    // plays once per browser session, on the home page
+    let seen = false;
+    try { seen = sessionStorage.getItem("intro") === "1"; } catch {}
+    const show = path === "/" && !seen;
     if (show) document.documentElement.classList.add("loading"); // set before children read it
     return show;
   });
@@ -37,7 +40,7 @@ export default function App() {
     window.__routeTransition = (go) => {
       if (reduced()) return go();
       setWipe("in");
-      setTimeout(() => { go(); setWipe("out"); setTimeout(() => setWipe("idle"), 750); }, 650);
+      setTimeout(() => { go(); setWipe("out"); setTimeout(() => setWipe("idle"), 380); }, 320);
     };
     return () => { delete window.__routeTransition; };
   }, []);
@@ -45,7 +48,7 @@ export default function App() {
   const page = path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />;
   return (
     <>
-      {loading && <Preloader onDone={() => setLoading(false)} />}
+      {loading && <Preloader onDone={() => { try { sessionStorage.setItem("intro", "1"); } catch {} setLoading(false); }} />}
       <a href="#main" className="skip">Skip to content</a>
       <Cursor />
       <Nav />

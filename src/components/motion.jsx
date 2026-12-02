@@ -83,7 +83,7 @@ export function ScrollText({ text, className = "" }) {
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, (vh * 0.82 - r.top) / (r.height + vh * 0.25)));
       const n = p * spans.length;
-      spans.forEach((s, i) => { s.style.opacity = 0.2 + 0.8 * Math.min(1, Math.max(0, n - i)); });
+      spans.forEach((s, i) => { s.style.opacity = 0.4 + 0.6 * Math.min(1, Math.max(0, n - i)); });
     };
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
     update();
@@ -229,7 +229,7 @@ export function scramble(el) {
 }
 export function useScrambleHover() {
   useEffect(() => {
-    if (reduced()) return;
+    if (reduced() || !finePointer()) return; // touch taps would scramble labels mid-read
     const on = (e) => { const el = e.target.closest?.("[data-scramble]"); if (el && !el.contains(e.relatedTarget)) scramble(el); };
     document.addEventListener("pointerover", on);
     return () => document.removeEventListener("pointerover", on);

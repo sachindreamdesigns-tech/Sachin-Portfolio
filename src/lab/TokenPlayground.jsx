@@ -66,7 +66,7 @@ export default function TokenPlayground() {
               <span className="tp-badge">New</span>
               <span className="tp-muted">Order #2048</span>
             </div>
-            <h4>Transfer ₹25,000 to Priya</h4>
+            <h3>Transfer ₹25,000 to Priya</h3>
             <p className="tp-muted">Arrives in about 2 minutes. No fees today.</p>
             <label className="tp-field">
               <span>Note</span>

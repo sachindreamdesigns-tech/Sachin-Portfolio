@@ -20,7 +20,7 @@ export default function Showcase() {
     <section id="work" className="section wrap sc">
       <Reveal className="section__head">
         <p className="label"><span className="sec-n">II</span> The work</p>
-        <span className="label">Hover a project to open it</span>
+        <span className="label">{fine ? "Hover a project to open it" : "Tap a project to open it"}</span>
       </Reveal>
       <Reveal as="h2" className="sc__title">{projects.length} products, <em>and how each one was made.</em></Reveal>
 

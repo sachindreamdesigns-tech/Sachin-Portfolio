@@ -103,8 +103,6 @@ export default function Home() {
     <>
       <Story />
       <About />
-      <Kintsugi id="break-2" kanji="The repair" before="Products crack in real hands." after="I find the cracks. I fill them."
-        note="Confusing flows, forms that lose data, screens that fail an audit. That's where the work begins." />
       <Showcase />
       <Marquee items={tools} />
       <Kintsugi id="break-1" before="Every path has a break." after="Mine are filled with gold."

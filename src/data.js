@@ -1,9 +1,8 @@
 // All site content lives here. Edit this file to update text, projects and links.
 // Lines marked "TODO" are placeholders for you to fill in.
 
-// Images currently load from your old Framer site. Before you cancel Framer, download them
-// into /public/work/ and change the paths (see README).
-const F = (id) => `https://framerusercontent.com/images/${id}`;
+// Project images live in /public/work (WebP copies of the old Framer images).
+const F = (id) => `/work/${id.replace(/\.(png|jpe?g)$/i, ".webp")}`;
 
 export const profile = {
   name: "Sachin M",
@@ -62,25 +61,6 @@ export const tools = ["Figma", "Framer", "Claude", "Gemini", "Lovable", "Spline"
 // `featured: true` shows on the home page. Slugs match your old Framer URLs.
 export const projects = [
   {
-    slug: "investigation-ai",
-    title: "Investigation AI",
-    industry: "Pharma · AI",
-    client: "Strides Pharma",
-    service: "Design + Frontend",
-    year: "2025 – present",
-    featured: true,
-    nda: true,
-    summary: "An AI-assisted tool that helps investigators identify deviations in pharma manufacturing, without losing a single response from the audit trail.",
-    images: [],
-    sections: [
-      { heading: "The problem", body: "Deviation investigations in pharma manufacturing are interview-heavy and documentation-heavy. Investigators had to split their attention between talking to people and recording every answer, and every record has to stand up to an audit." },
-      { heading: "Constraints", body: "Everything had to meet GAMP 5 and Computer System Validation expectations and follow ALCOA+ data-integrity principles, with a complete audit trail." },
-      { heading: "What I did", body: "I owned the end-to-end design, from information architecture and user flows to high-fidelity prototypes, then helped build the frontend in React. I worked with the McKinsey team to connect the frontend to the underlying database." },
-      { heading: "The result", body: "Investigators can focus on the interview while the tool captures every documented response in the audit trail. The project supports Strides' Lighthouse certification initiative." },
-    ],
-    note: "This project is under NDA and still in progress, so screens aren't shown yet.",
-  },
-  {
     slug: "finance",
     title: "Money Transfer Platform",
     industry: "Fintech",
@@ -116,6 +96,25 @@ export const projects = [
     ],
   },
   {
+    slug: "investigation-ai",
+    title: "Investigation AI",
+    industry: "Pharma · AI",
+    client: "Strides Pharma",
+    service: "Design + Frontend",
+    year: "2025 – present",
+    featured: true,
+    nda: true,
+    summary: "An AI-assisted tool that helps investigators identify deviations in pharma manufacturing, without losing a single response from the audit trail.",
+    images: [],
+    sections: [
+      { heading: "The problem", body: "Deviation investigations in pharma manufacturing are interview-heavy and documentation-heavy. Investigators had to split their attention between talking to people and recording every answer, and every record has to stand up to an audit." },
+      { heading: "Constraints", body: "Everything had to meet GAMP 5 and Computer System Validation expectations and follow ALCOA+ data-integrity principles, with a complete audit trail." },
+      { heading: "What I did", body: "I owned the end-to-end design, from information architecture and user flows to high-fidelity prototypes, then helped build the frontend in React. I worked with the McKinsey team to connect the frontend to the underlying database." },
+      { heading: "The result", body: "Investigators can focus on the interview while the tool captures every documented response in the audit trail. The project supports Strides' Lighthouse certification initiative." },
+    ],
+    note: "This project is under NDA and still in progress, so screens aren't shown yet.",
+  },
+  {
     slug: "care",
     title: "Eldercare & Aid App",
     industry: "Healthcare",
@@ -129,6 +128,22 @@ export const projects = [
       { heading: "The problem", body: "Most health apps assume sharp eyesight, steady hands and comfort with technology. Elderly users need something calmer and clearer, and caregivers need to manage everything in one place." },
       { heading: "Process", body: "I did in-depth research and mapped the journeys of both seniors and caregivers, then prioritised simplicity, clarity and usability. Designs were prototyped, tested and iterated before I built the app." },
       { heading: "The result", body: "A low-stress experience that improves quality of life for seniors and makes caregivers' work easier." },
+    ],
+  },
+  {
+    slug: "football-simulation-game",
+    title: "Football Simulation Game",
+    industry: "Gaming",
+    client: "Soccerverse, UK",
+    service: "Game UI/UX",
+    year: "2025",
+    featured: true,
+    summary: "A data-driven football management game built on one idea: information at a glance, depth on demand.",
+    images: [F("7RpCMfWc44akkDBGupOQ836uY4.png"), F("82SI0BZ1yd9nl3e5blBfwVGlTA8.png")],
+    sections: [
+      { heading: "The idea", body: "Football management games are full of data. The design principle was \"information at a glance, depth on demand\": show what matters first, and let players dig in when they want to." },
+      { heading: "Visual direction", body: "A dark theme with dynamic team colours and sports-broadcast styling, so every club feels like its own." },
+      { heading: "What I designed", body: "A customisable dashboard showing match results, player condition and performance, which leads into squad management with drag-and-drop formation builders, live match simulation with real-time tactical views, a transfer system with scout networks and AI-powered negotiations, and club finance and development tools." },
     ],
   },
   {
@@ -146,22 +161,6 @@ export const projects = [
       { heading: "What I did", body: "I led the design and development of the platform end to end, from dashboards and data visualisation to the React frontend." },
     ],
     note: "Internal tool. Screens aren't shown yet.",
-  },
-  {
-    slug: "football-simulation-game",
-    title: "Football Simulation Game",
-    industry: "Gaming",
-    client: "Soccerverse, UK",
-    service: "Game UI/UX",
-    year: "2025",
-    featured: true,
-    summary: "A data-driven football management game built on one idea: information at a glance, depth on demand.",
-    images: [F("7RpCMfWc44akkDBGupOQ836uY4.png"), F("82SI0BZ1yd9nl3e5blBfwVGlTA8.png")],
-    sections: [
-      { heading: "The idea", body: "Football management games are full of data. The design principle was \"information at a glance, depth on demand\": show what matters first, and let players dig in when they want to." },
-      { heading: "Visual direction", body: "A dark theme with dynamic team colours and sports-broadcast styling, so every club feels like its own." },
-      { heading: "What I designed", body: "A customisable dashboard showing match results, player condition and performance, which leads into squad management with drag-and-drop formation builders, live match simulation with real-time tactical views, a transfer system with scout networks and AI-powered negotiations, and club finance and development tools." },
-    ],
   },
   {
     slug: "hotel",
