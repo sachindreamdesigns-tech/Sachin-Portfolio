@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Exhibition — first viewport sketch</title>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Switzer,system-ui,sans-serif;color:#16181B;background:#ECEBE7;position:relative}
+/* the title wall */
+.wall-a{position:absolute;inset:0 520px 0 0;background:#ECEBE7}
+/* the first room bleeds in from the right */
+.wall-b{position:absolute;top:0;bottom:0;right:0;width:620px;background:#1F3A5F;box-shadow:inset 40px 0 60px -40px rgba(0,0,0,.35)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(#d6d3cc,#cfccc4);border-top:1px solid #c4c0b7}
+.wall-b + .floor{}
+nav{position:absolute;top:28px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;z-index:5}
+.mark{font-weight:600;letter-spacing:-.01em}
+.plan{display:flex;gap:22px;align-items:center}
+.plan a{color:inherit;text-decoration:none}
+.plan .cat{padding:8px 14px;border:1.5px solid #16181B;border-radius:2px}
+.mini{display:grid;grid-template-columns:repeat(5,14px);gap:2px;margin-right:6px}
+.mini i{height:10px;background:#c9c6bf}.mini i.on{background:#1F3A5F}
+.title{position:absolute;left:56px;top:170px;font-weight:600;font-size:206px;line-height:.84;letter-spacing:-.055em}
+.intro{position:absolute;left:62px;top:560px;width:460px;font-size:19px;line-height:1.5}
+.intro b{font-weight:600}
+.visit{position:absolute;left:62px;top:720px;display:flex;gap:28px;font-size:14px;color:#55585d}
+.visit a{color:#16181B;font-weight:500}
+/* the hung work */
+.work{position:absolute;right:92px;top:190px;width:440px;aspect-ratio:16/10;background:#0e1b2e url(../../public/work/s5TyXmmpcVJOdJs2kqG5QoVWbOg.webp) center/cover;box-shadow:0 30px 50px -20px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);outline:10px solid #f3f2ee}
+.light{position:absolute;right:62px;top:110px;width:500px;height:420px;background:radial-gradient(ellipse at 50% 0%,rgba(255,240,210,.28),transparent 62%);pointer-events:none}
+.label{position:absolute;right:92px;top:520px;width:250px;background:#F6F6F3;padding:16px 18px;font-size:14px;line-height:1.45;color:#16181B}
+.label b{display:block;font-size:17px;font-weight:600;margin-bottom:2px}
+.label span{color:#55585d}
+.room{position:absolute;right:56px;bottom:96px;color:#cfd8e4;font-size:15px}
+.room b{display:block;font-size:56px;font-weight:600;line-height:1;color:#e9eef5;letter-spacing:-.04em}
+</style></head><body>
+<div class="wall-a"></div>
+<div class="wall-b"></div>
+<div class="floor"></div>
+<nav>
+  <span class="mark">Sachin M</span>
+  <div class="plan"><span class="mini" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><a href="#">Work</a><a href="#">Interactive room</a><a href="#">Chronology</a><a href="#">Contact</a><a class="cat" href="#">Catalogue (PDF)</a></div>
+</nav>
+<h1 class="title">Designed<br>and built.</h1>
+<p class="intro"><b>Sachin M</b> designs products for regulated pharma, fintech and enterprise, then builds them in React. Eight works, 2021 to now.</p>
+<p class="visit"><a href="#">Start in room 1</a><span>Rooms 1–8</span><span>Interactive room</span><span>Chronology</span></p>
+<div class="light"></div>
+<div class="work"></div>
+<div class="label"><b>Money Transfer Platform</b>2024<br><span>Web and admin application. Fintech client, Dubai.</span><br>+35% task completion</div>
+<p class="room"><b>1</b>Room</p>
+</body></html>
