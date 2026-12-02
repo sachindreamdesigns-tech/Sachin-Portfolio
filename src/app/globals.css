@@ -8,14 +8,14 @@
   --color-floor: #d3cfc7;
   --color-label: #f6f6f3;
   --color-wall-text: #f2f0ea;
-  --color-wall-text-soft: #c9ccd2;
+  --color-wall-text-soft: rgb(242 240 234 / 0.8); /* a tint of the wall text, so each room colours it */
 
   --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
 
-  --text-display: clamp(4.25rem, 12.4vw, 13.5rem);
+  --text-display: clamp(4.25rem, 17vw, 13.5rem); /* full width below lg */
   --text-display--line-height: 0.84;
   --text-display--letter-spacing: -0.055em;
   --text-heading: clamp(2.5rem, 5.6vw, 5.25rem);
@@ -67,7 +67,8 @@ h2,
 h3 {
   text-wrap: balance;
 }
-p {
+p,
+li {
   text-wrap: pretty;
 }
 :focus-visible {
@@ -143,7 +144,7 @@ html.lenis body {
     position: absolute;
     inset: -18% -10% 30% -10%;
     pointer-events: none;
-    background: radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 240 214 / 0.2), transparent 70%);
+    background: radial-gradient(ellipse 44% 40% at 50% 46%, rgb(255 240 214 / 0.2), transparent 100%); /* stays inside its box: no hard edges */
     opacity: 0.85;
     transition: opacity 0.35s var(--ease-out);
   }
@@ -245,6 +246,13 @@ html.lenis body {
 .js-motion [data-load] {
   opacity: 0;
   animation: load-fallback 0s 2.5s forwards;
+}
+@media (max-width: 1023px) {
+  .js-motion [data-load="room"],
+  .js-motion [data-load="room"] [data-load] {
+    opacity: 1;
+    animation: none;
+  }
 }
 @keyframes load-fallback {
   to {

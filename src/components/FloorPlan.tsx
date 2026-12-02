@@ -77,7 +77,7 @@ export function FloorPlan() {
 
         {/* Desktop: the floor plan and the wayfinding links */}
         <nav aria-label="Main" className="sign pointer-events-auto hidden items-center gap-6 py-2 pl-4 pr-2 lg:flex">
-          <ol className="flex items-end gap-[3px]" aria-label="Rooms">
+          <ol className="flex items-end" aria-label="Rooms">
             {projects.map((p, i) => {
               const id = `room-${p.slug}`;
               const on = current === id;
@@ -88,14 +88,21 @@ export function FloorPlan() {
                     onClick={jump(id)}
                     aria-label={`Room ${i + 1}: ${p.title}`}
                     aria-current={on ? "location" : undefined}
+                    tabIndex={-1} /* a mouse shortcut; keyboard users reach the rooms through "Work" */
                     title={`Room ${i + 1}: ${p.title}`}
-                    className="block h-5 w-3.5 transition-[height] duration-300 ease-out"
-                    style={{
-                      background: on ? p.wall : "transparent",
-                      boxShadow: `inset 0 0 0 1.5px ${p.wall}`,
-                      height: on ? 26 : 20,
-                    }}
-                  />
+                    className="flex h-7 w-6 items-end justify-center"
+                  >
+                    {/* a 24px-tall hit area around a small drawn room */}
+                    <span
+                      aria-hidden
+                      className="block w-3.5 transition-[height] duration-300 ease-out"
+                      style={{
+                        background: on ? p.wall : "transparent",
+                        boxShadow: `inset 0 0 0 1.5px ${p.wall}`,
+                        height: on ? 26 : 20,
+                      }}
+                    />
+                  </Link>
                 </li>
               );
             })}

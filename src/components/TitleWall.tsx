@@ -12,7 +12,7 @@ export function TitleWall() {
         {/* The title wall */}
         <div id="top" data-plan className="relative flex flex-col justify-end bg-wall pb-[calc(clamp(28px,5vh,56px)+5vh)] pt-32 lg:w-[60%] lg:pt-0">
           <div className="px-[var(--margin)]">
-            <h1 id="title" className="text-display font-semibold text-ink">
+            <h1 id="title" className="text-display font-semibold text-ink lg:text-[clamp(4.25rem,12.4vw,13.5rem)]">
               <span className="mask"><span className="block" data-load="line">Designed</span></span>
               <span className="mask"><span className="block" data-load="line">and built.</span></span>
             </h1>
@@ -22,7 +22,7 @@ export function TitleWall() {
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-meta text-ink-soft" data-load>
               <Link href={`/work/${first.slug}`} className="btn btn--ink">
-                See room 1
+                Read the first case
               </Link>
               <span>Eight works on show</span>
               <span>Open to roles in the UAE, NL, LU or remote</span>
@@ -33,11 +33,11 @@ export function TitleWall() {
         {/* Room 1, seen through the doorway */}
         <div
           id={`room-${first.slug}`}
-          className="relative flex min-h-[90svh] flex-col justify-center overflow-hidden px-[var(--margin)] pb-[calc(clamp(28px,5vh,56px)+40px)] pt-28 text-wall-text lg:min-h-0 lg:w-[40%] lg:pt-24"
+          className="relative flex flex-col justify-center overflow-hidden px-[var(--margin)] pb-[calc(clamp(28px,5vh,56px)+48px)] pt-16 text-wall-text lg:w-[40%] lg:pt-24"
           style={{ background: first.wall }}
           data-load="room"
         >
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/25 to-transparent" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-black/25 to-transparent lg:block" />
           <div className="relative mx-auto w-full max-w-[560px]">
             <HungWork project={first} sizes="(min-width: 1024px) 34vw, 88vw" priority />
             <div className="mt-10 flex items-end justify-between gap-6" data-load>

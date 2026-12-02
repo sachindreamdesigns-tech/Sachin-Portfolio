@@ -43,7 +43,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         <div className="wrap">
           <div className="relative">
-            <span className="light" aria-hidden />
             <Frame project={p} sizes="(min-width: 1600px) 1488px, 94vw" priority />
           </div>
         </div>

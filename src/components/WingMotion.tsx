@@ -35,11 +35,14 @@ export function WingMotion() {
     rooms.forEach((room) => {
       const tl = gsap.timeline({
         defaults: { ease: EASE_OUT },
-        scrollTrigger: { trigger: room, start: "top 62%", once: true },
+        // Fires while the room is still entering, so the starting state is applied below the fold.
+        scrollTrigger: { trigger: room, start: "top 88%", once: true },
       });
-      tl.from(room.querySelector("[data-hang] .frame"), { y: -14, duration: 0.9 })
-        .from(room.querySelector("[data-hang] .light"), { opacity: 0, duration: 1.2 }, 0.1)
-        .from(room.querySelector("[data-label]"), { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.25);
+      // immediateRender: false keeps every work and label visible until its room is actually reached
+      // (print, full-page captures, a scroll that never triggers).
+      tl.from(room.querySelector("[data-hang] .frame"), { y: -14, duration: 0.9, immediateRender: false })
+        .from(room.querySelector("[data-hang] .light"), { opacity: 0, duration: 1.2, immediateRender: false }, 0.1)
+        .from(room.querySelector("[data-label]"), { clipPath: "inset(0 100% 0 0)", duration: 0.8, immediateRender: false }, 0.35);
     });
 
     ScrollTrigger.refresh();

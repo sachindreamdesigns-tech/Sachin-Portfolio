@@ -20,7 +20,7 @@ export function Wing() {
             data-plan
             data-room={p.wall}
             aria-labelledby={`room-${p.slug}-title`}
-            className="relative flex min-h-svh items-center py-[clamp(96px,16vh,170px)]"
+            className="relative flex items-center py-[clamp(72px,12vh,170px)] lg:min-h-svh"
             style={{ background: p.wall }}
           >
             <div className="wrap grid w-full grid-cols-1 items-end gap-x-6 gap-y-10 lg:grid-cols-12">

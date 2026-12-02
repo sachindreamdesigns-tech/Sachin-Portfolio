@@ -96,7 +96,7 @@ export function TokenPlayground() {
           <div className="flex items-center justify-between">
             <span
               className="rounded-full px-2.5 py-1 text-[0.8125rem] font-bold"
-              style={{ background: "color-mix(in srgb, var(--p) 14%, transparent)", color: "var(--p)" }}
+              style={{ background: "color-mix(in srgb, var(--p) 10%, transparent)", color: "color-mix(in srgb, var(--p) 80%, var(--t))" }}
             >
               New
             </span>
@@ -112,7 +112,7 @@ export function TokenPlayground() {
             Note
             <input
               placeholder="Rent for November"
-              className="bg-transparent font-normal"
+              className="bg-transparent font-normal placeholder:text-[var(--m)]"
               style={{
                 padding: "calc(var(--s) * 0.7) var(--s)",
                 borderRadius: "calc(var(--r) * 0.7)",

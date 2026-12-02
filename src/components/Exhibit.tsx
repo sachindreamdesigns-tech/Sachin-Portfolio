@@ -24,7 +24,8 @@ export function Frame({
             height={shot.height}
             alt={shot.alt}
             sizes={sizes}
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             quality={82}
           />
         </span>
@@ -53,9 +54,9 @@ export function HungWork({
     <Link
       href={`/work/${project.slug}`}
       className="work-link relative block"
-      aria-label={`${project.title}: view the case`}
       data-hang
     >
+      <span className="sr-only">{project.title}, view the case. </span>
       <span className="light" aria-hidden />
       <Frame project={project} sizes={sizes} priority={priority} />
     </Link>

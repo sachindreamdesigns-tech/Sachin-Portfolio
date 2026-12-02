@@ -8,7 +8,7 @@ colors:
   floor: "#D3CFC7"
   label: "#F6F6F3"
   wall-text: "#F2F0EA"
-  wall-text-soft: "#C9CCD2"
+  wall-text-soft: "rgb(242 240 234 / 0.8)"
   room-prussian: "#1F3A5F"
   room-oxide: "#8A3B2A"
   room-slate: "#4A4D52"
@@ -20,7 +20,7 @@ colors:
 typography:
   display-wall:
     fontFamily: "Switzer, ui-sans-serif, sans-serif"
-    fontSize: "clamp(4.25rem, 12.4vw, 13.5rem)"
+    fontSize: "clamp(4.25rem, 17vw, 13.5rem)" # 12.4vw from 1024px, where the title wall is 60% wide
     fontWeight: 600
     lineHeight: 0.84
     letterSpacing: "-0.055em"
@@ -127,7 +127,7 @@ Strategy: **contextual / full palette.** The neutral world (wall, ink, floor, la
 - `ink` #16181B: all text on light walls (14.9:1 on wall). `ink-soft` #55585D for secondary text (6.0:1).
 - `floor` #D3CFC7: the concrete strip under the title wall and rooms.
 - `label` #F6F6F3: tombstone labels and frame mats.
-- Room walls, one per project, all ≥ 4.8:1 with `wall-text-soft` and ≥ 5.3:1 with `wall-text`:
+- Room walls, one per project, all ≥ 4.8:1 with `wall-text-soft` (wall text at 80%, so it takes the room's tint) and ≥ 5.3:1 with `wall-text`:
   - Money Transfer Platform: `room-prussian` #1F3A5F
   - Property Snagging Tool: `room-oxide` #8A3B2A
   - Investigation AI (NDA): `room-slate` #4A4D52
