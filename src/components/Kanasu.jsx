@@ -33,6 +33,12 @@ export function Blueprint() {
       <path d="M582 392 V372 H700 V392" {...s(18)} />
       <path d="M940 316 V412" {...s(19)} />
       <circle cx="940" cy="310" r="7" {...s(19)} />
+      {/* Red pencil, added after the drawing: a loose loop round the figure and a note. */}
+      <g className="plot__mark" aria-hidden="true">
+        <path d="M508 248 C520 280 500 318 468 318 C432 318 420 290 424 266 C428 236 456 222 482 224 C504 226 516 238 514 256" {...s(38)} />
+        <path d="M512 238 L582 156" {...s(41)} />
+        <text x="590" y="152" className="plot__note">Me</text>
+      </g>
       <g className="plot__dim" style={{ "--i": 20 }}>
         <path d="M245 515 H755 M245 507 V523 M755 507 V523" />
         <text x="500" y="540">Bench 1.8 m</text>
