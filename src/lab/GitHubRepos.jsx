@@ -1,45 +1,42 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "../data.js";
 
 const USER = profile.github.split("/").filter(Boolean).pop();
+const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-// Pulls your latest public repos from GitHub, live. Shows nothing broken if there are none yet.
+// My latest public repos, fetched live from the GitHub API.
 export default function GitHubRepos() {
   const [state, setState] = useState({ status: "loading", repos: [] });
 
   useEffect(() => {
-    let alive = true;
-    fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=6`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((repos) => alive && setState({ status: "ok", repos: repos.filter((r) => !r.fork) }))
-      .catch(() => alive && setState({ status: "error", repos: [] }));
-    return () => { alive = false; };
+    const ctrl = new AbortController();
+    fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=6`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub returned ${r.status}`))))
+      .then((repos) => setState({ status: "ok", repos: repos.filter((r) => !r.fork) }))
+      .catch((e) => e.name !== "AbortError" && setState({ status: "error", repos: [] }));
+    return () => ctrl.abort();
   }, []);
 
-  if (state.status === "loading") return <p className="gh__note">Loading repos from GitHub…</p>;
+  if (state.status === "loading") return <p className="gh__note" role="status">Loading repositories from GitHub…</p>;
 
   if (!state.repos.length) {
     return (
-      <div className="gh__empty">
-        <p>My public repos will show up here automatically, straight from GitHub.</p>
-        <a className="btn btn--sm" href={profile.github} target="_blank" rel="noreferrer">VISIT MY GITHUB ↗</a>
+      <div className="gh__note">
+        <p>{state.status === "error" ? "GitHub didn't respond, so the list can't load right now." : "There are no public repositories yet. New ones will appear here automatically."}</p>
+        <a className="btn" href={profile.github} target="_blank" rel="noreferrer">Open my GitHub profile</a>
       </div>
     );
   }
 
   return (
-    <div className="gh">
+    <ul className="gh">
       {state.repos.map((r) => (
-        <a key={r.id} className="gh__repo" href={r.html_url} target="_blank" rel="noreferrer">
-          <strong>{r.name}</strong>
+        <li key={r.id}>
+          <a href={r.html_url} target="_blank" rel="noreferrer">{r.name}</a>
           <p>{r.description || "No description yet."}</p>
-          <span className="gh__meta">
-            {r.language && <span>● {r.language}</span>}
-            <span>★ {r.stargazers_count}</span>
-            <span>Updated {new Date(r.updated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
-          </span>
-        </a>
+          <p className="gh__meta">{[r.language, `${r.stargazers_count} stars`, `updated ${date(r.updated_at)}`].filter(Boolean).join(", ")}</p>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

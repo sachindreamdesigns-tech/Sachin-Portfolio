@@ -1,39 +1,48 @@
-import React, { useState } from "react";
-import { Reveal } from "./motion.jsx";
-import TokenPlayground from "../lab/TokenPlayground.jsx";
-import UxLab from "../lab/UxLab.jsx";
+import { useRef, useState } from "react";
+import Sheet from "./Sheet.jsx";
 import AuditTrailDemo from "../lab/AuditTrailDemo.jsx";
+import UxLab from "../lab/UxLab.jsx";
+import TokenPlayground from "../lab/TokenPlayground.jsx";
 import GitHubRepos from "../lab/GitHubRepos.jsx";
 
 const TABS = [
-  { id: "tokens", n: "01", label: "Design tokens", title: <>Design token <em>playground.</em></>, blurb: "Change a token and the whole component updates, with the CSS ready to copy. This is how a design system stays in sync with code.", node: <TokenPlayground /> },
-  { id: "ux", n: "02", label: "UX made visible", title: <>UX, made <em>visible.</em></>, blurb: "Flip a switch, watch the form react. Every one of these is a real decision I make on real products, and here you can feel the difference.", node: <UxLab /> },
-  { id: "audit", n: "03", label: "No silent edits", title: <>No silent <em>edits.</em></>, blurb: "In pharma software you can't just overwrite a number. Change the value: it needs a reason, gets signed and timestamped, and the original is kept.", node: <AuditTrailDemo /> },
-  { id: "github", n: "04", label: "Live from GitHub", title: <>Live from <em>GitHub.</em></>, blurb: "Fetched from the GitHub API every time you open this page.", node: <GitHubRepos /> },
+  { id: "audit", label: "Audit trail", blurb: "In pharma software you can't overwrite a number. Change the value: it needs a reason, gets a name and a timestamp, and the original stays on record.", Demo: AuditTrailDemo },
+  { id: "forms", label: "Form feedback", blurb: "Switch each practice off and watch the same sign-up form get harder to use. These are the checks I run on every form I design.", Demo: UxLab },
+  { id: "tokens", label: "Design tokens", blurb: "Change a token and the component follows, with the CSS ready to copy. It's how a design system and its code stay in step.", Demo: TokenPlayground },
+  { id: "github", label: "GitHub", blurb: "My latest public repositories, loaded from the GitHub API when you open this tab.", Demo: GitHubRepos },
 ];
 
-// The old Lab, one demo at a time so it stays calm.
 export default function Lab() {
   const [i, setI] = useState(0);
-  const tab = TABS[i];
+  const tabs = useRef([]);
+  const { id, blurb, Demo } = TABS[i];
+
+  // Arrow keys move between tabs, as in any native tab list.
+  const onKey = (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: TABS.length - 1 - i }[e.key];
+    if (d === undefined) return;
+    e.preventDefault();
+    const next = (i + d + TABS.length) % TABS.length;
+    setI(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
-    <section id="lab" className="section wrap">
-      <Reveal className="section__head"><p className="label"><span className="sec-n">IV</span> The proof · live demos</p><span className="label">Don't take my word for it. Click.</span></Reveal>
-      <Reveal className="tabs" role="tablist" style={{ "--i": i }}>
+    <Sheet id="lab" note="Small working pieces from my day-to-day. Use them; they're real code.">
+      <div className="tabs" role="tablist" aria-label="Demos" onKeyDown={onKey}>
         {TABS.map((t, k) => (
-          <button key={t.id} type="button" role="tab" aria-selected={i === k} className={i === k ? "is-on" : ""} onClick={() => setI(k)} data-cursor="Open">
-            <small>{t.n}</small>{t.label}
+          <button
+            key={t.id} ref={(el) => (tabs.current[k] = el)} type="button" role="tab" id={`tab-${t.id}`}
+            aria-selected={i === k} aria-controls={`panel-${t.id}`} tabIndex={i === k ? 0 : -1} onClick={() => setI(k)}
+          >
+            {t.label}
           </button>
         ))}
-        <i className="tabs__line" aria-hidden="true" />
-      </Reveal>
-      <div key={tab.id} className="lab-pane">
-        <div className="lab-pane__head">
-          <h2>{tab.title}</h2>
-          <p>{tab.blurb}</p>
-        </div>
-        {tab.node}
       </div>
-    </section>
+      <div className="lab-pane" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} key={id}>
+        <p className="lab-pane__blurb">{blurb}</p>
+        <Demo />
+      </div>
+    </Sheet>
   );
 }

@@ -1,71 +1,60 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const REASONS = ["Data entry error", "Instrument recalibrated", "Reviewer correction", "Other"];
 const now = () => new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
-// A pharma-style form field: no silent edits. Every change needs a reason and is logged.
+// A pharma-style field: no silent edits. Every change needs a reason and is logged.
 export default function AuditTrailDemo() {
   const [value, setValue] = useState("22.5");
   const [draft, setDraft] = useState("22.5");
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
-  const [log, setLog] = useState([
-    { at: "Original entry", user: "Demo Analyst", from: "—", to: "22.5", reason: "Initial recording" },
-  ]);
+  const [log, setLog] = useState([{ id: 0, at: "Original entry", user: "Demo analyst", from: "—", to: "22.5", reason: "Initial recording" }]);
 
   const save = (e) => {
     e.preventDefault();
-    if (draft.trim() === value) return setError("Nothing changed.");
-    if (!/^-?\d+(\.\d+)?$/.test(draft.trim())) return setError("Enter a number, e.g. 23.1");
-    if (!reason) return setError("A reason for change is required. No silent edits.");
-    setLog([{ at: now(), user: "You (Demo Reviewer)", from: value, to: draft.trim(), reason }, ...log]);
-    setValue(draft.trim());
+    const next = draft.trim();
+    if (next === value) return setError("The value hasn't changed, so there's nothing to sign.");
+    if (!/^-?\d+(\.\d+)?$/.test(next)) return setError("Enter a number, for example 23.1.");
+    if (!reason) return setError("Choose a reason for the change. Changes without a reason aren't saved.");
+    setLog([{ id: log.length, at: now(), user: "You (demo reviewer)", from: value, to: next, reason }, ...log]);
+    setValue(next);
     setReason("");
     setError("");
   };
 
   return (
-    <div className="lab-box audit">
+    <div className="audit">
       <form className="audit__form" onSubmit={save} noValidate>
-        <label className="audit__field">
-          <span>Batch B-1042 · Granulation temperature (°C)</span>
-          <input value={draft} onChange={(e) => { setDraft(e.target.value); setError(""); }} inputMode="decimal" />
-        </label>
-        <label className="audit__field">
-          <span>Reason for change <b>*</b></span>
-          <select value={reason} onChange={(e) => { setReason(e.target.value); setError(""); }}>
-            <option value="">Select a reason…</option>
-            {REASONS.map((r) => <option key={r}>{r}</option>)}
-          </select>
-        </label>
-        <button className="btn btn--sm" type="submit">SAVE & SIGN</button>
-        {error && <p className="audit__error" role="alert">{error}</p>}
+        <label htmlFor="audit-temp">Batch B-1042, granulation temperature (°C)</label>
+        <input id="audit-temp" value={draft} onChange={(e) => { setDraft(e.target.value); setError(""); }} inputMode="decimal" aria-describedby="audit-error" />
+        <label htmlFor="audit-reason">Reason for change</label>
+        <select id="audit-reason" value={reason} onChange={(e) => { setReason(e.target.value); setError(""); }} aria-describedby="audit-error">
+          <option value="">Choose a reason</option>
+          {REASONS.map((r) => <option key={r}>{r}</option>)}
+        </select>
+        <button className="btn btn--primary" type="submit">Save and sign</button>
+        <p className="audit__error" id="audit-error" role="alert">{error}</p>
       </form>
 
       <div className="audit__log">
-        <div className="audit__log-head">
-          <span>Audit trail</span>
-          <span className="audit__current">Current: <b>{value} °C</b></span>
-        </div>
-        <ol>
-          {log.map((l, i) => (
-            <li key={i}>
-              <div className="audit__change">
-                <s>{l.from}</s> → <b>{l.to}</b>
-              </div>
-              <div className="audit__meta">{l.user} · {l.at}</div>
-              <div className="audit__reason">{l.reason}</div>
-            </li>
-          ))}
-        </ol>
+        <p className="audit__current">Current value: <b className="num">{value} °C</b></p>
+        <table>
+          <caption>Audit trail, newest first</caption>
+          <thead><tr><th scope="col">Change</th><th scope="col">By</th><th scope="col">When</th><th scope="col">Reason</th></tr></thead>
+          <tbody>
+            {log.map((l) => (
+              <tr key={l.id}>
+                <td className="num"><s>{l.from}</s> to <b>{l.to}</b></td>
+                <td>{l.user}</td>
+                <td className="num">{l.at}</td>
+                <td>{l.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="audit__alcoa">This follows four of the ALCOA+ principles: every change is <b>attributable</b> to a person, recorded <b>contemporaneously</b>, keeps the <b>original</b>, and is checked for <b>accuracy</b>.</p>
       </div>
-
-      <ul className="alcoa">
-        <li><b>A</b>ttributable: every change has a user</li>
-        <li><b>C</b>ontemporaneous: timestamped when it happens</li>
-        <li><b>O</b>riginal: the first value is never lost</li>
-        <li><b>A</b>ccurate: input is validated, reasons required</li>
-      </ul>
     </div>
   );
 }

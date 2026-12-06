@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 function scrollToHash(hash, tries = 12) {
   if (!hash) return window.scrollTo(0, 0);
   const el = document.getElementById(hash);
-  if (el) return el.scrollIntoView({ behavior: "smooth" });
-  if (tries > 0) setTimeout(() => scrollToHash(hash, tries - 1), 40); // page is still mounting
+  if (el) return el.scrollIntoView();
+  if (tries > 0) setTimeout(() => scrollToHash(hash, tries - 1), 40); // the page is still mounting
 }
+
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function navigate(to) {
   const [p, hash] = to.split("#");
@@ -14,15 +16,11 @@ export function navigate(to) {
   const change = pathname !== window.location.pathname;
   const go = () => {
     window.history.pushState({}, "", to);
-    if (change) {
-      window.dispatchEvent(new PopStateEvent("popstate"));
-      if (!hash) window.scrollTo(0, 0);
-    }
-    if (hash) scrollToHash(hash);
-    else if (!change) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (change) window.dispatchEvent(new PopStateEvent("popstate"));
+    scrollToHash(hash);
   };
-  // App registers a page-wipe; it calls go() once the screen is covered.
-  if (change && window.__routeTransition) window.__routeTransition(go);
+  // Cross-fade between pages where the browser supports it.
+  if (change && document.startViewTransition && !reduced()) document.startViewTransition(go);
   else go();
 }
 
@@ -37,15 +35,16 @@ export function usePath() {
 }
 
 export function Link({ to, children, onClick, ...rest }) {
-  if (to.startsWith("http") || to.startsWith("mailto:") || to.startsWith("tel:")) {
-    return <a href={to} target={to.startsWith("http") ? "_blank" : undefined} rel="noreferrer" {...rest}>{children}</a>;
+  if (/^(https?:|mailto:|tel:)/.test(to)) {
+    const external = to.startsWith("http");
+    return <a href={to} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} {...rest}>{children}</a>;
   }
   return (
     <a
       href={to}
       onClick={(e) => {
         onClick?.(e);
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         navigate(to);
       }}

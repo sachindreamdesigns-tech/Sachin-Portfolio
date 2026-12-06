@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePath } from "./router.jsx";
 import Nav from "./components/Nav.jsx";
-import Hud from "./components/Hud.jsx";
-import Preloader from "./components/Preloader.jsx";
-import { Cursor, reduced, useScrambleHover } from "./components/motion.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 
@@ -16,42 +13,24 @@ const redirects = {
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
-  const [loading, setLoading] = useState(() => {
-    const show = path === "/"; // plays on every visit to the home page
-    if (show) document.documentElement.classList.add("loading"); // set before children read it
-    return show;
-  });
-  const [wipe, setWipe] = useState("idle"); // idle | in | out
-  useScrambleHover();
 
   useEffect(() => {
     if (!target) return;
     window.history.replaceState({}, "", target);
     window.dispatchEvent(new PopStateEvent("popstate"));
-    const h = target.split("#")[1];
-    if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView(), 80);
   }, [target]);
 
-  // A panel wipes across the screen between pages.
-  useEffect(() => {
-    window.__routeTransition = (go) => {
-      if (reduced()) return go();
-      setWipe("in");
-      setTimeout(() => { go(); setWipe("out"); setTimeout(() => setWipe("idle"), 750); }, 650);
-    };
-    return () => { delete window.__routeTransition; };
-  }, []);
-
-  const page = path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />;
   return (
     <>
-      {loading && <Preloader onDone={() => setLoading(false)} />}
       <a href="#main" className="skip">Skip to content</a>
-      <Cursor />
       <Nav />
-      <Hud />
-      <main id="main" key={path} className="page">{page}</main>
-      <div className={`wipe wipe--${wipe}`} aria-hidden="true"><span>Sachin<i>.</i></span></div>
+      <main id="main">
+        {path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />}
+      </main>
+      <footer className="foot wrap">
+        <p>Drawn in Bengaluru, built with React and plain CSS. © {new Date().getFullYear()} Sachin M.</p>
+        <a href="#main">Back to top</a>
+      </footer>
     </>
   );
 }

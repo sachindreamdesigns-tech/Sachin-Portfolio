@@ -1,81 +1,72 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
+// Change a few design tokens and watch a component and its CSS follow.
 const SWATCHES = [
-  { name: "Blue", hex: "#2563EB" },
-  { name: "Amber", hex: "#F59E0B" },
-  { name: "Emerald", hex: "#059669" },
-  { name: "Rose", hex: "#E11D48" },
-  { name: "Violet", hex: "#7C3AED" },
+  { name: "Prussian", value: "oklch(0.42 0.12 258)" },
+  { name: "Red pencil", value: "oklch(0.53 0.19 28)" },
+  { name: "Moss", value: "oklch(0.5 0.1 150)" },
+  { name: "Ochre", value: "oklch(0.54 0.12 70)" },
+  { name: "Graphite", value: "oklch(0.35 0.01 250)" },
 ];
+const SURFACES = {
+  light: { surface: "oklch(0.99 0.003 240)", text: "oklch(0.25 0.03 255)", muted: "oklch(0.48 0.03 255)", line: "oklch(0.86 0.01 250)" },
+  dark: { surface: "oklch(0.24 0.02 255)", text: "oklch(0.96 0.01 240)", muted: "oklch(0.78 0.02 245)", line: "oklch(0.38 0.02 255)" },
+};
 
-// Live demo: change design tokens and watch a mini UI and its code update.
 export default function TokenPlayground() {
-  const [primary, setPrimary] = useState(SWATCHES[0].hex);
-  const [radius, setRadius] = useState(14);
+  const [primary, setPrimary] = useState(SWATCHES[0]);
+  const [radius, setRadius] = useState(4);
   const [space, setSpace] = useState(16);
-  const [dark, setDark] = useState(false);
+  const [mode, setMode] = useState("light");
   const [copied, setCopied] = useState(false);
+  const s = SURFACES[mode];
 
   const css = `:root {
-  --color-primary: ${primary};
+  --color-accent: ${primary.value};
+  --color-surface: ${s.surface};
+  --color-text: ${s.text};
   --radius: ${radius}px;
   --space: ${space}px;
-  --surface: ${dark ? "#0F172A" : "#FFFFFF"};
-  --text: ${dark ? "#F8FAFC" : "#0F172A"};
 }`;
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(css); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
-
-  const vars = {
-    "--p": primary, "--r": `${radius}px`, "--s": `${space}px`,
-    "--surface": dark ? "#0F172A" : "#FFFFFF", "--t": dark ? "#F8FAFC" : "#0F172A",
-    "--m": dark ? "#94A3B8" : "#64748B", "--l": dark ? "#1E293B" : "#E5E7EB",
+    try { await navigator.clipboard.writeText(css); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch {}
   };
 
   return (
-    <div className="lab-box">
-      <div className="tp">
-        <div className="tp__controls">
-          <fieldset>
-            <legend>Primary colour</legend>
-            <div className="tp__swatches">
-              {SWATCHES.map((s) => (
-                <button key={s.hex} type="button" className={`tp__swatch ${primary === s.hex ? "is-on" : ""}`} style={{ background: s.hex }} onClick={() => setPrimary(s.hex)} aria-label={s.name} aria-pressed={primary === s.hex} />
-              ))}
-            </div>
-          </fieldset>
-          <label className="tp__range">
-            <span>Corner radius <b>{radius}px</b></span>
-            <input type="range" min="0" max="28" value={radius} onChange={(e) => setRadius(+e.target.value)} />
-          </label>
-          <label className="tp__range">
-            <span>Spacing <b>{space}px</b></span>
-            <input type="range" min="8" max="28" step="2" value={space} onChange={(e) => setSpace(+e.target.value)} />
-          </label>
-          <label className="tp__toggle">
-            <input type="checkbox" checked={dark} onChange={(e) => setDark(e.target.checked)} />
-            <span>Dark surface</span>
-          </label>
-        </div>
+    <div className="tp">
+      <div className="tp__controls">
+        <fieldset>
+          <legend>Accent</legend>
+          <div className="tp__swatches">
+            {SWATCHES.map((sw) => (
+              <button key={sw.name} type="button" className="tp__swatch" style={{ background: sw.value }} onClick={() => setPrimary(sw)} aria-label={sw.name} aria-pressed={primary === sw} title={sw.name} />
+            ))}
+          </div>
+        </fieldset>
+        <label className="tp__range">
+          <span>Corner radius <b className="num">{radius} px</b></span>
+          <input type="range" min="0" max="16" step="2" value={radius} onChange={(e) => setRadius(+e.target.value)} />
+        </label>
+        <label className="tp__range">
+          <span>Spacing <b className="num">{space} px</b></span>
+          <input type="range" min="8" max="32" step="4" value={space} onChange={(e) => setSpace(+e.target.value)} />
+        </label>
+        <label className="switch">
+          <input type="checkbox" role="switch" checked={mode === "dark"} onChange={(e) => setMode(e.target.checked ? "dark" : "light")} />
+          <span className="switch__label">Dark surface</span>
+        </label>
+      </div>
 
-        <div className="tp__preview" style={vars}>
-          <div className="tp-card">
-            <div className="tp-card__top">
-              <span className="tp-badge">New</span>
-              <span className="tp-muted">Order #2048</span>
-            </div>
-            <h4>Transfer ₹25,000 to Priya</h4>
-            <p className="tp-muted">Arrives in about 2 minutes. No fees today.</p>
-            <label className="tp-field">
-              <span>Note</span>
-              <input placeholder="Rent for November" />
-            </label>
-            <div className="tp-actions">
-              <button type="button" className="tp-btn tp-btn--ghost">Cancel</button>
-              <button type="button" className="tp-btn">Send money</button>
-            </div>
+      <div className="tp__stage" style={{ "--p": primary.value, "--r": `${radius}px`, "--s": `${space}px`, "--surface": s.surface, "--t": s.text, "--m": s.muted, "--l": s.line }}>
+        <div className="tp-card">
+          <p className="tp-card__meta">Transfer #2048</p>
+          <p className="tp-card__title">Send ₹25,000 to Priya</p>
+          <p className="tp-card__meta">Arrives in about 2 minutes. No fee.</p>
+          <label className="tp-card__field">Note<input placeholder="Rent for November" /></label>
+          <div className="tp-card__actions">
+            <button type="button" className="tp-btn tp-btn--quiet">Cancel</button>
+            <button type="button" className="tp-btn">Send money</button>
           </div>
         </div>
       </div>
@@ -83,7 +74,7 @@ export default function TokenPlayground() {
       <div className="tp__code">
         <div className="tp__code-head">
           <span>tokens.css</span>
-          <button type="button" onClick={copy}>{copied ? "Copied ✓" : "Copy"}</button>
+          <button type="button" className="btn btn--small" onClick={copy}>{copied ? "Copied" : "Copy CSS"}</button>
         </div>
         <pre><code>{css}</code></pre>
       </div>

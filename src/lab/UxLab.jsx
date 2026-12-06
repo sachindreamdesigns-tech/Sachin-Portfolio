@@ -1,111 +1,60 @@
-import React, { useRef, useState } from "react";
-import { FiCheck, FiAlertTriangle, FiLoader } from "react-icons/fi";
+import { useRef, useState } from "react";
 
-/*
-  A live, interactive demo: flip the switches and watch the sample
-  sign-up form (and its score) improve or fall apart in real time.
-  This is the point of the Lab — UX isn't a slide, it's something you
-  can feel the moment it's missing.
-*/
+// The same sign-up form with six everyday practices you can switch off one at a time.
 const FACTORS = [
-  {
-    key: "contrast",
-    weight: 18,
-    label: "Text contrast",
-    good: "Ink reads clearly against the background",
-    bad: "Grey-on-grey text, easy to miss",
-  },
-  {
-    key: "feedback",
-    weight: 16,
-    label: "Interactive feedback",
-    good: "Buttons and fields show hover & focus states",
-    bad: "Nothing visibly reacts to the cursor",
-  },
-  {
-    key: "validation",
-    weight: 18,
-    label: "Inline validation",
-    good: "Errors show the moment you type",
-    bad: "Errors only appear after you submit",
-  },
-  {
-    key: "loading",
-    weight: 16,
-    label: "Loading feedback",
-    good: "Button shows a spinner while saving",
-    bad: "Click and… nothing, did it even work?",
-  },
-  {
-    key: "target",
-    weight: 16,
-    label: "Tap target size",
-    good: "Comfortable 44px touch targets",
-    bad: "Cramped, easy to mis-tap",
-  },
-  {
-    key: "motion",
-    weight: 16,
-    label: "Motion & transitions",
-    good: "Smooth, purposeful transitions",
-    bad: "Instant, jarring state changes",
-  },
+  { key: "contrast", weight: 18, label: "Text contrast", good: "Text reads clearly against the background.", bad: "Grey on grey. Easy to miss, hard to read." },
+  { key: "labels", weight: 16, label: "Visible labels", good: "Each field keeps its label above it.", bad: "The label is a placeholder and vanishes as you type." },
+  { key: "timing", weight: 18, label: "Validation timing", good: "An error appears when you leave the field.", bad: "An error appears on the first keystroke, before you've finished." },
+  { key: "loading", weight: 16, label: "Progress", good: "The button says what it's doing while it saves.", bad: "You click, and nothing visibly happens." },
+  { key: "target", weight: 16, label: "Target size", good: "44 px controls, comfortable to tap.", bad: "Cramped controls that are easy to miss." },
+  { key: "focus", weight: 16, label: "Keyboard focus", good: "You can always see which control has focus.", bad: "The focus outline is removed." },
 ];
 
-const verdictFor = (score) => {
-  if (score >= 85) return { label: "Delightful", note: "Low friction. Users finish the task without thinking about the UI." };
-  if (score >= 60) return { label: "Usable", note: "It works, but there's friction a user will notice and remember." };
-  if (score >= 35) return { label: "Frustrating", note: "Some users will hesitate, mis-tap, or abandon the form here." };
-  return { label: "Users will bounce", note: "This combination is enough to make people give up and leave." };
-};
+const verdict = (score) =>
+  score >= 85 ? "Low friction. People finish without thinking about the form."
+  : score >= 60 ? "It works, but people will notice the friction."
+  : score >= 35 ? "Some people will hesitate, mis-tap or give up here."
+  : "This is enough to make people leave.";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function SignupDemo({ on }) {
   const [email, setEmail] = useState("sachin@");
-  const [touched, setTouched] = useState(false);
+  const [left, setLeft] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | saving | done
-  const timer = useRef(null);
+  const timer = useRef(0);
 
-  const valid = EMAIL_RE.test(email);
-  const showError = !valid && (on.validation ? email.length > 0 : touched);
+  const valid = EMAIL.test(email);
+  const showError = !valid && (on.timing ? left : email.length > 0);
 
   const submit = (e) => {
     e.preventDefault();
-    setTouched(true);
+    setLeft(true);
     if (!valid) return;
     setStatus("saving");
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setStatus("done"), on.loading ? 1100 : 1100);
+    timer.current = setTimeout(() => setStatus("done"), 1200);
   };
 
+  const off = FACTORS.filter((f) => !on[f.key]).map((f) => `demo--no-${f.key}`).join(" ");
   return (
-    <form
-      className={`lab-demo ${on.contrast ? "" : "lab-demo--lowcontrast"} ${on.feedback ? "" : "lab-demo--noFeedback"} ${on.target ? "" : "lab-demo--small"} ${on.motion ? "" : "lab-demo--noMotion"}`}
-      onSubmit={submit}
-      noValidate
-    >
-      <p className="lab-demo__label">Full name</p>
-      <input className="lab-demo__input" defaultValue="Sachin M" />
-
-      <p className="lab-demo__label">Email</p>
+    <form className={`demo ${off}`} onSubmit={submit} noValidate>
+      {on.labels && <label htmlFor="demo-name">Full name</label>}
+      <input id="demo-name" defaultValue="" placeholder={on.labels ? "" : "Full name"} aria-label={on.labels ? undefined : "Full name"} />
+      {on.labels && <label htmlFor="demo-email">Email</label>}
       <input
-        className={`lab-demo__input ${showError ? "is-error" : ""}`}
-        value={email}
-        onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
-        onBlur={() => setTouched(true)}
+        id="demo-email" value={email} placeholder={on.labels ? "" : "Email"} aria-label={on.labels ? undefined : "Email"}
+        aria-invalid={showError} aria-describedby="demo-email-msg"
+        onChange={(e) => { setEmail(e.target.value); setLeft(false); setStatus("idle"); }}
+        onBlur={() => setLeft(true)}
       />
-      {showError && (
-        <p className="lab-demo__hint lab-demo__hint--error"><FiAlertTriangle /> Enter a valid email address</p>
-      )}
-      {!showError && valid && on.validation && (
-        <p className="lab-demo__hint lab-demo__hint--ok"><FiCheck /> Looks good</p>
-      )}
-
-      <button type="submit" className="lab-demo__submit" disabled={status === "saving"}>
-        {status === "saving" && on.loading ? <><FiLoader className="lab-demo__spin" /> Creating account…</> : status === "done" ? "Account created ✓" : "Create account"}
+      <p id="demo-email-msg" className={`demo__msg ${showError ? "is-error" : ""}`}>
+        {showError ? "Enter an email address like name@company.com." : ""}
+      </p>
+      <button type="submit" disabled={status === "saving"}>
+        {status === "done" ? "Account created" : status === "saving" && on.loading ? "Creating account…" : "Create account"}
       </button>
-      {status === "saving" && !on.loading && <p className="lab-demo__hint">Nothing visible is happening right now — would you click again?</p>}
+      {status === "saving" && !on.loading && <p className="demo__msg">(Nothing visible is happening. Would you click again?)</p>}
     </form>
   );
 }
@@ -113,45 +62,31 @@ function SignupDemo({ on }) {
 export default function UxLab() {
   const [on, setOn] = useState(() => Object.fromEntries(FACTORS.map((f) => [f.key, true])));
   const score = FACTORS.reduce((s, f) => s + (on[f.key] ? f.weight : 0), 0);
-  const verdict = verdictFor(score);
-  const toggle = (key) => setOn((s) => ({ ...s, [key]: !s[key] }));
   const setAll = (v) => setOn(Object.fromEntries(FACTORS.map((f) => [f.key, v])));
 
   return (
-    <div className="lab-box lab">
-      <div className="lab__panel">
-        <div className="lab__score">
-          <div className="lab__gauge">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="52" className="lab__gauge-track" />
-              <circle cx="60" cy="60" r="52" className="lab__gauge-fill" style={{ strokeDashoffset: `${327 - (327 * score) / 100}` }} />
-            </svg>
-            <div className="lab__gauge-num"><b>{score}</b><span>/ 100</span></div>
-          </div>
-          <p className="lab__verdict">{verdict.label}</p>
-          <p className="lab__note">{verdict.note}</p>
-          <div className="lab__presets">
-            <button type="button" className="chip-btn" onClick={() => setAll(true)}>All good</button>
-            <button type="button" className="chip-btn" onClick={() => setAll(false)}>All bad</button>
-          </div>
+    <div className="ux">
+      <div className="ux__controls">
+        <p className="ux__score" aria-live="polite"><b className="num">{score}</b> / 100. {verdict(score)}</p>
+        <div className="ux__presets">
+          <button type="button" className="btn btn--small" onClick={() => setAll(true)}>Turn all on</button>
+          <button type="button" className="btn btn--small" onClick={() => setAll(false)}>Turn all off</button>
         </div>
-        <ul className="lab__factors">
+        <ul className="ux__factors">
           {FACTORS.map((f) => (
-            <li key={f.key} className={on[f.key] ? "is-on" : "is-off"}>
-              <button type="button" role="switch" aria-checked={on[f.key]} className="lab__switch" onClick={() => toggle(f.key)}>
-                <span className="lab__switch-track"><span className="lab__switch-thumb" /></span>
-              </button>
-              <div>
-                <p className="lab__factor-label">{f.label} <span className="lab__weight">+{f.weight}</span></p>
-                <p className="lab__factor-desc">{on[f.key] ? f.good : f.bad}</p>
-              </div>
+            <li key={f.key}>
+              <label className="switch">
+                <input type="checkbox" role="switch" checked={on[f.key]} onChange={() => setOn((s) => ({ ...s, [f.key]: !s[f.key] }))} />
+                <span className="switch__label">{f.label} <span className="muted">+{f.weight}</span></span>
+              </label>
+              <p className="ux__desc">{on[f.key] ? f.good : f.bad}</p>
             </li>
           ))}
         </ul>
       </div>
-      <div className="lab__preview">
-        <p className="lab__preview-label">Live preview. Type an email, then submit.</p>
-        <SignupDemo on={on} key="demo" />
+      <div className="ux__preview">
+        <p className="ux__hint">Try it: type an email, leave the field, then create the account.</p>
+        <SignupDemo on={on} />
       </div>
     </div>
   );
