@@ -37,10 +37,19 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--s-1` … `--s-10`).
 Radius: 2 px on controls, 0 on sheets and tables. No shadows: depth comes from line weight, as on paper.
 
 ## Motion
-- `--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1)`, `--ease-in: cubic-bezier(0.4, 0, 1, 1)`; 120 ms press, 220 ms hover and tabs, 1600 ms for the signature moment.
-- Signature moment: on the first visit the cover drawing plots itself, line by line, once.
-- User-driven: the detail lens follows the pointer or keyboard; page changes cross-fade with the View Transitions API.
-- Reduced motion: the drawing appears complete, the lens sits still, no transitions.
+- `--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1)`, `--ease-in: cubic-bezier(0.4, 0, 1, 1)`. 120 ms press, 150–260 ms hover, toggles and tabs, 300–520 ms for moves across the page. Movement uses transform and opacity, with two documented exceptions that are clip-path reveals: the X-ray lens and the theme switch. Colour changes fade.
+- Signature moment (first visit only): the name rises out of its baseline, the cover drawing plots itself line by line, then a red-pencil loop marks "Me" on the bench.
+- Second moment: switching theme develops the new print outwards from the toggle (View Transitions API, clip-path circle).
+- Micro-interactions, each answering an action:
+  - Nav and lab tabs: one underline slides to the current sheet or tab (`useIndicator.js`).
+  - Buttons press to 97%; secondary buttons fill with ink from the left on hover.
+  - Short links draw a 2 px line over their 1 px underline.
+  - Work schedule: a bar marks the row being viewed; the view crossfades to the new project.
+  - Revisions: the triangle turns red pencil when you read that row.
+  - X-ray lens glides between positions and grows slightly when the frame is in use.
+  - Switches settle with a small overshoot; "Copy address" and a sent message confirm with a tick that draws.
+- No scroll-triggered entrances, no loops, nothing autoplays after the cover.
+- Reduced motion: everything is shown in its final state; no movement, no transitions.
 
 ## Voice
 Plain, first person, specific. Name the industry, the regulation, the number. Example: "In pharma software you can't overwrite a number. Every change needs a reason, a name and a timestamp."
