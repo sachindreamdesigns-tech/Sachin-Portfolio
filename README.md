@@ -1,4 +1,50 @@
-# Sachin M — Portfolio
+# Sachin M, portfolio
 
-Two sides of the same coin: a clean **Designer** side (default) and a loud **Builder** side, joined by a coin flip.
-React + Vite, plain CSS with light/dark themes, and a Vercel serverless function for the contact form.
+The portfolio of Sachin M, product designer and frontend developer. The site is set out like an engineering drawing set: each section is a numbered sheet, the work is a drawing schedule, and experience is a revision table. DESIGN.md explains the visual system.
+
+## Run it locally
+
+You need Node 20.19 or newer (Vite 7 requires it).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+To check a production build:
+
+```bash
+npm run build
+npm run preview    # serves dist/ at http://localhost:4173
+```
+
+## Where things live
+
+| Path | What it holds |
+| --- | --- |
+| `src/data.js` | All the copy: profile, projects, experience, skills. Edit text here. |
+| `src/components/` | One file per sheet (Cover, HowIWork, Schedule, About, Revisions, Lab, Contact) plus Nav and Sheet. |
+| `src/lab/` | The four working demos in the Lab sheet. |
+| `src/pages/` | The home page and the case study page (`/projects/:slug`). |
+| `src/router.jsx` | A small router built on the History API, with view transitions where the browser supports them. |
+| `src/styles.css` | Every style, with design tokens at the top. |
+| `public/work/` | Project screens as WebP, 1600 px wide. |
+| `public/fonts/` | Self-hosted Archivo and B612 Mono. |
+| `api/contact.js` | Vercel function that sends the contact form through Resend. |
+
+## Add a project
+
+1. Export the screens at 1600 px wide as WebP into `public/work/`.
+2. Add an entry to `projects` in `src/data.js`, using `img(name, width, height, alt)` for each image. Write real alt text.
+3. The schedule table and the case page pick it up automatically.
+
+## Contact form
+
+The form posts to `/api/contact`, which only runs on Vercel (or under `vercel dev`). Set these environment variables in the Vercel project:
+
+- `RESEND_API_KEY`: an API key from resend.com
+- `CONTACT_TO`: the address that receives messages
+
+## Deploy
+
+Push to the branch Vercel watches. `vercel.json` rewrites every route to `index.html` so case study URLs work on refresh.
