@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Sheet from "./Sheet.jsx";
+import Section from "./Section.jsx";
 import ContactForm from "./ContactForm.jsx";
 import { profile } from "../data.js";
 
@@ -29,18 +29,17 @@ function CopyEmail() {
 export default function Contact() {
   const links = [["LinkedIn", profile.linkedin], ["Behance", profile.behance], ["GitHub", profile.github]];
   return (
-    <Sheet id="contact" className="contact">
+    <Section id="contact" field="marigold" className="contact" title="If you're hiring a product designer who also builds the frontend, write to me.">
       <div className="contact__grid">
         <div>
-          <p className="contact__lead">If you're hiring a product designer who also builds the frontend, write to me.</p>
           <CopyEmail />
           <ul className="contact__links">
             {links.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}
             <li><a href={profile.resume} download="Sachin_M_Resume.pdf">Resume (PDF)</a></li>
           </ul>
         </div>
-        <ContactForm />
+        <div className="field-paper contact__card"><ContactForm /></div>
       </div>
-    </Sheet>
+    </Section>
   );
 }

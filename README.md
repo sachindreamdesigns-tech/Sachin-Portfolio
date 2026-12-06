@@ -1,6 +1,6 @@
 # Sachin M, portfolio
 
-The portfolio of Sachin M, product designer and frontend developer. The site is set out like an engineering drawing set: each section is a numbered sheet, the work is a drawing schedule, and experience is a revision table. DESIGN.md explains the visual system.
+The portfolio of Sachin M, product designer and frontend developer. DESIGN.md explains the visual system: four colour fields, one type family, and a pile of project prints in the hero.
 
 ## Run it locally
 
@@ -23,8 +23,8 @@ npm run preview    # serves dist/ at http://localhost:4173
 | Path | What it holds |
 | --- | --- |
 | `src/data.js` | All the copy: profile, projects, experience, skills. Edit text here. |
-| `src/components/` | One file per sheet (Cover, HowIWork, Schedule, About, Revisions, Lab, Contact) plus Nav and Sheet. |
-| `src/lab/` | The four working demos in the Lab sheet. |
+| `src/components/` | One file per section (Hero, Work, HowIWork, Experience, About, Lab, Contact) plus Nav, Section and the X-ray. |
+| `src/lab/` | The four working demos in the Lab section. |
 | `src/pages/` | The home page and the case study page (`/projects/:slug`). |
 | `src/router.jsx` | A small router built on the History API, with view transitions where the browser supports them. |
 | `src/styles.css` | Every style, with design tokens at the top. |
@@ -36,7 +36,7 @@ npm run preview    # serves dist/ at http://localhost:4173
 
 1. Export the screens at 1600 px wide as WebP into `public/work/`.
 2. Add an entry to `projects` in `src/data.js`, using `img(name, width, height, alt)` for each image. Write real alt text.
-3. The schedule table and the case page pick it up automatically.
+3. Add `featured: true` to show it as a large case study; otherwise it appears under "More work". The case page is built automatically.
 
 ## Contact form
 

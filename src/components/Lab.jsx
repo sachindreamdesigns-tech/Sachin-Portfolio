@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import Sheet from "./Sheet.jsx";
+import Section from "./Section.jsx";
 import { useIndicator } from "./useIndicator.js";
 import AuditTrailDemo from "../lab/AuditTrailDemo.jsx";
 import UxLab from "../lab/UxLab.jsx";
@@ -31,7 +31,7 @@ export default function Lab() {
   };
 
   return (
-    <Sheet id="lab" note="Small working pieces from my day-to-day. Use them; they're real code.">
+    <Section id="lab" note="Small working pieces from my day-to-day. Use them; they're real code.">
       <div ref={list} className="tabs ind" role="tablist" aria-label="Demos" onKeyDown={onKey}>
         {TABS.map((t, k) => (
           <button
@@ -46,6 +46,6 @@ export default function Lab() {
         <p className="lab-pane__blurb">{blurb}</p>
         <Demo />
       </div>
-    </Sheet>
+    </Section>
   );
 }

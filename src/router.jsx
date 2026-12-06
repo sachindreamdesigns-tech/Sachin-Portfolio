@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 // A tiny router so the site needs no extra packages.
-function scrollToHash(hash, tries = 12) {
-  if (!hash) return window.scrollTo(0, 0);
+function scrollToHash(hash, behavior = "instant", tries = 12) {
+  if (!hash) return window.scrollTo({ top: 0, behavior });
   const el = document.getElementById(hash);
-  if (el) return el.scrollIntoView();
-  if (tries > 0) setTimeout(() => scrollToHash(hash, tries - 1), 40); // the page is still mounting
+  if (el) return el.scrollIntoView({ behavior });
+  if (tries > 0) setTimeout(() => scrollToHash(hash, behavior, tries - 1), 40); // the page is still mounting
 }
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,10 +17,12 @@ export function navigate(to) {
   const change = pathname !== window.location.pathname;
   const go = () => {
     window.history.pushState({}, "", to);
-    if (change) window.dispatchEvent(new PopStateEvent("popstate"));
-    scrollToHash(hash);
+    // Render the new page synchronously, so the view transition captures it rather than the old one.
+    if (change) flushSync(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    // Smooth within the page; instant across pages, so the transition captures the new page in place.
+    scrollToHash(hash, change ? "instant" : "smooth");
   };
-  // Cross-fade between pages where the browser supports it.
+  // Cross-fade between pages where the browser supports it; shared screenshots morph.
   if (change && document.startViewTransition && !reduced()) document.startViewTransition(go);
   else go();
 }

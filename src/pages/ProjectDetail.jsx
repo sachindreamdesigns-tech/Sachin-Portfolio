@@ -1,9 +1,15 @@
 import { Link } from "../router.jsx";
 import { usePageTitle } from "./Home.jsx";
-import { pad } from "../components/Sheet.jsx";
 import { projects } from "../data.js";
 
-// A case study laid out as one drawing sheet: title block, views, numbered notes.
+// Shares its view-transition name with the same screenshot on the home page, so it grows into place.
+const shotName = (slug) => ({ viewTransitionName: `shot-${slug}` });
+
+function splitResult(result) {
+  const m = result?.match(/^([+-]?\d+%)\s+(.+)$/);
+  return m ? { value: m[1], label: m[2][0].toUpperCase() + m[2].slice(1) } : null;
+}
+
 export default function ProjectDetail({ slug }) {
   const idx = projects.findIndex((p) => p.slug === slug);
   const p = projects[idx];
@@ -11,59 +17,71 @@ export default function ProjectDetail({ slug }) {
 
   if (!p) {
     return (
-      <section className="wrap case">
-        <h1 className="case__title">There's no project at this address.</h1>
-        <p className="case__lead">It may have been renamed. All the work is listed on the home page.</p>
-        <Link to="/#work" className="btn btn--primary">See all projects</Link>
+      <section className="case__head field-ink">
+        <div className="wrap">
+          <h1 className="case__title">There's no project at this address.</h1>
+          <p className="case__lead">It may have been renamed. All the work is on the home page.</p>
+          <Link to="/#work" className="btn btn--cta">See all projects</Link>
+        </div>
       </section>
     );
   }
+
   const next = projects[(idx + 1) % projects.length];
+  const [hero, ...rest] = p.images;
+  const r = splitResult(p.result);
 
   return (
-    <article className="wrap case">
-      <Link to="/#work" className="case__back">Back to all work</Link>
-      <header className="case__head">
-        <p className="sheet__no">Sheet 02.{pad(idx + 1)}</p>
-        <h1 className="case__title">{p.title}</h1>
-        <p className="case__lead">{p.summary}</p>
-        <dl className="case__fields">
-          <div><dt>Client</dt><dd>{p.client}</dd></div>
-          <div><dt>My part</dt><dd>{p.role}</dd></div>
-          <div><dt>Sector</dt><dd>{p.sector}</dd></div>
-          <div><dt>Year</dt><dd>{p.year}</dd></div>
-          {p.result && <div><dt>Result</dt><dd>{p.result}</dd></div>}
-        </dl>
+    <article className="case">
+      <header className={`case__head field-ink ${hero ? "has-shot" : ""}`}>
+        <div className="wrap">
+          <Link to="/#work" className="case__back">Back to all work</Link>
+          <p className="case__meta">{p.sector}, {p.year}</p>
+          <h1 className="case__title">{p.title}</h1>
+          <p className="case__lead">{p.summary}</p>
+          <dl className="case__facts">
+            <div><dt>Client</dt><dd>{p.client}</dd></div>
+            <div><dt>My part</dt><dd>{p.role}</dd></div>
+            <div><dt>Year</dt><dd className="num">{p.year}</dd></div>
+            {r && <div className="case__result"><dt>{r.label}</dt><dd className="num">{r.value}</dd></div>}
+          </dl>
+        </div>
       </header>
 
-      {p.note && <p className="case__note">{p.note}</p>}
+      <div className="wrap case__body">
+        {hero
+          ? (
+            <figure className="case__hero">
+              <img src={hero.src} width={hero.w} height={hero.h} alt={hero.alt} fetchPriority="high" style={shotName(p.slug)} />
+            </figure>
+          )
+          : <p className="case__nda"><b>Under NDA.</b> {p.note}</p>}
 
-      {p.images[0] && (
-        <figure className="case__view">
-          <img src={p.images[0].src} width={p.images[0].w} height={p.images[0].h} alt={p.images[0].alt} fetchPriority="high" />
-          <figcaption><b>View 1.</b> {p.images[0].alt}</figcaption>
-        </figure>
-      )}
+        <div className="case__notes">
+          {p.sections.map((s) => (
+            <section key={s.heading} className="case__note">
+              <h2>{s.heading}</h2>
+              <p>{s.body}</p>
+            </section>
+          ))}
+        </div>
 
-      <ol className="case__notes">
-        {p.sections.map((s) => (
-          <li key={s.heading}>
-            <h2>{s.heading}</h2>
-            <p>{s.body}</p>
-          </li>
+        {rest.map((im) => (
+          <figure key={im.src} className="case__view">
+            <img src={im.src} width={im.w} height={im.h} alt={im.alt} loading="lazy" />
+            <figcaption>{im.alt}</figcaption>
+          </figure>
         ))}
-      </ol>
+      </div>
 
-      {p.images.slice(1).map((im, i) => (
-        <figure key={im.src} className="case__view">
-          <img src={im.src} width={im.w} height={im.h} alt={im.alt} loading="lazy" />
-          <figcaption><b>View {i + 2}.</b> {im.alt}</figcaption>
-        </figure>
-      ))}
-
-      <nav className="case__next" aria-label="Next project">
-        <p>Next sheet</p>
-        <Link to={`/projects/${next.slug}`}>{next.title}</Link>
+      <nav className="case__next field-ink" aria-label="Next project">
+        <Link to={`/projects/${next.slug}`} className="wrap case__next-link">
+          <span className="case__next-label">Next project</span>
+          <span className="case__next-title">{next.title}</span>
+          {next.images[0]
+            ? <img src={next.images[0].src} width={next.images[0].w} height={next.images[0].h} alt="" loading="lazy" style={shotName(next.slug)} />
+            : <span className="case__next-nda">Under NDA</span>}
+        </Link>
       </nav>
     </article>
   );

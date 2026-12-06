@@ -71,6 +71,7 @@ export const projects = [
   },
   {
     slug: "finance",
+    featured: true,
     title: "Money transfer platform",
     sector: "Fintech",
     client: "Fintech client, Dubai",
@@ -88,6 +89,7 @@ export const projects = [
   },
   {
     slug: "real-estate",
+    featured: true,
     title: "Property snagging tool",
     sector: "Real estate",
     client: "Real estate client, Australia",
@@ -104,6 +106,7 @@ export const projects = [
   },
   {
     slug: "care",
+    featured: true,
     title: "Eldercare and aid app",
     sector: "Healthcare",
     client: "External client",
@@ -135,6 +138,7 @@ export const projects = [
   },
   {
     slug: "football-simulation-game",
+    featured: true,
     title: "Football simulation game",
     sector: "Gaming",
     client: "Soccerverse, UK",

@@ -3,11 +3,10 @@ import { flushSync } from "react-dom";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { profile } from "../data.js";
 import { Link, usePath } from "../router.jsx";
-import { SHEETS } from "./Sheet.jsx";
+import { SECTIONS } from "./Section.jsx";
 import Logo from "./Logo.jsx";
 import { useIndicator } from "./useIndicator.js";
 
-const INDEX = SHEETS.filter((s) => s.id !== "how");
 
 function useTheme() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
@@ -44,7 +43,7 @@ export default function Nav() {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
     }, { rootMargin: "-40% 0px -55% 0px" });
-    SHEETS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
+    SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, [home]);
 
@@ -56,31 +55,31 @@ export default function Nav() {
   }, [menu]);
 
   return (
-    <header className="nav">
+    <header className="nav field-ink">
       <div className="wrap nav__inner">
         <Link to="/" className="nav__home" onClick={() => setMenu(false)}>
           <Logo />
           <span>Sachin M</span>
         </Link>
         <button type="button" className="nav__menu" aria-expanded={menu} aria-controls="nav-index" onClick={() => setMenu(!menu)}>
-          {menu ? "Close" : "Index"}
+          {menu ? "Close" : "Menu"}
         </button>
-        <nav id="nav-index" className={`nav__index ${menu ? "is-open" : ""}`} aria-label="Sheet index">
+        <nav id="nav-index" className={`nav__index ${menu ? "is-open" : ""}`} aria-label="Sections">
           <ol ref={list} className="ind">
-            {INDEX.map((s) => (
+            {SECTIONS.map((s) => (
               <li key={s.id}>
                 <Link to={`/#${s.id}`} onClick={() => setMenu(false)} aria-current={active === s.id ? "location" : undefined}>
-                  <span className="nav__n" aria-hidden="true">{s.n}</span>{s.title}
+                  {s.title}
                 </Link>
               </li>
             ))}
           </ol>
         </nav>
         <div className="nav__tools">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Whiteprint (light)" : "Blueprint (dark)"}>
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light theme" : "Dark theme"}>
             {theme === "dark" ? <FiSun key="sun" className="icon-in" aria-hidden="true" /> : <FiMoon key="moon" className="icon-in" aria-hidden="true" />}
           </button>
-          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="nav__cv">Resume</a>
+          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="btn btn--small nav__cv">Resume</a>
         </div>
       </div>
     </header>

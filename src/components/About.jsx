@@ -1,13 +1,12 @@
-import Sheet from "./Sheet.jsx";
+import Section from "./Section.jsx";
 import { profile, about, facts, skills } from "../data.js";
 
 export default function About() {
   return (
-    <Sheet id="about" className="about">
+    <Section id="about" field="ink" className="about">
       <div className="about__grid">
-        <figure className="about__view">
+        <figure className="about__photo">
           <img src={profile.photo} width="800" height="1067" alt="Sachin M outdoors in Bengaluru, in aviator sunglasses, looking off to the side." loading="lazy" />
-          <figcaption><b>View 1.</b> Bengaluru, where I live and work.</figcaption>
         </figure>
         <div className="about__text">
           <p className="about__intro">{about.intro}</p>
@@ -17,7 +16,7 @@ export default function About() {
 
       <dl className="facts">
         {facts.map((f) => (
-          <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+          <div key={f.label}><dt>{f.label}</dt><dd className="num">{f.value}</dd></div>
         ))}
       </dl>
 
@@ -29,6 +28,6 @@ export default function About() {
           ))}
         </dl>
       </div>
-    </Sheet>
+    </Section>
   );
 }

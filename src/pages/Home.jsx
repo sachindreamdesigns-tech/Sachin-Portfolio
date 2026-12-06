@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import Cover from "../components/Cover.jsx";
+import Hero from "../components/Hero.jsx";
+import Work from "../components/Work.jsx";
 import HowIWork from "../components/HowIWork.jsx";
-import Schedule from "../components/Schedule.jsx";
 import About from "../components/About.jsx";
-import Revisions from "../components/Revisions.jsx";
+import Experience from "../components/Experience.jsx";
 import Lab from "../components/Lab.jsx";
 import Contact from "../components/Contact.jsx";
 
@@ -21,11 +21,11 @@ export default function Home() {
   }, []);
   return (
     <>
-      <Cover />
+      <Hero />
+      <Work />
       <HowIWork />
-      <Schedule />
+      <Experience />
       <About />
-      <Revisions />
       <Lab />
       <Contact />
     </>

@@ -56,7 +56,7 @@ export default function Xray() {
   return (
     <figure className="xr">
       <div
-        className="xr__frame" ref={box} tabIndex={0} onPointerMove={onPointer} onKeyDown={onKey}
+        className="xr__frame field-paper" ref={box} tabIndex={0} onPointerMove={onPointer} onKeyDown={onKey}
         role="img" aria-label="A deviation investigation card in the design file. A round lens shows the React code that builds whatever it is over. Use the arrow keys to move it."
       >
         <div className="xr__design" aria-hidden="true">
