@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Sheet from "./Sheet.jsx";
+import { useIndicator } from "./useIndicator.js";
 import AuditTrailDemo from "../lab/AuditTrailDemo.jsx";
 import UxLab from "../lab/UxLab.jsx";
 import TokenPlayground from "../lab/TokenPlayground.jsx";
@@ -15,6 +16,8 @@ const TABS = [
 export default function Lab() {
   const [i, setI] = useState(0);
   const tabs = useRef([]);
+  const list = useRef(null);
+  useIndicator(list, '[aria-selected="true"]', i);
   const { id, blurb, Demo } = TABS[i];
 
   // Arrow keys move between tabs, as in any native tab list.
@@ -29,7 +32,7 @@ export default function Lab() {
 
   return (
     <Sheet id="lab" note="Small working pieces from my day-to-day. Use them; they're real code.">
-      <div className="tabs" role="tablist" aria-label="Demos" onKeyDown={onKey}>
+      <div ref={list} className="tabs ind" role="tablist" aria-label="Demos" onKeyDown={onKey}>
         {TABS.map((t, k) => (
           <button
             key={t.id} ref={(el) => (tabs.current[k] = el)} type="button" role="tab" id={`tab-${t.id}`}

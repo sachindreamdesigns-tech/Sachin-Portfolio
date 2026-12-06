@@ -17,7 +17,10 @@ function CopyEmail() {
   return (
     <p className="contact__email">
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <button type="button" className="btn btn--small" onClick={copy}>{copied ? "Copied" : "Copy address"}</button>
+      <button type="button" className="btn btn--small swap" data-on={copied || undefined} onClick={copy}>
+        <span>Copy address</span>
+        <span aria-hidden="true"><svg className="tick" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5 6.5 12 13 4.5" pathLength="1" /></svg>Copied</span>
+      </button>
       <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
     </p>
   );

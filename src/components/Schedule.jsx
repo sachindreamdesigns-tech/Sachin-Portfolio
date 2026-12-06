@@ -42,8 +42,8 @@ export default function Schedule() {
         <figure className="sched__view" aria-hidden="true">
           {shot
             ? <img key={shot.src} src={shot.src} width={shot.w} height={shot.h} alt="" loading="lazy" />
-            : <div className="sched__nda"><p>Under NDA.</p><p>{p.summary}</p></div>}
-          <figcaption><b>View {pad(view + 1)}.</b> {p.title}</figcaption>
+            : <div key={p.slug} className="sched__nda"><p>Under NDA.</p><p>{p.summary}</p></div>}
+          <figcaption key={view} className="sched__cap"><b>View {pad(view + 1)}.</b> {p.title}</figcaption>
         </figure>
       </div>
     </Sheet>

@@ -54,7 +54,7 @@ export default function ContactForm() {
   };
 
   if (status === "sent") {
-    return <p className="form-done" role="status">Message sent. I'll reply to the email you gave, usually within a day.</p>;
+    return <p className="form-done" role="status"><svg className="tick tick--big" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" pathLength="1" /></svg>Message sent. I'll reply to the email you gave, usually within a day.</p>;
   }
 
   return (
