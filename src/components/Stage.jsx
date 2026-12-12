@@ -53,7 +53,7 @@ export default function Stage() {
 
   return (
     <div className="stage" ref={root}>
-      <div className="stage__pin" aria-hidden="true">
+      <div className="stage__track" aria-hidden="true"><div className="stage__pin">
         <div className="flip">
           <div className="flip__intro">
             <div className="flip__inner">
@@ -63,7 +63,7 @@ export default function Stage() {
           </div>
           <HiBubble />
         </div>
-      </div>
+      </div></div>
 
       <section id="top" className="hero" aria-labelledby="hero-title">
         <div className="wrap hero__grid">

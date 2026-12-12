@@ -34,13 +34,14 @@ export function MoreProjects({ items, title = "More projects" }) {
 
 export default function ProjectsPage() {
   usePageTitle("Projects");
-  const rest = projects.filter((p) => !FEATURED.includes(p));
+  const stacked = FEATURED.slice(0, 4);
+  const rest = projects.filter((p) => !stacked.includes(p));
   return (
     <>
       <section className="page-head wrap" aria-labelledby="projects-title">
         <h1 id="projects-title" className="h1" data-appear>Featured projects</h1>
         <p className="lead narrow" data-appear>Products I've designed for fintech, sport, real estate and healthcare teams, from the first interview to the shipped interface.</p>
-        <Stack />
+        <Stack items={stacked} />
       </section>
       <MoreProjects items={rest} />
     </>
