@@ -17,7 +17,7 @@ A 1120px column. Home: hero (name, "Product" and "Designer" either side of the p
 ## Motion
 GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced motion.
 - Load: the photo card swings up flat, the words either side fade in, the "Hi" badge pops.
-- The photo card stays on screen through the hero, "What I can do" and "About me": it slides right and turns over to a work screenshot, then turns back, tilted (scrubbed to scroll, wide screens only).
+- The photo card stays on screen through the hero, "What I can do" and "About me": it slides right and turns over to an illustration of my work-from-home desk (`public/about/desk.svg`), then turns back, tilted (scrubbed to scroll, wide screens only).
 - The "Hi" badge turns over to a waving hand and back, on a loop.
 - Nav: a floating pill that folds into an "Available for work" badge when scrolling down and opens again when scrolling up, on hover, or from the keyboard. Link text rolls up to a second copy on hover.
 - Featured work (home): a deck of six folder cards on a bright blue band. Each card sticks below the nav and the next slides over it; every card's tab lands in its own slot of a dashed tab row, so the row fills as you scroll, and the covered card dims. Pictures sit tilted ±2.4° and straighten on hover; a round badge's ring of text turns slowly. This section has its own palette (blue #2b36f2, lime, orange, cream, navy, lilac) and type (Bricolage Grotesque, Instrument Serif italic for the last word of each title, DM Mono for labels), modelled on a second template the owner chose.
@@ -33,4 +33,4 @@ GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced moti
 - Cursor: a small accent dot trails the pointer, grows into a "view" button over project and lab cards, and blends (colour-burn) over outline buttons (mouse only).
 
 ## Content rules
-No invented clients, quotes, numbers or logos. Where the template has client testimonials, the site shows real clients and measured results; where it has blog posts, it shows the lab demos. Education (Don Bosco, Designerrs) is listed under Education, never Experience.
+No invented clients, quotes, numbers or logos. Where the template has client testimonials, the site shows real clients and measured results; where it has blog posts, it shows the lab demos. Education (Don Bosco, Designerrs) is listed under Education, never Experience. Testimonials are the person's own words, edited for spelling and grammar only; the playful line above each one is the site's voice and sits outside the quotation marks.
