@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { reducedMotion } from "../motion.jsx";
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Detail A: a product screen as it looks in the design file. Wherever the lens goes,
 // you see the React that ships it. The lens follows the pointer, or the arrow keys.

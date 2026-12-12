@@ -1,24 +1,34 @@
 import { useEffect } from "react";
 import { usePath } from "./router.jsx";
 import Nav from "./components/Nav.jsx";
+import Cursor from "./components/Cursor.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
+import Footer from "./components/Footer.jsx";
+import Lab from "./components/Lab.jsx";
 import Home from "./pages/Home.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
-import { profile } from "./data.js";
-import { useRefreshOnLoad, useSmoothScroll } from "./anim.js";
-import { Roll } from "./components/ui.jsx";
+import { useAppear } from "./anim.js";
 
-// Old links keep working and land on the matching section of the home page.
+// Old links keep working.
 const redirects = {
-  "/about": "/#about", "/experience": "/#experience", "/education": "/#experience",
-  "/projects": "/#work", "/work": "/#work", "/contact": "/#contact", "/lab": "/#lab", "/builder": "/",
+  "/experience": "/about", "/education": "/about", "/work": "/projects", "/contact": "/#contact", "/builder": "/",
 };
+
+function Page({ path }) {
+  if (path === "/about") return <AboutPage />;
+  if (path === "/projects") return <ProjectsPage />;
+  if (path === "/lab") return <Lab />;
+  if (path.startsWith("/projects/")) return <ProjectDetail slug={path.split("/")[2]} />;
+  return <Home />;
+}
 
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
-  const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
+  const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : null);
 
-  useSmoothScroll();
-  useRefreshOnLoad(path);
+  useAppear(path);
 
   useEffect(() => {
     if (!target) return;
@@ -30,18 +40,12 @@ export default function App() {
     <>
       <a href="#main" className="skip">Skip to content</a>
       <Nav />
-      <main id="main">
-        {path.startsWith("/projects/") ? <ProjectDetail slug={path.split("/")[2]} /> : <Home />}
+      <main id="main" key={path}>
+        <Page path={path} />
       </main>
-      <footer className="foot">
-        <p className="foot__copy">© {new Date().getFullYear()} Sachin M ▪ Bengaluru, IN</p>
-        <ul className="foot__links">
-          <li><a href={`mailto:${profile.email}`} className="foot__cell"><Roll text="Email" /></a></li>
-          <li><a href={profile.linkedin} target="_blank" rel="noreferrer" className="foot__cell"><Roll text="LinkedIn" /></a></li>
-          <li><a href={profile.behance} target="_blank" rel="noreferrer" className="foot__cell"><Roll text="Behance" /></a></li>
-          <li><a href={profile.github} target="_blank" rel="noreferrer" className="foot__cell"><Roll text="GitHub" /></a></li>
-        </ul>
-      </footer>
+      <Footer />
+      <ThemeToggle />
+      <Cursor />
     </>
   );
 }

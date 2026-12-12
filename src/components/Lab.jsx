@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import Section from "./Section.jsx";
+import { usePageTitle } from "../pages/Home.jsx";
 import { useIndicator } from "./useIndicator.js";
 import AuditTrailDemo from "../lab/AuditTrailDemo.jsx";
 import UxLab from "../lab/UxLab.jsx";
@@ -16,7 +16,9 @@ const TABS = [
 ];
 
 export default function Lab() {
-  const [i, setI] = useState(0);
+  usePageTitle("Lab");
+  // /lab#audit opens that demo directly.
+  const [i, setI] = useState(() => Math.max(0, TABS.findIndex((t) => t.id === window.location.hash.slice(1))));
   const tabs = useRef([]);
   const list = useRef(null);
   useIndicator(list, '[aria-selected="true"]', i);
@@ -33,7 +35,9 @@ export default function Lab() {
   };
 
   return (
-    <Section id="lab" title="From the lab" note="Small working pieces from my day-to-day. Use them; they're real code.">
+    <section className="page-head wrap lab" aria-labelledby="lab-page-title">
+      <h1 id="lab-page-title" className="h1" data-appear>From the lab</h1>
+      <p className="lead narrow" data-appear>Small working pieces from my day-to-day. Use them; they're real code.</p>
       <div ref={list} className="tabs ind" role="tablist" aria-label="Demos" onKeyDown={onKey}>
         {TABS.map((t, k) => (
           <button
@@ -48,6 +52,6 @@ export default function Lab() {
         <p className="lab-pane__blurb">{blurb}</p>
         <Demo />
       </div>
-    </Section>
+    </section>
   );
 }
