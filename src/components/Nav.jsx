@@ -1,49 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { FiMoon, FiSun } from "react-icons/fi";
-import { profile } from "../data.js";
+import { useEffect, useState } from "react";
+import { projects } from "../data.js";
 import { Link, usePath } from "../router.jsx";
 import { SECTIONS } from "./Section.jsx";
-import Logo from "./Logo.jsx";
-import { useIndicator } from "./useIndicator.js";
+import { Roll } from "./ui.jsx";
 import { useFrame } from "../motion.jsx";
 
-
-function useTheme() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
-  // The new theme is exposed from the button outwards, like a print developing.
-  const toggle = (e) => {
-    const root = document.documentElement;
-    const next = theme === "dark" ? "light" : "dark";
-    const apply = () => {
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch {}
-      flushSync(() => setTheme(next));
-    };
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-    const r = e.currentTarget.getBoundingClientRect();
-    root.style.setProperty("--vt-x", `${r.left + r.width / 2}px`);
-    root.style.setProperty("--vt-y", `${r.top + r.height / 2}px`);
-    root.classList.add("vt-theme");
-    document.startViewTransition(apply).finished.finally(() => root.classList.remove("vt-theme"));
-  };
-  return [theme, toggle];
-}
+// The newest project with screens to show.
+const latest = projects.find((p) => p.slug === "football-simulation-game");
 
 export default function Nav() {
   const home = usePath() === "/";
   const [active, setActive] = useState("");
   const [menu, setMenu] = useState(false);
-  const [theme, toggleTheme] = useTheme();
-  const list = useRef(null);
-  useIndicator(list, "a[aria-current]", active);
-  const bar = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
 
-  // A marigold line under the nav shows how far down the page you are.
-  useFrame(() => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.current?.style.setProperty("--read", max > 0 ? (scrollY / max).toFixed(4) : 0);
-  });
+  useFrame(() => setScrolled(scrollY > 8));
 
   useEffect(() => {
     setActive("");
@@ -63,32 +34,27 @@ export default function Nav() {
   }, [menu]);
 
   return (
-    <header className="nav field-ink" ref={bar}>
-      <div className="wrap nav__inner">
-        <Link to="/" className="nav__home" onClick={() => setMenu(false)}>
-          <Logo />
-          <span>Sachin M</span>
+    <header className={`nav ${scrolled ? "is-scrolled" : ""} ${menu ? "is-open" : ""}`}>
+      <Link to="/" className="nav__brand" onClick={() => setMenu(false)}>Sachin M</Link>
+      <div className="nav__right">
+        <Link to={`/projects/${latest.slug}`} className="nav__cell nav__latest">
+          <img src={latest.images[0].src} width="32" height="32" alt="" />
+          <span>Latest work: {latest.title}</span>
         </Link>
-        <button type="button" className="nav__menu" aria-expanded={menu} aria-controls="nav-index" onClick={() => setMenu(!menu)}>
-          {menu ? "Close" : "Menu"}
+        <button type="button" className="nav__cell nav__menu" aria-expanded={menu} aria-controls="nav-index" onClick={() => setMenu(!menu)}>
+          <Roll text={menu ? "Close" : "Menu"} />
         </button>
-        <nav id="nav-index" className={`nav__index ${menu ? "is-open" : ""}`} aria-label="Sections">
-          <ol ref={list} className="ind">
+        <nav id="nav-index" className="nav__index" aria-label="Sections">
+          <ul>
             {SECTIONS.map((s) => (
               <li key={s.id}>
-                <Link to={`/#${s.id}`} onClick={() => setMenu(false)} aria-current={active === s.id ? "location" : undefined}>
-                  {s.title}
+                <Link to={`/#${s.id}`} className="nav__cell" onClick={() => setMenu(false)} aria-current={active === s.id ? "location" : undefined}>
+                  <Roll text={s.title} />
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
-        <div className="nav__tools">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light theme" : "Dark theme"}>
-            {theme === "dark" ? <FiSun key="sun" className="icon-in" aria-hidden="true" /> : <FiMoon key="moon" className="icon-in" aria-hidden="true" />}
-          </button>
-          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="btn btn--small nav__cv">Resume</a>
-        </div>
       </div>
     </header>
   );

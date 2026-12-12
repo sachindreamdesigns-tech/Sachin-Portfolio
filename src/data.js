@@ -217,17 +217,12 @@ export const experience = [
     ],
     projects: ["Loblaw web platforms", "Etex website"],
   },
-  {
-    role: "B.E. Electronics and Communication",
-    company: "Don Bosco Institute of Technology",
-    period: "2017 – 2021",
-    points: ["Graduated with a 7.2 CGPA and no backlogs. My final-year disease prediction app was recognised by VTU."],
-    projects: [],
-  },
 ];
 
+// Education is kept apart from work experience.
 export const education = [
-  { title: "UI/UX design certification", school: "Designerrs Academy", period: "2023" },
+  { title: "UI/UX design certification", school: "Designerrs Academy", period: "2023", note: "" },
+  { title: "B.E. Electronics and Communication", school: "Don Bosco Institute of Technology", period: "2017 – 2021", note: "Graduated with a 7.2 CGPA and no backlogs. My final-year disease prediction app was recognised by VTU." },
 ];
 
 export const certifications = ["GAMP 5", "Computer System Validation", "ALCOA+ data integrity", "Quality risk management (ICH Q9, Q12)"];

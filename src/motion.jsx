@@ -1,25 +1,6 @@
-import { Fragment, useEffect } from "react";
+import { useEffect } from "react";
 
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Text that rises out of its baseline word by word (or letter by letter), the way the name does.
-// Screen readers get the plain text; the split copy is hidden from them.
-export function Split({ text, by = "word" }) {
-  const parts = by === "char" ? [...text] : text.split(" ");
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <span className="split" aria-hidden="true">
-        {parts.map((t, i) => (
-          <Fragment key={i}>
-            <span className="split__w"><span style={{ "--i": i }}>{t === " " ? "\u00a0" : t}</span></span>
-            {by === "word" && i < parts.length - 1 ? " " : null}
-          </Fragment>
-        ))}
-      </span>
-    </>
-  );
-}
 
 // Anything marked data-reveal gets .is-in once it scrolls into view; CSS decides what that means.
 // Without JS, or with reduced motion, nothing is hidden in the first place (no .js-motion class).

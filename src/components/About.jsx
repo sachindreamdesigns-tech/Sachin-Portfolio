@@ -1,28 +1,44 @@
 import Section from "./Section.jsx";
-import { profile, about, facts, skills } from "../data.js";
+import { Arrow, Label, Roll } from "./ui.jsx";
+import { profile, about, facts, skills, process } from "../data.js";
 
 export default function About() {
   return (
-    <Section id="about" field="ink" className="about">
+    <Section id="about" title="More about me" className="about">
       <div className="about__grid">
-        <figure className="about__photo">
-          <img src={profile.photo} width="800" height="1067" alt="Sachin M outdoors in Bengaluru, in aviator sunglasses, looking off to the side." loading="lazy" />
-        </figure>
+        <Label>About</Label>
         <div className="about__text">
           <p className="about__intro">{about.intro}</p>
           {about.paragraphs.map((t) => <p key={t}>{t}</p>)}
+          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="pill"><Roll text="Download resume" /><Arrow /></a>
         </div>
       </div>
 
-      <dl className="facts" data-reveal>
-        {facts.map((f, i) => (
-          <div key={f.label} style={{ "--i": i }}><dt>{f.label}</dt><dd className="num">{f.value}</dd></div>
+      <dl className="cells cells--facts">
+        {facts.map((f) => (
+          <div key={f.label} className="cell">
+            <dt className="cell__meta">{f.label}</dt>
+            <dd className="cell__num">{f.value}</dd>
+          </div>
         ))}
       </dl>
 
-      <div className="skills">
-        <h3 className="skills__title">What I work with</h3>
-        <dl>
+      <div className="about__how">
+        <Label as="h3">How I work</Label>
+        <ol className="how">
+          {process.map((s, i) => (
+            <li key={s.title}>
+              <span className="how__n">0{i + 1}</span>
+              <h4>{s.title}</h4>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="about__skills">
+        <Label as="h3">What I work with</Label>
+        <dl className="skills">
           {skills.map((g) => (
             <div key={g.group}><dt>{g.group}</dt><dd>{g.items.join(", ")}</dd></div>
           ))}

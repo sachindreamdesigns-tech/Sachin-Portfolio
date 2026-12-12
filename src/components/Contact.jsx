@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Section from "./Section.jsx";
 import ContactForm from "./ContactForm.jsx";
+import { Arrow, Fit, Label, Roll } from "./ui.jsx";
 import { profile } from "../data.js";
 
 function CopyEmail() {
@@ -15,31 +15,32 @@ function CopyEmail() {
     }
   };
   return (
-    <p className="contact__email">
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <button type="button" className="btn btn--small swap" data-on={copied || undefined} onClick={copy}>
+    <>
+      <button type="button" className="pill pill--ghost swap" data-on={copied || undefined} onClick={copy}>
         <span>Copy address</span>
         <span aria-hidden="true"><svg className="tick" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5 6.5 12 13 4.5" pathLength="1" /></svg>Copied</span>
       </button>
       <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
-    </p>
+    </>
   );
 }
 
 export default function Contact() {
-  const links = [["LinkedIn", profile.linkedin], ["Behance", profile.behance], ["GitHub", profile.github]];
   return (
-    <Section id="contact" field="marigold" className="contact" title="If you're hiring a product designer who also builds the frontend, write to me.">
-      <div className="contact__grid">
-        <div>
+    <section id="contact" className="talk" aria-labelledby="contact-title">
+      <div className="wrap">
+        <Fit text="Let’s talk" id="contact-title" />
+        <p className="talk__line">If you’re hiring a product designer who also builds the frontend, write to me.</p>
+        <div className="talk__actions">
+          <a href={`mailto:${profile.email}`} className="pill"><Roll text="Email me" /><Arrow /></a>
           <CopyEmail />
-          <ul className="contact__links">
-            {links.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}
-            <li><a href={profile.resume} download="Sachin_M_Resume.pdf">Resume (PDF)</a></li>
-          </ul>
         </div>
-        <div className="field-paper contact__card"><ContactForm /></div>
+        <p className="talk__where label">Bengaluru, IN ▪ Open to UAE, Netherlands, Luxembourg or remote</p>
+        <details className="talk__form">
+          <summary><Label as="span">Or send a message from here</Label></summary>
+          <div className="talk__card"><ContactForm /></div>
+        </details>
       </div>
-    </Section>
+    </section>
   );
 }
