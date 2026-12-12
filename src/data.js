@@ -266,3 +266,36 @@ export const stack = [
   { name: "Claude", body: "An AI assistant for code and writing." },
   { name: "Spline", body: "3D elements for product and marketing screens." },
 ];
+
+// ---------- PROCESS (home page): five stops along one line ----------
+export const processStops = [
+  { short: "Listen", label: "Research", title: "Listen", body: "Interviews, contextual inquiry and usability tests on what exists today, before any screen is drawn.", tags: ["Interviews", "Contextual inquiry", "Heuristic review"] },
+  { short: "Map", label: "Structure", title: "Map", body: "Information architecture and user flows for the whole product, so we agree on the paths before the pixels.", tags: ["User flows", "Information architecture"] },
+  { short: "Design", label: "Interface", title: "Design", body: "Interfaces and a design system built on atomic components, checked for accessibility as I go.", tags: ["UI design", "Design system", "Prototypes"] },
+  { short: "Test", label: "Validate", title: "Test", body: "Usability tests with real users on the prototype, then fixes, not a slide deck.", tags: ["Usability testing", "Iteration"] },
+  { short: "Build", label: "Ship", title: "Build", body: "I build the frontend in React myself, so what ships matches the design system.", tags: ["React", "HTML and CSS", "Handoff"] },
+];
+
+// ---------- TOOLBOX (home page): the bubbles you can grab and throw ----------
+// size is the bubble diameter in px on a wide screen; look is fill, light, lime or ring.
+export const toolbox = [
+  { name: "Figma", size: 150, look: "light" },
+  { name: "React", size: 190, look: "fill" },
+  { name: "Research", size: 230, look: "fill" },
+  { name: "Design systems", size: 210, look: "lime" },
+  { name: "Prototypes", size: 150, look: "ring" },
+  { name: "Usability tests", size: 190, look: "ring" },
+  { name: "Framer", size: 140, look: "lime" },
+  { name: "Accessibility", size: 170, look: "light" },
+  { name: "Claude", size: 120, look: "fill" },
+  { name: "Workshops", size: 160, look: "light" },
+  { name: "Spline", size: 110, look: "ring" },
+  { name: "Tailwind", size: 130, look: "lime" },
+];
+
+// ---------- KIND WORDS (home page) ----------
+// Real quotes only. While this list is empty the FAQ shows in its place.
+// Add one object per quote, for example:
+// { initials: "AB", name: "Full Name", role: "Their role, Company", quote: "What they said.", x: 34, y: 30 }
+// x and y place the pin on the picture, in % from the left and top.
+export const kindWords = [];
