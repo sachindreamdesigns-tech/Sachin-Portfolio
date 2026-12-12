@@ -22,12 +22,13 @@ npm run preview    # serves dist/ at http://localhost:4173
 
 | Path | What it holds |
 | --- | --- |
-| `src/data.js` | All the copy: profile, projects, experience, skills. Edit text here. |
-| `src/components/` | One file per section (Hero, Work, Strip, Clients, Experience, About, Lab, Contact) plus Nav, Section, ui.jsx (Fit, Roll, Parallax) and the X-ray. |
-| `src/lab/` | The four working demos in the Lab section. |
-| `src/pages/` | The home page and the case study page (`/projects/:slug`). |
+| `src/data.js` | All the copy: profile, projects, experience, services, FAQ, tech stack. Edit text here. |
+| `src/components/` | One file per section (Stage: hero, services and about me around the flip card; Featured; Results; Faq; LabTeaser; Contact) plus Nav, Footer, Cursor, ThemeToggle, ui.jsx (RollText, Count, Accordion, HiBubble, icons), the Lab page and the X-ray. |
+| `src/lab/` | The four working demos on the Lab page, and `lab.css` for their styles. |
+| `src/pages/` | Home, About (`/about`), Projects (`/projects`) and the case study page (`/projects/:slug`). The Lab is at `/lab`. |
 | `src/router.jsx` | A small router built on the History API, with view transitions where the browser supports them. |
-| `src/styles.css` | Every style, with design tokens at the top. |
+| `src/styles.css` | Every style, with design tokens (light and dark) at the top. |
+| `src/anim.js` | GSAP setup and `useAppear`, the scroll-in reveal for anything marked `data-appear`. |
 | `public/work/` | Project screens as WebP, 1600 px wide. |
 | `public/fonts/` | Self-hosted Archivo and B612 Mono. |
 | `api/contact.js` | Vercel function that sends the contact form through Resend. |
