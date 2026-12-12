@@ -1,17 +1,18 @@
 import { useRef } from "react";
 import { Link } from "../router.jsx";
-import { about, facts, intro, profile, projects } from "../data.js";
+import { about, facts, intro, profile } from "../data.js";
 import { gsap, MOTION, useGSAP } from "../anim.js";
 import { Count, HiBubble } from "./ui.jsx";
 import { Socials } from "./Footer.jsx";
 import Services from "./Services.jsx";
 
-const back = projects.find((p) => p.slug === "finance").images[0];
+// The back of the card: an illustration of my work-from-home desk.
+const back = { src: "/about/desk.svg", w: 600, h: 800 };
 const WIDE = "(min-width: 1000px)";
 
 // The opening of the home page: hero, services and about me share one photo card.
 // The card stays on screen while these three scroll past: it slides to the right,
-// turns over to show my work during "What I can do", and turns back, tilted, for "About me".
+// turns over to show my desk during "What I can do", and turns back, tilted, for "About me".
 export default function Stage() {
   const root = useRef(null);
 
