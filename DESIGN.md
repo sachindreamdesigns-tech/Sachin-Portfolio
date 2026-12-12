@@ -26,9 +26,10 @@ GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced moti
 - Nav links roll up, with a slight 3D turn, to an accent-coloured copy.
 - Stats and results count up from zero once, when they come into view. The numbers are real.
 - Sections rise and fade in as they arrive (`data-appear`, opacity only so they stay focusable).
+- What I can do (home): all four services open, written in by scroll: each title fills from faint to full colour, its rule draws across, the skills slide in as chips, and the row in the reading line gets an accent number. The About page keeps the accordion.
 - Accordion rows open with a height transition; the open row turns accent and its chevron flips.
 - How a project runs: a dashed wavy line through five stops, filled in accent up to the "Me" dot. Drag the dot along the line (it snaps to the nearest stop), click a stop, or use the arrow keys; the panel below swaps with a short rise and fade. Modelled on a third template the owner chose (the process section of tidy-nectarine).
-- Kind words: quote pins shaped like comment bubbles over a tilted wall of project screens; one card open at a time, the first open to start. Shows only when `kindWords` in `src/data.js` has real quotes; until then the FAQ sits in its place.
+- Kind words: quote pins shaped like comment bubbles over a photo of me at the office (`public/about/team.webp`), placed so no pin or card covers my face; one card open at a time, the first open to start. Shows only when `kindWords` in `src/data.js` has real quotes; until then the FAQ sits in its place.
 - Toolbox: skills as bubbles on an accent band. They fall in when the band comes into view, bump and roll, and can be picked up and thrown (own small physics loop in `Toolbox.jsx`; sleeps when settled or off screen). Reduced motion lays them out already settled and still.
 - Cursor: a small accent dot trails the pointer, grows into a "view" button over project and lab cards, and blends (colour-burn) over outline buttons (mouse only).
 

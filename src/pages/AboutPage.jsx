@@ -34,7 +34,7 @@ export default function AboutPage() {
         <img className="about-hero__img" src={profile.photo} width="800" height="1067" alt="Sachin M outdoors in Bengaluru, in aviator sunglasses, looking off to the side." data-appear />
       </section>
 
-      <Services id="what-i-do" />
+      <Services id="what-i-do" variant="accordion" />
 
       <section className="block" aria-labelledby="journey-title">
         <div className="wrap half">
