@@ -6,8 +6,8 @@ import { Count, HiBubble } from "./ui.jsx";
 import { Socials } from "./Footer.jsx";
 import Services from "./Services.jsx";
 
-// The back of the card: an illustration of my work-from-home desk.
-const back = { src: "/about/desk.svg", w: 600, h: 800 };
+// The back of the card: my work-from-home desk.
+const back = { src: "/about/desk.webp", w: 335, h: 597 };
 const WIDE = "(min-width: 1000px)";
 
 // The opening of the home page: hero, services and about me share one photo card.
