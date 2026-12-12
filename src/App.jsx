@@ -4,7 +4,7 @@ import Nav from "./components/Nav.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import { profile } from "./data.js";
-import { useReveal } from "./motion.jsx";
+import { useRefreshOnLoad, useSmoothScroll } from "./anim.js";
 import { Roll } from "./components/ui.jsx";
 
 // Old links keep working and land on the matching section of the home page.
@@ -17,7 +17,8 @@ export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
 
-  useReveal(path);
+  useSmoothScroll();
+  useRefreshOnLoad(path);
 
   useEffect(() => {
     if (!target) return;

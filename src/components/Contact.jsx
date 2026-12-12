@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap, MOTION, useGSAP } from "../anim.js";
 import ContactForm from "./ContactForm.jsx";
-import { Arrow, Fit, Label, Roll } from "./ui.jsx";
+import { Arrow, Fit, Label, Roll, useMagnet } from "./ui.jsx";
 import { profile } from "../data.js";
 
 function CopyEmail() {
@@ -26,13 +27,27 @@ function CopyEmail() {
 }
 
 export default function Contact() {
+  const root = useRef(null);
+  const mail = useRef(null);
+  useMagnet(mail, 0.35);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      gsap.from(".talk__line, .talk__actions > *, .talk__where, .talk__form", {
+        y: 30, autoAlpha: 0, duration: 1, stagger: 0.09,
+        scrollTrigger: { trigger: ".talk__line", start: "top 90%", once: true },
+      });
+    });
+    return () => mm.revert();
+  }, { scope: root });
+
   return (
-    <section id="contact" className="talk" aria-labelledby="contact-title">
+    <section id="contact" ref={root} className="talk" aria-labelledby="contact-title">
       <div className="wrap">
         <Fit text="Let’s talk" id="contact-title" />
         <p className="talk__line">If you’re hiring a product designer who also builds the frontend, write to me.</p>
         <div className="talk__actions">
-          <a href={`mailto:${profile.email}`} className="pill"><Roll text="Email me" /><Arrow /></a>
+          <a href={`mailto:${profile.email}`} className="pill" ref={mail}><Roll text="Email me" /><Arrow /></a>
           <CopyEmail />
         </div>
         <p className="talk__where label">Bengaluru, IN ▪ Open to UAE, Netherlands, Luxembourg or remote</p>

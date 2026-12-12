@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { gsap, MOTION, useGSAP } from "../anim.js";
 import { Label } from "./ui.jsx";
 
 // Who I've designed for and with. Names are set in type: no logos are reproduced.
@@ -13,8 +15,24 @@ const CLIENTS = [
 ];
 
 export default function Clients() {
+  const root = useRef(null);
+  // The cells arrive one after another, left to right and row by row.
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      gsap.from(".cell", {
+        autoAlpha: 0, y: 50, duration: 1, stagger: { each: 0.07, grid: "auto", from: "start" },
+        scrollTrigger: { trigger: ".cells", start: "top 80%", once: true },
+      });
+      gsap.from(".cell__name", {
+        yPercent: 40, duration: 1.2, stagger: 0.07,
+        scrollTrigger: { trigger: ".cells", start: "top 80%", once: true },
+      });
+    });
+    return () => mm.revert();
+  }, { scope: root });
   return (
-    <section className="clients wrap" aria-labelledby="clients-title">
+    <section className="clients wrap" ref={root} aria-labelledby="clients-title">
       <Label as="h2" id="clients-title">Clients and teams ▪ 2021 – 2026</Label>
       <ul className="cells">
         {CLIENTS.map((c) => (

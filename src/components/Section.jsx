@@ -10,9 +10,9 @@ export const SECTIONS = [
 ];
 
 // A section opens with its title set as wide as the page.
-export default function Section({ id, title, note, className = "", children }) {
+export default function Section({ id, title, note, className = "", ref, children }) {
   return (
-    <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
+    <section id={id} ref={ref} className={`section ${className}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <Fit text={title ?? SECTIONS.find((s) => s.id === id).title} id={`${id}-title`} />
         {note && <p className="section__note">{note}</p>}

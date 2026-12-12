@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { getLenis } from "./anim.js";
 
-// A tiny router so the site needs no extra packages.
+// A tiny router: history, hash scrolling and view transitions.
+// With smooth scrolling on, Lenis does the scrolling so it and ScrollTrigger stay in step.
 function scrollToHash(hash, behavior = "instant", tries = 12) {
-  if (!hash) return window.scrollTo({ top: 0, behavior });
-  const el = document.getElementById(hash);
-  if (el) return el.scrollIntoView({ behavior });
+  const lenis = getLenis();
+  const el = hash ? document.getElementById(hash) : null;
+  if (!hash || el) {
+    if (lenis) return lenis.scrollTo(el ?? 0, { immediate: behavior === "instant", offset: el ? -64 : 0, duration: 1.4 });
+    return el ? el.scrollIntoView({ behavior }) : window.scrollTo({ top: 0, behavior });
+  }
   if (tries > 0) setTimeout(() => scrollToHash(hash, behavior, tries - 1), 40); // the page is still mounting
 }
 

@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Link } from "../router.jsx";
+import { gsap, MOTION, useGSAP } from "../anim.js";
 import { usePageTitle } from "./Home.jsx";
 import { projects } from "../data.js";
 import { Arrow, Fit, Label, Parallax, Roll } from "../components/ui.jsx";
@@ -10,6 +12,21 @@ export default function ProjectDetail({ slug }) {
   const idx = projects.findIndex((p) => p.slug === slug);
   const p = projects[idx];
   usePageTitle(p ? p.title : "Project not found");
+  const root = useRef(null);
+  useGSAP(() => {
+    if (!root.current) return;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      gsap.from(".case__lead, .cells--case .cell", { y: 30, autoAlpha: 0, duration: 1, stagger: 0.07, delay: 0.3 });
+      gsap.utils.toArray(".case__note", root.current).forEach((note) => {
+        gsap.from(note.children, { y: 40, autoAlpha: 0, duration: 1, stagger: 0.12, scrollTrigger: { trigger: note, start: "top 85%", once: true } });
+      });
+      gsap.utils.toArray(".case__view img", root.current).forEach((img) => {
+        gsap.fromTo(img, { clipPath: "inset(10% 6% 10% 6%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "top 40%", scrub: true } });
+      });
+    });
+    return () => mm.revert();
+  }, { dependencies: [slug], scope: root, revertOnUpdate: true });
 
   if (!p) {
     return (
@@ -25,7 +42,7 @@ export default function ProjectDetail({ slug }) {
   const [hero, ...rest] = p.images;
 
   return (
-    <article className="case">
+    <article className="case" ref={root}>
       <header className="case__head wrap">
         <p className="case__top">
           <Link to="/#work" className="case__back"><Roll text="Back to all work" /></Link>
@@ -57,7 +74,7 @@ export default function ProjectDetail({ slug }) {
 
       <div className="case__notes wrap">
         {p.sections.map((s) => (
-          <section key={s.heading} className="case__note" data-reveal>
+          <section key={s.heading} className="case__note">
             <h2>{s.heading}</h2>
             <p>{s.body}</p>
           </section>

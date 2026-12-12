@@ -131,17 +131,12 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
   background: rgb(14 14 14 / 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em;
 }
-.hero__media:hover img { transform: scale(1.03); }
-.par { position: absolute; inset: -10% 0; transform: translate3d(0, var(--py, 0), 0); }
-.par img { width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-out); }
+/* Hover uses the separate scale property, so it composes with the transforms GSAP writes. */
+.hero__media:hover img { scale: 1.03; }
+.par { position: absolute; inset: -10% 0; will-change: transform; }
+.par img { width: 100%; height: 100%; object-fit: cover; transition: scale 1200ms var(--ease-out); }
 
-/* Page load: the name rises out of its line, then the picture opens upwards. */
-.is-entering .hero__media { animation: open-up 1300ms var(--ease-io) 250ms backwards; }
-.is-entering .hero__media img { animation: settle 1600ms var(--ease-out) 250ms backwards; }
-.is-entering .hero__cap { animation: fade 600ms var(--ease-out) 1300ms backwards; }
-@keyframes open-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes settle { from { transform: scale(1.25); } }
-@keyframes fade { from { opacity: 0; } }
+/* The page-load sequence (name, nav, picture, caption) is one GSAP timeline in Hero.jsx. */
 
 /* ---------- Intro ---------- */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--gut); padding: var(--s-10) var(--gut); }
@@ -165,8 +160,8 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .tile { --h: clamp(360px, 48vw, 700px); height: var(--h); }
 .tile--wide { --h: clamp(300px, 39vw, 580px); grid-column: 1 / -1; }
 .tile__link { position: relative; display: block; height: 100%; overflow: clip; background: var(--surface); }
-.tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1000ms var(--ease-out); }
-.tile__link:hover .tile__img { transform: scale(1.05); }
+.tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1000ms var(--ease-out); }
+.tile__link:hover .tile__img { scale: 1.05; }
 /* The title row sticks under the nav while its picture scrolls past. */
 .tile__bar {
   position: sticky; top: var(--nav-h); z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4);
@@ -200,9 +195,10 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 }
 
 /* ---------- Strip ---------- */
-.strip { overflow: clip; padding-block: var(--s-8); }
+/* Pinned while the line slides across (Strip.jsx); centred in a screen-tall band. */
+.strip { display: grid; align-content: center; min-height: 70vh; overflow: clip; padding-block: var(--s-8); }
 .strip__line {
-  width: max-content; white-space: nowrap; transform: translate3d(var(--sx, 0), 0, 0);
+  width: max-content; white-space: nowrap; will-change: transform;
   font-family: var(--display); font-weight: 800; font-size: clamp(7rem, 19vw, 19rem); text-transform: uppercase; line-height: 0.85;
 }
 
@@ -333,12 +329,13 @@ button.row__btn:hover .row__title { transform: translateX(10px); }
 .case__next-link .tile__bar { z-index: 2; }
 @media (max-width: 820px) { .case__intro, .case__note, .cells--case { grid-template-columns: 1fr; } }
 
-/* ---------- Scroll reveals (only under .js-motion, set by useReveal when motion is allowed) ---------- */
-.js-motion .fit[data-reveal] .fit__line { transition: transform 1100ms var(--ease-io); }
-.js-motion .fit[data-reveal]:not(.is-in) .fit__line { transform: translateY(105%); }
-.js-motion .case__note[data-reveal] > * { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
-.js-motion .case__note[data-reveal] > p { transition-delay: 120ms; }
-.js-motion .case__note[data-reveal]:not(.is-in) > * { opacity: 0; transform: translateY(24px); }
+/* ---------- Scroll motion ---------- */
+/* Reveals, scrubs and pins are GSAP + ScrollTrigger (src/anim.js); Lenis smooths the scroll. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.fit .char { display: inline-block; }
 
 /* The X-ray: a design file with the code that ships it underneath. */
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 30%; }
@@ -542,7 +539,7 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tick path { stroke-dashoffset: 0 !important; }
-  .par { transform: none; }
+  .par { transform: none !important; }
 }
 
 /* ---------- Print ---------- */

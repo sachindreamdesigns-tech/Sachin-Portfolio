@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap, MOTION, useGSAP } from "../anim.js";
 import { Fit, Label } from "./ui.jsx";
 import { experience, education, certifications } from "../data.js";
 
@@ -33,8 +34,28 @@ function Role({ x, i }) {
 }
 
 export default function Experience() {
+  const root = useRef(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      // The cream panel opens out to the full width as it arrives.
+      gsap.fromTo(root.current, { clipPath: "inset(6% 5% 0% 5%)" }, {
+        clipPath: "inset(0% 0% 0% 0%)", ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true },
+      });
+      // Each row slides in from below its rule, one after another.
+      gsap.utils.toArray(".rows", root.current).forEach((list) => {
+        gsap.from(list.querySelectorAll(".row"), {
+          y: 40, autoAlpha: 0, duration: 1, stagger: 0.1,
+          scrollTrigger: { trigger: list, start: "top 85%", once: true },
+        });
+      });
+    });
+    return () => mm.revert();
+  }, { scope: root });
+
   return (
-    <section id="experience" className="section field-cream" aria-labelledby="experience-title">
+    <section id="experience" ref={root} className="section field-cream" aria-labelledby="experience-title">
       <div className="wrap">
         <Fit text="Experience" id="experience-title" />
         <p className="section__note">Five years across pharma, agency and enterprise work, newest first. Open a role to see what I did there.</p>

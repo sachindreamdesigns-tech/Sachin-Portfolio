@@ -1,20 +1,28 @@
 import { useRef } from "react";
-import { reducedMotion, useFrame } from "../motion.jsx";
+import { gsap, MOTION, useGSAP } from "../anim.js";
 
-// One line of very large type that slides sideways as the page scrolls past it.
+// One line of very large type. The section pins, and scrolling down carries the line sideways
+// across the screen from its first letter to its last.
 export default function Strip({ text }) {
   const box = useRef(null);
   const line = useRef(null);
-  useFrame(() => {
-    if (!box.current || reducedMotion()) return;
-    const r = box.current.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = (innerHeight - r.top) / (innerHeight + r.height);
-    line.current.style.setProperty("--sx", `${(-p * 45).toFixed(2)}%`);
-  });
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      const distance = () => Math.max(0, line.current.scrollWidth - box.current.clientWidth);
+      gsap.fromTo(line.current, { x: () => box.current.clientWidth * 0.35 }, {
+        x: () => -distance(), ease: "none",
+        scrollTrigger: {
+          trigger: box.current, start: "center center", end: () => `+=${distance()}`,
+          pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+        },
+      });
+    });
+    return () => mm.revert();
+  }, { scope: box });
   return (
     <div className="strip" ref={box} aria-hidden="true">
-      <p className="strip__line" ref={line}>{`${text} ▪ `.repeat(2)}</p>
+      <p className="strip__line" ref={line}>{`${text} ▪ ${text}`}</p>
     </div>
   );
 }

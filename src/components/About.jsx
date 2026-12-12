@@ -1,16 +1,37 @@
+import { useRef } from "react";
 import Section from "./Section.jsx";
-import { Arrow, Label, Roll } from "./ui.jsx";
+import { gsap, MOTION, SplitText, useGSAP } from "../anim.js";
+import { Arrow, Label, Roll, useMagnet } from "./ui.jsx";
 import { profile, about, facts, skills, process } from "../data.js";
 
 export default function About() {
+  const root = useRef(null);
+  const pill = useRef(null);
+  useMagnet(pill);
+  useGSAP(() => {
+    const nums = gsap.utils.toArray(".cell__num", root.current).map((n) => SplitText.create(n, { type: "chars", mask: "chars" }));
+    const mm = gsap.matchMedia();
+    mm.add(MOTION, () => {
+      // The figures roll up out of their cells, one cell after another.
+      nums.forEach((sp, i) => gsap.from(sp.chars, {
+        yPercent: 110, duration: 1.2, stagger: 0.06, delay: i * 0.08,
+        scrollTrigger: { trigger: ".cells--facts", start: "top 80%", once: true },
+      }));
+      gsap.from(".how li", { y: 50, autoAlpha: 0, duration: 1, stagger: 0.12, scrollTrigger: { trigger: ".how", start: "top 85%", once: true } });
+      gsap.from(".skills div", { x: -30, autoAlpha: 0, duration: 0.9, stagger: 0.08, scrollTrigger: { trigger: ".skills", start: "top 85%", once: true } });
+      gsap.from(".about__text > *", { y: 30, autoAlpha: 0, duration: 1, stagger: 0.1, scrollTrigger: { trigger: ".about__text", start: "top 80%", once: true } });
+    });
+    return () => { mm.revert(); nums.forEach((sp) => sp.revert()); };
+  }, { scope: root });
+
   return (
-    <Section id="about" title="More about me" className="about">
+    <Section id="about" ref={root} title="More about me" className="about">
       <div className="about__grid">
         <Label>About</Label>
         <div className="about__text">
           <p className="about__intro">{about.intro}</p>
           {about.paragraphs.map((t) => <p key={t}>{t}</p>)}
-          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="pill"><Roll text="Download resume" /><Arrow /></a>
+          <a href={profile.resume} download="Sachin_M_Resume.pdf" className="pill" ref={pill}><Roll text="Download resume" /><Arrow /></a>
         </div>
       </div>
 
