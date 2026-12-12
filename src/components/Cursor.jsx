@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { FINE, gsap, MOTION } from "../anim.js";
 import { ArrowUpRight } from "./ui.jsx";
 
-// A small accent dot that trails the pointer. Over a project card it grows into a "view" button.
+// A small accent dot that trails the pointer. Over a project or lab card it grows into a "view" button;
+// over an outline button it blends into the fill.
 // Mouse and trackpad only; the system cursor stays as it is.
 export default function Cursor() {
   const ref = useRef(null);
@@ -16,6 +17,7 @@ export default function Cursor() {
       if (!shown) { gsap.set(el, { x: e.clientX, y: e.clientY }); gsap.to(el, { autoAlpha: 1, duration: 0.2 }); shown = true; }
       x(e.clientX); y(e.clientY);
       el.classList.toggle("is-view", !!e.target.closest?.("[data-cursor='view']"));
+      el.classList.toggle("is-blend", !!e.target.closest?.(".btn-o"));
     };
     const leave = () => { gsap.to(el, { autoAlpha: 0, duration: 0.2 }); shown = false; };
     addEventListener("pointermove", move, { passive: true });

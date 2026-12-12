@@ -71,7 +71,7 @@ export default function Nav() {
               <li key={l.to}><Link to={l.to} aria-current={current(l.to) ? "page" : undefined}><RollText text={l.label} /></Link></li>
             ))}
           </ul>
-          <Link to="/#contact" className="nav__cta"><RollText text="Contact" /></Link>
+          <Link to="/#contact" className="nav__cta">Contact</Link>
         </div>
         <button type="button" className="nav__badge" ref={badge} inert={!small} onClick={open} aria-label="Open menu. Available for work">
           <img src={profile.photo} alt="" width="40" height="40" />

@@ -18,7 +18,7 @@ export default function LabTeaser() {
         <ul className="posts">
           {LAB_CARDS.map((c, i) => (
             <li key={c.tab} data-appear>
-              <Link to={`/lab#${c.tab}`} className="post">
+              <Link to={`/lab#${c.tab}`} className="post" data-cursor="view">
                 <span className={`post__cover post__cover--${i}`} aria-hidden="true"><span>{c.cover}</span></span>
                 <span className="post__meta"><Tag>{c.tag}</Tag><span>Interactive</span></span>
                 <span className="post__title">{c.title}</span>
