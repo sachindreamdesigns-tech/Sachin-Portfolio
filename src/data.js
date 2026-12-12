@@ -226,3 +226,43 @@ export const education = [
 ];
 
 export const certifications = ["GAMP 5", "Computer System Validation", "ALCOA+ data integrity", "Quality risk management (ICH Q9, Q12)"];
+
+// ---------- HOME PAGE SECTIONS ----------
+export const intro = {
+  first: "Product",
+  second: "designer",
+  line: "I'm a Bengaluru-based product designer and frontend developer",
+  available: "Available for work",
+};
+
+// "What I can do for you": each item opens to show what it covers.
+export const services = [
+  { title: "Product design", items: ["User flows and information architecture", "Interface design for web and mobile", "Interaction design and prototyping", "Accessible, regulated interfaces (GAMP 5, ALCOA+)"] },
+  { title: "UX research", items: ["Usability testing", "Contextual inquiry", "Heuristic evaluation", "Design thinking workshops"] },
+  { title: "Frontend development", items: ["React and JavaScript", "HTML, CSS and Tailwind CSS", "API integration", "Shipping the design system in code"] },
+  { title: "Design systems", items: ["Atomic design", "Style guides and design specs", "Design tokens shared with code", "Leading and reviewing a design team"] },
+];
+
+// Real results from the case studies; shown in place of client quotes.
+export const results = [
+  { slug: "finance", value: 35, suffix: "%", prefix: "+", label: "Task completion", line: "Money transfer platform, fintech client in Dubai" },
+  { slug: "real-estate", value: 40, suffix: "%", prefix: "+", label: "Engagement", line: "Property snagging tool, real estate client in Australia" },
+];
+
+export const faq = [
+  { q: "What do you do?", a: "I design digital products end to end, from research and user flows to the interface and design system, and then I build the frontend in React so it ships the way it was designed." },
+  { q: "How do you work?", a: "Research first: interviews, usability tests and heuristic reviews before any screen is drawn. Then flows, interfaces and a design system, and finally the React that ships it." },
+  { q: "Do you write code as well?", a: "Yes. Over the last year I've built the frontends of my own designs in React, HTML and CSS, including internal tools at Strides Pharma." },
+  { q: "Which industries have you worked in?", a: "Pharma, fintech, healthcare, real estate, sports, gaming and enterprise software, at Cognizant, Geekyants and now Strides Pharma." },
+  { q: "Where are you based?", a: "Bengaluru, India. I'm open to roles in the UAE, the Netherlands and Luxembourg, or remote." },
+  { q: "How do we get started?", a: "Send a message with the form below or email me. Tell me about the role or project and when you'd like to start, and I'll reply within a day." },
+];
+
+// "My tech stack" on the about page.
+export const stack = [
+  { name: "Figma", body: "Interfaces, prototypes and the design systems behind them." },
+  { name: "React", body: "Building the frontends of my own designs." },
+  { name: "Framer", body: "Interactive sites and prototypes." },
+  { name: "Claude", body: "An AI assistant for code and writing." },
+  { name: "Spline", body: "3D elements for product and marketing screens." },
+];
