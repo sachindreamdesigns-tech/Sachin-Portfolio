@@ -12,7 +12,7 @@ The layout, type and motion are modelled on a portfolio template the owner chose
 - Accent #5e67e6: numbers, open accordion rows, tags, outline buttons, the "Hi" badge and the footer.
 
 ## Layout
-A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, contact, socials), featured work (folder cards, below), clients and results, FAQ, from the lab, let's work together (photo and form), accent footer. Cards and images have a 20px radius; buttons and fields are pills.
+A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, contact, socials), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. Cards and images have a 20px radius; buttons and fields are pills.
 
 ## Motion
 GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced motion.
@@ -27,6 +27,9 @@ GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced moti
 - Stats and results count up from zero once, when they come into view. The numbers are real.
 - Sections rise and fade in as they arrive (`data-appear`, opacity only so they stay focusable).
 - Accordion rows open with a height transition; the open row turns accent and its chevron flips.
+- How a project runs: a dashed wavy line through five stops, filled in accent up to the "Me" dot. Drag the dot along the line (it snaps to the nearest stop), click a stop, or use the arrow keys; the panel below swaps with a short rise and fade. Modelled on a third template the owner chose (the process section of tidy-nectarine).
+- Kind words: quote pins shaped like comment bubbles over a tilted wall of project screens; one card open at a time, the first open to start. Shows only when `kindWords` in `src/data.js` has real quotes; until then the FAQ sits in its place.
+- Toolbox: skills as bubbles on an accent band. They fall in when the band comes into view, bump and roll, and can be picked up and thrown (own small physics loop in `Toolbox.jsx`; sleeps when settled or off screen). Reduced motion lays them out already settled and still.
 - Cursor: a small accent dot trails the pointer, grows into a "view" button over project and lab cards, and blends (colour-burn) over outline buttons (mouse only).
 
 ## Content rules
