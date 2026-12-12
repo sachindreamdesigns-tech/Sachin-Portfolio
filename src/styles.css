@@ -567,11 +567,7 @@ a.foot__v:hover { text-decoration: underline; }
 
 /* ---------- Kind words: quotes pinned on a wall of screens ---------- */
 .words { position: relative; min-height: min(92svh, 860px); overflow: hidden; color: #fff; background: #1c1c22; }
-.words__collage {
-  position: absolute; inset: -6%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
-  gap: 12px; rotate: -4deg;
-}
-.words__collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.words__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
 .words__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 20 26 / 0.35), rgb(20 20 26 / 0.8)); }
 .words__pins { position: absolute; inset: 0; z-index: 2; }
 .pin {
@@ -600,7 +596,7 @@ a.foot__v:hover { text-decoration: underline; }
 @media (max-width: 700px) {
   /* Phones: heading on top, pins in the middle band, the open card in its own space below. */
   .words { min-height: 900px; }
-  .words__collage { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .words__photo { object-position: 32% 50%; }
   .words__head { inset: var(--s-7) 0 auto; }
   .words__pins { inset: 250px 0 420px; }
   .note, .note--left { left: var(--s-4); right: var(--s-4); top: calc(100% + var(--s-4)); width: auto; border-radius: 16px; transform-origin: top center; }
@@ -632,3 +628,28 @@ a.foot__v:hover { text-decoration: underline; }
   .bub { cursor: default; }
 }
 .note__tag { margin-bottom: var(--s-3); font: 600 var(--step--1)/1.35 var(--font); color: var(--accent); }
+
+/* ---------- What I can do (home): open rows written in as you scroll ---------- */
+.services--list.block { padding-block: var(--s-8); }
+.svcs { margin-top: var(--s-6); max-width: 560px; }
+.svc {
+  position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: var(--s-3);
+  padding-block: var(--s-4) var(--s-5);
+}
+.svc__n { grid-row: 1; padding-top: 0.55em; font: 600 var(--step--1)/1 var(--font); color: var(--muted); transition: color 300ms var(--ease-out); }
+.svc.is-on .svc__n { color: var(--accent); }
+.svc__t {
+  grid-column: 2; font: 700 clamp(2rem, 3.2vw, 2.75rem)/1.1 var(--display); text-transform: uppercase;
+  background: linear-gradient(90deg, var(--text) 50%, color-mix(in srgb, var(--text) 22%, transparent) 50%) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: translate 350ms var(--ease-out);
+}
+.svc:hover .svc__t { translate: 6px 0; }
+.svc__items { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+.svc__items li {
+  padding: 5px 12px; border: var(--hair); border-radius: 99px; font-size: var(--step--1); color: var(--muted);
+  transition: border-color 250ms var(--ease-out), color 250ms var(--ease-out);
+}
+.svc:hover .svc__items li { border-color: var(--accent); color: var(--text); }
+.svc__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--border); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .svc__t { transition: none; } }

@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { kindWords } from "../data.js";
 
-// The backdrop: a wall of screens from the projects.
-const COLLAGE = ["finance-1", "football-2", "real-estate-1", "care-1", "hotel-1", "gaming-1"];
-
-// Quotes pinned on the work like review comments. One card is open at a time; the first
+// Quotes pinned on a photo of me at the office, like review comments. One card is open at a time; the first
 // starts open. Each pin sits at x/y percent of the picture, and its card opens on the side
 // with more room.
 export default function Words() {
@@ -12,9 +9,7 @@ export default function Words() {
   return (
     <section id="words" className="block" aria-labelledby="words-title">
       <div className="words">
-        <div className="words__collage" aria-hidden="true">
-          {COLLAGE.map((n) => <img key={n} src={`/work/${n}.webp`} alt="" loading="lazy" />)}
-        </div>
+        <img className="words__photo" src="/about/team.webp" width="1600" height="900" alt="" loading="lazy" />
         <span className="words__veil" aria-hidden="true" />
 
         <ul className="words__pins">
@@ -42,7 +37,7 @@ export default function Words() {
 
         <header className="words__head">
           <div className="wrap">
-            <p className="words__kick" data-appear><i aria-hidden="true" /> Kind words, pinned on the work</p>
+            <p className="words__kick" data-appear><i aria-hidden="true" /> Kind words, pinned up at the office</p>
             <h2 id="words-title" className="words__h2" data-appear>From the people I've designed with</h2>
           </div>
         </header>
