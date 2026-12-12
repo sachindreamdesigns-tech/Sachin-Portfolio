@@ -294,8 +294,33 @@ export const toolbox = [
 ];
 
 // ---------- KIND WORDS (home page) ----------
-// Real quotes only. While this list is empty the FAQ shows in its place.
-// Add one object per quote, for example:
-// { initials: "AB", name: "Full Name", role: "Their role, Company", quote: "What they said.", x: 34, y: 30 }
-// x and y place the pin on the picture, in % from the left and top.
-export const kindWords = [];
+// Real quotes from real people, lightly edited for spelling and grammar only. The `tag` line is
+// the site's own voice, shown above the quote and never inside the quotation marks.
+// x/y place the pin on the picture, in percent.
+export const kindWords = [
+  {
+    initials: "NR", name: "Nikhil Revankar", role: "Product Owner, Cognizant", x: 10, y: 20,
+    tag: "On time and the clients smiled. Write that down.",
+    quote: "Design and development were done in such good time, and the clients were really happy, both with the design and with how well Sachin led the team.",
+  },
+  {
+    initials: "SR", name: "Shridhar Ramanna", role: "Design Director, Geekyants", x: 46, y: 30,
+    tag: "Hand him the hard one.",
+    quote: "The designs on projects Sachin handled were always on top. Clients were really satisfied, and they kept mentioning that he's a hard worker and always up for a challenge.",
+  },
+  {
+    initials: "AV", name: "Arjun V", role: "Design Lead, Geekyants", x: 88, y: 18,
+    tag: "From the start, from the middle, or not even his job. Same answer.",
+    quote: "Sachin has always been there when the team needed him. Whether a project had to be picked up from the start or from the middle, or we needed a graphic designer, he was the go-to person. I trust him to figure it out and deliver the best in the given timeline.",
+  },
+  {
+    initials: "AD", name: "Amitava Debnath", role: "Data Architect, Strides", x: 74, y: 60,
+    tag: "Designs it. Then builds it. Saves a handoff.",
+    quote: "Sachin has helped the team with the design and the frontend development of the project, and it has had a very good impact on the use cases we work on here at Strides.",
+  },
+  {
+    initials: "DR", name: "Debojyoti Roy", role: "Project Manager, Strides", x: 92, y: 68,
+    tag: "One contact. Every answer.",
+    quote: "Sachin knows the use case end to end. Across multiple use cases he was my single point of contact: how the project is going, where data is missing, and how soon he can build what he designed. An all-rounder we can rely on.",
+  },
+];
