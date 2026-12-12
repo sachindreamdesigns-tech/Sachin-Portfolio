@@ -39,10 +39,16 @@ Sections are colour blocks in a deliberate rhythm: ink hero, paper work, cobalt 
 Spacing 4–128 px (`--s-1` … `--s-10`). Radius 3 px everywhere. One shadow (`--lift`) for things that sit on the page like paper: prints, screenshots, the photo, the contact card. Nothing else casts a shadow.
 
 ## Motion
-Durations 120 ms (press) to 260 ms (hover, toggles, tabs), 420–520 ms for moves across the page; `--ease-out` for entrances, `--ease-in` for exits. Movement uses transform and opacity, with two clip-path reveals (X-ray lens, theme switch).
+Durations 120 ms (press) to 260 ms (hover, toggles, tabs), 420–520 ms for moves across the page; `--ease-out` for entrances, `--ease-in` for exits. Movement uses transform and opacity, with two clip-path reveals (X-ray lens, theme switch) and one variable-font axis (the weight of the letters in the name).
 
-- **First visit (once per session):** the name rises out of its baseline, the intro lines lift in, the prints are dealt onto the pile, and the drawing plots itself and gets a red-pencil "Me".
+- **Page load:** the letters of the name rise out of their baseline one after another, the intro lifts in and the prints are dealt onto the pile. On the first visit of a session the drawing then plots itself and gets a red-pencil "Me".
+- **The name and the pile follow the pointer:** each letter thins as the pointer passes over it (Archivo's weight axis, 850 to 230), and the pile leans towards the pointer in 3D. Mouse only, eased every frame, stops when settled.
+- **Scrolling away from the hero:** the name sinks back into its baseline and the pile fans apart.
 - **The pile:** click or press Enter to deal the next print; hover fans it out slightly.
+- **The work deck:** on screens at least 861 × 700 px, the four featured projects are prints in the four colour fields. They stick under the nav and pile up as you scroll, each one shrinking and darkening as the next slides over it (Work.jsx sets `--p`).
+- **Reveals (`data-reveal`, motion.jsx):** headings rise word by word out of their baseline, results get a highlighter swiped on, revision triangles are stamped on, the figures in About rise one after another, case-study rules are drawn before their text, and ಕನಸು rises out of the footer. They only hide content under `.js-motion`, which is set only when motion is allowed. Whole blocks never fade up.
+- **X-ray:** the first time it is in view the lens sweeps across the card once, to show it can be moved. Any input stops it.
+- **Reading progress:** a marigold line along the top of the nav.
 - **Shared-element transitions:** a project screenshot on the home page grows into the case study's hero image (View Transitions API), and the "Next project" image does the same.
 - **Theme switch:** the new theme develops outwards from the toggle.
 - **Scroll:** featured screenshots drift 3% inside their frames as they pass (CSS scroll-driven animation, linear because it maps to scroll position). No scroll-triggered entrances.

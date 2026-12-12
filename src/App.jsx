@@ -4,6 +4,7 @@ import Nav from "./components/Nav.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import { profile } from "./data.js";
+import { useReveal } from "./motion.jsx";
 
 // Old links keep working and land on the matching section of the home page.
 const redirects = {
@@ -14,6 +15,8 @@ const redirects = {
 export default function App() {
   const path = usePath().replace(/\/+$/, "") || "/";
   const target = redirects[path] || (path.startsWith("/work/") ? path.replace("/work/", "/projects/") : path.startsWith("/builder") ? "/" : null);
+
+  useReveal(path);
 
   useEffect(() => {
     if (!target) return;
@@ -30,7 +33,7 @@ export default function App() {
       </main>
       <footer className="foot field-ink">
         <div className="wrap foot__inner">
-          <p className="foot__word" lang="kn" aria-hidden="true">ಕನಸು</p>
+          <p className="foot__word" lang="kn" aria-hidden="true" data-reveal><span>ಕನಸು</span></p>
           <p className="foot__line">Kanasu means dream. Designed and built in Bengaluru with React and plain CSS.</p>
           <ul className="foot__links">
             <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>

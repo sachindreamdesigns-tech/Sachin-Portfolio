@@ -6,6 +6,7 @@ import { Link, usePath } from "../router.jsx";
 import { SECTIONS } from "./Section.jsx";
 import Logo from "./Logo.jsx";
 import { useIndicator } from "./useIndicator.js";
+import { useFrame } from "../motion.jsx";
 
 
 function useTheme() {
@@ -36,6 +37,13 @@ export default function Nav() {
   const [theme, toggleTheme] = useTheme();
   const list = useRef(null);
   useIndicator(list, "a[aria-current]", active);
+  const bar = useRef(null);
+
+  // A marigold line under the nav shows how far down the page you are.
+  useFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.current?.style.setProperty("--read", max > 0 ? (scrollY / max).toFixed(4) : 0);
+  });
 
   useEffect(() => {
     setActive("");
@@ -55,7 +63,7 @@ export default function Nav() {
   }, [menu]);
 
   return (
-    <header className="nav field-ink">
+    <header className="nav field-ink" ref={bar}>
       <div className="wrap nav__inner">
         <Link to="/" className="nav__home" onClick={() => setMenu(false)}>
           <Logo />

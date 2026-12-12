@@ -14,9 +14,9 @@ export default function About() {
         </div>
       </div>
 
-      <dl className="facts">
-        {facts.map((f) => (
-          <div key={f.label}><dt>{f.label}</dt><dd className="num">{f.value}</dd></div>
+      <dl className="facts" data-reveal>
+        {facts.map((f, i) => (
+          <div key={f.label} style={{ "--i": i }}><dt>{f.label}</dt><dd className="num">{f.value}</dd></div>
         ))}
       </dl>
 

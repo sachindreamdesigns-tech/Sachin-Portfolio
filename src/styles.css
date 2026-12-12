@@ -125,6 +125,10 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--marigold);
+  transform-origin: left; transform: scaleX(var(--read, 0));
+}
 .nav__inner { display: flex; align-items: center; gap: var(--s-5); height: var(--nav-h); }
 .nav__home { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 750; font-stretch: 112%; text-decoration: none; margin-right: auto; }
 .logo { width: 26px; height: 26px; }
@@ -168,7 +172,8 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
   display: block; overflow: hidden; padding-bottom: 0.05em; margin: var(--s-3) 0 0 -0.04em;
   white-space: nowrap; font-size: 18.7cqi; font-stretch: 125%; font-weight: 850; letter-spacing: -0.045em; line-height: 0.86;
 }
-.hero__name > span { display: block; }
+.hero__letters { display: block; transform: translateY(calc(var(--hp, 0) * 24%)); }
+.hero__letters > span { display: inline-block; }
 .hero__body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(var(--s-6), 5vw, var(--s-9)); margin-top: clamp(var(--s-5), 3cqi, var(--s-7)); align-items: start; }
 .hero__line { font-size: var(--step-3); font-weight: 700; line-height: 1.08; max-width: 13em; }
 .hero__sub { margin-top: var(--s-4); font-size: var(--step-1); line-height: 1.45; color: var(--muted); max-width: 30rem; }
@@ -178,14 +183,21 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 
 /* The pile of prints. Depth (--d) sets the offset; each print keeps its own tilt (--t);
    hovering fans the pile out a little (--fan) to show it can be dealt. */
-.stack { position: relative; z-index: 1; display: grid; gap: var(--s-4); margin-top: calc(-1 * min(2.5cqi, 36px)); }
-.stack__pile { --fan: 1; position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: none; cursor: pointer; }
+.stack {
+  position: relative; z-index: 1; display: grid; gap: var(--s-4); margin-top: calc(-1 * min(2.5cqi, 36px));
+  perspective: 1400px; transform: translateY(calc(var(--hp, 0) * -70px));
+}
+.stack__pile {
+  --fan: 1; position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
 .stack__pile:hover, .stack__pile:focus-visible { --fan: 1.6; }
 .stack__pile:focus-visible { outline-offset: 18px; }
 .print {
   position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto;
   padding: 10px 10px 0; border-radius: var(--radius); box-shadow: var(--lift); text-align: left;
-  transform: translate(calc(var(--d) * -10px * var(--fan)), calc(var(--d) * -7px * var(--fan))) rotate(calc(var(--t) * min(var(--d), 1) * var(--fan)));
+  --f: calc(var(--fan) + var(--hp, 0) * 2.4);
+  transform: translate(calc(var(--d) * -10px * var(--f)), calc(var(--d) * -7px * var(--f))) rotate(calc(var(--t) * min(var(--d), 1) * var(--f)));
   transition: transform 450ms var(--ease-out);
 }
 .print img { width: 100%; height: 100%; object-fit: cover; background: var(--surface); }
@@ -208,13 +220,15 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 .plot__note { fill: var(--mark); stroke: none; font: 650 30px var(--font); font-stretch: 75%; }
 
 /* First visit only: one sequence. The name rises, the prints are dealt, the top one plots itself. */
-.is-plotting .hero__name > span { animation: rise 800ms var(--ease-out) both; }
-.is-plotting .hero__intro > * { animation: lift 600ms var(--ease-out) backwards; }
-.is-plotting .hero__intro > :nth-child(1) { animation-delay: 250ms; }
-.is-plotting .hero__intro > :nth-child(2) { animation-delay: 320ms; }
-.is-plotting .hero__intro > :nth-child(3) { animation-delay: 390ms; }
-.is-plotting .hero__intro > :nth-child(4) { animation-delay: 460ms; }
-.is-plotting .print { animation: deal 650ms var(--ease-out) backwards; animation-delay: calc(300ms + (5 - var(--d)) * 80ms); }
+/* Each page load: the letters rise one after another, the intro lifts, the prints are dealt. */
+.is-entering .hero__letters > span { animation: letter 900ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards; animation-delay: calc(var(--i) * 55ms); }
+.is-entering .hero__strip { animation: appear 500ms var(--ease-out) 300ms backwards; }
+.is-entering .hero__intro > * { animation: lift 600ms var(--ease-out) backwards; }
+.is-entering .hero__intro > :nth-child(1) { animation-delay: 420ms; }
+.is-entering .hero__intro > :nth-child(2) { animation-delay: 490ms; }
+.is-entering .hero__intro > :nth-child(3) { animation-delay: 560ms; }
+.is-entering .hero__intro > :nth-child(4) { animation-delay: 630ms; }
+.is-entering .print { animation: deal 700ms var(--ease-out) backwards; animation-delay: calc(350ms + (5 - var(--d)) * 90ms); }
 .is-plotting .plot :is(path, polyline, circle, rect):not(.plot__dash):not(.plot__dim path) {
   stroke-dasharray: 1; stroke-dashoffset: 1;
   animation: plot 900ms var(--ease-out) calc(var(--i) * 50ms + 950ms) forwards;
@@ -222,11 +236,11 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 .is-plotting .plot__mark path { animation-duration: 500ms; }
 .is-plotting .plot :is(.plot__dash, .plot__dim) { opacity: 0; animation: appear 400ms var(--ease-out) calc(var(--i) * 50ms + 1200ms) forwards; }
 .is-plotting .plot__note { opacity: 0; animation: appear 250ms var(--ease-out) 3.3s forwards; }
-@keyframes rise { from { transform: translateY(102%); } }
+@keyframes letter { from { transform: translateY(105%) rotate(9deg); } }
 @keyframes lift { from { opacity: 0; transform: translateY(14px); } }
 @keyframes deal { from { opacity: 0; transform: translate(40%, 30%) rotate(18deg); } }
 @keyframes plot { to { stroke-dashoffset: 0; } }
-@keyframes appear { to { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 900px) {
   .hero__body { grid-template-columns: 1fr; gap: 0; }
@@ -238,19 +252,25 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 @media (max-width: 480px) { .hero__facts { grid-template-columns: 1fr; } }
 
 /* ---------- Work ---------- */
-.feats { display: grid; gap: clamp(var(--s-8), 9vw, var(--s-10)); }
-.feat { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(var(--s-5), 4vw, var(--s-8)); align-items: center; }
+.feats { display: grid; gap: clamp(var(--s-6), 6vw, var(--s-8)); }
+.feat {
+  position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(var(--s-5), 4vw, var(--s-8)); align-items: center;
+  padding: clamp(var(--s-4), 3.5vw, var(--s-8)); border-radius: var(--radius); box-shadow: var(--lift);
+}
+.feat.field-paper { outline: 1px solid var(--line); outline-offset: -1px; }
+.field-marigold { --hl: var(--ink-text); --on-hl: var(--marigold); }
 .feat--flip .feat__shot { order: 2; }
 .feat__shot { display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--surface); box-shadow: var(--lift); }
 .feat__shot img { width: 100%; height: 100%; object-fit: cover; scale: 1.07; transition: scale 700ms var(--ease-out); }
 .feat:hover .feat__shot img { scale: 1.12; }
 .feat__title { margin-top: var(--s-2); font-size: var(--step-4); font-stretch: 112%; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
 .feat__title a { text-decoration: none; }
-.feat__title a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.feat__title a:hover .split__w > span { text-decoration: underline; text-decoration-thickness: 3px; }
 /* Results are marked with a highlighter, the way a checker marks a drawing. */
 .feat__result { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin-top: var(--s-5); font-weight: 600; }
+/* The highlight is a pseudo-element so it can be swiped on, left to right. */
 .feat__result b, .case__result dd {
-  padding: 0.04em 0.14em 0; background: var(--marigold); color: var(--ink-text);
+  position: relative; isolation: isolate; padding: 0.04em 0.14em 0; color: var(--on-hl, var(--ink-text));
   font-size: var(--step-5); font-stretch: 125%; font-weight: 850; letter-spacing: -0.03em; line-height: 0.95;
 }
 .feat__sum { margin-top: var(--s-5); max-width: 32rem; }
@@ -259,6 +279,25 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 @media (max-width: 860px) {
   .feat { grid-template-columns: 1fr; }
   .feat--flip .feat__shot { order: 0; }
+}
+.feat__result b::before, .case__result dd::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hl, var(--marigold)); transform-origin: left;
+  transition: transform 600ms var(--ease-out) 450ms;
+}
+.js-motion [data-reveal]:not(.is-in) :is(.feat__result b, dd)::before { transform: scaleX(0); }
+.js-motion .case__result[data-reveal]:not(.is-in) dd::before { transform: scaleX(0); }
+
+/* On a wide, tall enough screen the featured projects stick and pile up like the prints in the hero.
+   --p (from Work.jsx) is how far the next one covers this one. */
+@media (min-width: 861px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .feat {
+    position: sticky; top: calc(var(--nav-h) + var(--s-5) + var(--k) * 14px);
+    transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * 0.06));
+  }
+  .feat::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: oklch(0.12 0.04 268); opacity: calc(var(--p, 0) * 0.5);
+  }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -271,8 +310,9 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 .more__title { margin-top: clamp(var(--s-8), 9vw, var(--s-10)); padding-top: var(--s-3); border-top: var(--rule); font-size: var(--step-2); font-stretch: 112%; font-weight: 750; }
 .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s-7) var(--s-5); margin-top: var(--s-6); }
 .card { position: relative; display: grid; align-content: start; gap: var(--s-1); }
-.card__shot { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface); margin-bottom: var(--s-3); transition: transform 300ms var(--ease-out); }
-.card:hover .card__shot { transform: translateY(-4px); }
+.card__shot { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface); margin-bottom: var(--s-3); transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.card__shot { transform-origin: 30% 100%; }
+.card:hover .card__shot { transform: translateY(-6px) rotate(-1.5deg); box-shadow: var(--lift); }
 .card__nda { display: grid; place-items: center; background: var(--ink) repeating-linear-gradient(135deg, transparent 0 11px, oklch(1 0 0 / 0.09) 11px 12px); }
 .card__nda span { padding: var(--s-1) var(--s-3); background: var(--marigold); color: var(--ink-text); font-weight: 700; font-size: var(--step--1); }
 .card__title { font-size: var(--step-1); font-weight: 700; }
@@ -342,6 +382,7 @@ dt, figcaption, .section__note, .hero__strip, .feat__meta, .card__meta, .exp__da
 }
 
 .xr__frame:hover .xr__lens, .xr__frame:focus-visible .xr__lens { scale: 1.06; }
+.xr__frame.is-demo { transition: --x 900ms cubic-bezier(0.65, 0, 0.35, 1), --y 900ms cubic-bezier(0.65, 0, 0.35, 1); }
 
 
 /* ---------- Experience ---------- */
@@ -513,7 +554,7 @@ textarea { resize: vertical; }
 /* ---------- Footer ---------- */
 .foot { border-top: 1px solid var(--line); }
 .foot__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4) var(--s-6); align-items: end; padding-block: clamp(var(--s-8), 8vw, var(--s-9)) var(--s-6); }
-.foot__word { grid-column: 1 / -1; font-family: "Noto Serif Kannada", serif; font-weight: 600; font-size: clamp(4.5rem, 16vw, 12rem); line-height: 1.1; color: var(--marigold); }
+.foot__word { overflow: clip; grid-column: 1 / -1; font-family: "Noto Serif Kannada", serif; font-weight: 600; font-size: clamp(4.5rem, 16vw, 12rem); line-height: 1.1; color: var(--marigold); }
 .foot__line { color: var(--muted); max-width: 34rem; }
 .foot__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-weight: 600; }
 .foot__links a { display: inline-block; padding-block: var(--s-2); }
@@ -535,7 +576,8 @@ textarea { resize: vertical; }
 .case__hero img { width: 100%; border-radius: var(--radius); box-shadow: var(--lift); background: var(--surface); }
 .case__nda { margin-top: var(--s-8); padding: var(--s-6); max-width: 46rem; background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--line) 9px 10px); border: var(--rule); }
 .case__notes { display: grid; gap: clamp(var(--s-6), 5vw, var(--s-8)); margin-block: clamp(var(--s-8), 9vw, var(--s-10)); }
-.case__note { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-4) var(--s-6); padding-top: var(--s-4); border-top: var(--rule); }
+.case__note { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-4) var(--s-6); padding-top: var(--s-4); }
+.case__note::before { content: ""; position: absolute; inset: 0 0 auto; border-top: var(--rule); transform-origin: left; transition: transform 700ms var(--ease-out); }
 .case__note h2 { font-size: var(--step-2); font-stretch: 112%; font-weight: 800; }
 .case__note p { font-size: var(--step-1); line-height: 1.55; max-width: 40rem; }
 .case__view { margin-bottom: clamp(var(--s-8), 8vw, var(--s-9)); display: grid; gap: var(--s-2); }
@@ -552,6 +594,36 @@ textarea { resize: vertical; }
   .case__next-link { grid-template-columns: 1fr; }
   .case__next-link img, .case__next-nda { grid-column: 1; grid-row: auto; }
 }
+
+/* ---------- Scroll reveals ----------
+   Only under .js-motion (set by useReveal when motion is allowed), so without JS or with reduced motion
+   everything is simply there. Type rises out of its baseline, as the name does; nothing fades up as a block. */
+.split__w { display: inline-block; overflow: clip; overflow-clip-margin: 0.06em; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.split__w > span { display: inline-block; }
+.js-motion [data-reveal] .split__w > span { transition: transform 900ms cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i) * 60ms); }
+.js-motion [data-reveal]:not(.is-in) .split__w > span { transform: translateY(115%) rotate(6deg); }
+.js-motion .section__head[data-reveal] .section__note { transition: opacity 600ms var(--ease-out) 450ms, transform 600ms var(--ease-out) 450ms; }
+.js-motion .section__head[data-reveal]:not(.is-in) .section__note { opacity: 0; transform: translateY(10px); }
+
+/* Revision triangles are stamped on. */
+.js-motion .exp__row[data-reveal]:not(.is-in) .exp__rev { opacity: 0; transform: scale(2) rotate(-16deg); }
+.js-motion .exp__row[data-reveal].is-in:not(:hover) .exp__rev {
+  transition: transform 460ms cubic-bezier(0.3, 1.6, 0.5, 1) 200ms, opacity 120ms linear 200ms, background-color 200ms var(--ease-out);
+}
+
+/* The figures rise in one after another. */
+.js-motion .facts[data-reveal] div { transition: transform 700ms var(--ease-out) calc(var(--i) * 80ms), opacity 400ms var(--ease-out) calc(var(--i) * 80ms); }
+.js-motion .facts[data-reveal]:not(.is-in) div { opacity: 0; transform: translateY(28px); }
+
+/* Case study notes: the rule is drawn first, then the text appears. */
+.js-motion .case__note[data-reveal] > * { transition: opacity 500ms var(--ease-out) 250ms; }
+.js-motion .case__note[data-reveal]:not(.is-in)::before { transform: scaleX(0); }
+.js-motion .case__note[data-reveal]:not(.is-in) > * { opacity: 0; }
+
+/* ಕನಸು rises out of the footer. */
+.foot__word > span { display: inline-block; }
+.js-motion .foot__word[data-reveal] > span { transition: transform 1100ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+.js-motion .foot__word[data-reveal]:not(.is-in) > span { transform: translateY(100%); }
 
 /* ---------- Micro-interactions shared across sections ---------- */
 /* One sliding underline per list (nav index, lab tabs); see useIndicator.js. */
@@ -617,4 +689,6 @@ textarea { resize: vertical; }
   [class*="field-"] { background: #fff; color: #000; }
   .nav, .skip, .hero__actions, .stack, #lab, .contact__card, .foot__links { display: none !important; }
   .section { break-inside: avoid-page; }
+  .split__w > span, .facts div, .exp__rev, .foot__word > span, .case__note > * { transform: none !important; opacity: 1 !important; }
+  :is(.feat__result b, dd, .case__note)::before { transform: none !important; }
 }

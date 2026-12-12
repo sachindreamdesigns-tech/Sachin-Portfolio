@@ -1,4 +1,5 @@
 import Section from "./Section.jsx";
+import { Split } from "../motion.jsx";
 import { experience, education, certifications } from "../data.js";
 
 // Roles are marked like revisions on an engineering drawing: A is where it started.
@@ -9,10 +10,10 @@ export default function Experience() {
     <Section id="experience" note="Newest first. Each letter is a revision mark, as on an engineering drawing: A is where it started, with circuits.">
       <ol className="exp">
         {experience.map((x, i) => (
-          <li key={x.company} className="exp__row">
+          <li key={x.company} className="exp__row" data-reveal>
             <p className="exp__rev" aria-label={`Revision ${rev(i)}`}>{rev(i)}</p>
             <div className="exp__head">
-              <h3 className="exp__co">{x.company}</h3>
+              <h3 className="exp__co"><Split text={x.company} /></h3>
               <p className="exp__role">{x.role}</p>
               <p className="exp__date num">{x.period}</p>
             </div>

@@ -1,6 +1,7 @@
 import { Link } from "../router.jsx";
 import { usePageTitle } from "./Home.jsx";
 import { projects } from "../data.js";
+import { Split } from "../motion.jsx";
 
 // Shares its view-transition name with the same screenshot on the home page, so it grows into place.
 const shotName = (slug) => ({ viewTransitionName: `shot-${slug}` });
@@ -37,13 +38,13 @@ export default function ProjectDetail({ slug }) {
         <div className="wrap">
           <Link to="/#work" className="case__back">Back to all work</Link>
           <p className="case__meta">{p.sector}, {p.year}</p>
-          <h1 className="case__title">{p.title}</h1>
+          <h1 className="case__title" data-reveal><Split text={p.title} /></h1>
           <p className="case__lead">{p.summary}</p>
           <dl className="case__facts">
             <div><dt>Client</dt><dd>{p.client}</dd></div>
             <div><dt>My part</dt><dd>{p.role}</dd></div>
             <div><dt>Year</dt><dd className="num">{p.year}</dd></div>
-            {r && <div className="case__result"><dt>{r.label}</dt><dd className="num">{r.value}</dd></div>}
+            {r && <div className="case__result" data-reveal><dt>{r.label}</dt><dd className="num">{r.value}</dd></div>}
           </dl>
         </div>
       </header>
@@ -59,7 +60,7 @@ export default function ProjectDetail({ slug }) {
 
         <div className="case__notes">
           {p.sections.map((s) => (
-            <section key={s.heading} className="case__note">
+            <section key={s.heading} className="case__note" data-reveal>
               <h2>{s.heading}</h2>
               <p>{s.body}</p>
             </section>

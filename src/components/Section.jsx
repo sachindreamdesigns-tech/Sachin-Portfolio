@@ -1,3 +1,5 @@
+import { Split } from "../motion.jsx";
+
 // The home page's sections, in order. The nav is built from this list.
 export const SECTIONS = [
   { id: "work", title: "Work" },
@@ -13,8 +15,8 @@ export default function Section({ id, field = "paper", title, note, className = 
   return (
     <section id={id} className={`section field-${field} ${className}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <header className="section__head">
-          <h2 id={`${id}-title`} className="section__title">{title ?? SECTIONS.find((s) => s.id === id).title}</h2>
+        <header className="section__head" data-reveal>
+          <h2 id={`${id}-title`} className="section__title"><Split text={title ?? SECTIONS.find((s) => s.id === id).title} /></h2>
           {note && <p className="section__note">{note}</p>}
         </header>
         {children}

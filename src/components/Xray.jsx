@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { reducedMotion } from "../motion.jsx";
 
 // Detail A: a product screen as it looks in the design file. Wherever the lens goes,
 // you see the React that ships it. The lens follows the pointer, or the arrow keys.
@@ -40,12 +41,37 @@ export default function Xray() {
 
   useEffect(() => { place(pos.current); }, []);
 
+  // The first time it scrolls into view, the lens sweeps across the card once, to show it can be moved.
+  // Any pointer or key input stops the sweep.
+  const timers = useRef([]);
+  const stopDemo = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    box.current?.classList.remove("is-demo");
+  };
+  useEffect(() => {
+    const el = box.current;
+    if (reducedMotion() || !("IntersectionObserver" in window)) return;
+    const path = [[0.72, 0.28], [0.62, 0.78], [0.3, 0.5]];
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      el.classList.add("is-demo");
+      path.forEach((pt, i) => timers.current.push(setTimeout(() => place({ x: pt[0], y: pt[1] }), 300 + i * 950)));
+      timers.current.push(setTimeout(stopDemo, 300 + path.length * 950));
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => { io.disconnect(); stopDemo(); };
+  }, []);
+
   const onPointer = (e) => {
+    if (timers.current.length) stopDemo();
     const b = box.current.getBoundingClientRect();
     place({ x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height });
   };
 
   const onKey = (e) => {
+    if (timers.current.length) stopDemo();
     const step = e.shiftKey ? 0.15 : 0.05;
     const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (!d) return;
