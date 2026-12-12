@@ -31,7 +31,8 @@ export default function Words() {
                   <span className="sr-only">Quote from {w.name}</span>
                 </button>
                 <figure id={`word-${i}`} className={`note ${w.x > 55 ? "note--left" : ""} ${on ? "is-on" : ""}`} style={pos} inert={!on}>
-                  <blockquote><p>{w.quote}</p></blockquote>
+                  {w.tag && <p className="note__tag">{w.tag}</p>}
+                  <blockquote><p>“{w.quote}”</p></blockquote>
                   <figcaption><b>{w.name}</b><span>{w.role}</span></figcaption>
                 </figure>
               </li>
