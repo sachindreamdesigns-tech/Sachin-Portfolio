@@ -3,6 +3,10 @@ import Stage from "../components/Stage.jsx";
 import Featured from "../components/Featured.jsx";
 import Results from "../components/Results.jsx";
 import Faq from "../components/Faq.jsx";
+import Process from "../components/Process.jsx";
+import Words from "../components/Words.jsx";
+import Toolbox from "../components/Toolbox.jsx";
+import { kindWords } from "../data.js";
 import LabTeaser from "../components/LabTeaser.jsx";
 import Contact from "../components/Contact.jsx";
 
@@ -19,7 +23,9 @@ export default function Home() {
       <Stage />
       <Featured />
       <Results />
-      <Faq />
+      <Process />
+      {kindWords.length ? <Words /> : <Faq />}
+      <Toolbox />
       <LabTeaser />
       <Contact />
     </>
