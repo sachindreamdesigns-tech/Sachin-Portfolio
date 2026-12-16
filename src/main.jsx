@@ -1,8 +1,8 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
-import "@fontsource-variable/antonio/wght.css";
-import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/host-grotesk/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 // Used only by the featured work section on the home page.
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource/instrument-serif/400-italic.css";

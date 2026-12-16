@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/antonio": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
-    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
     "@fontsource/dm-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@gsap/react": "^2.1.2",

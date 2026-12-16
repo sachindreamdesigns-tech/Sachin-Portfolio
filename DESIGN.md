@@ -3,8 +3,10 @@
 The layout, type and motion are modelled on a portfolio template the owner chose; the content is all Sachin's own. No template code, images or text are used.
 
 ## Type
-- Display: Antonio (variable), bold, uppercase. Page titles 120px, section titles 60px, list and accordion rows 26–32px.
-- Text: Inter (variable), light (300), 18px for lead paragraphs, 14–16px elsewhere.
+Modelled on the type of arvonix.framer.website, chosen by the owner.
+- Display and text: Host Grotesk (variable). Headings 500, uppercase, -0.05em, line-height 0.95–1: page titles 120px, section titles 60px; the hero words 600 at up to 80px so "DESIGNER" fits beside the card. Uppercase rows (accordion, career rows, buttons) 500 at -0.02em. Body 400 at -0.01em, 18px for lead paragraphs, 14–16px elsewhere.
+- Labels: Geist Mono (variable) 500, 12px, uppercase, +0.04em: nav, contact pill, tags, stat and contact labels, dates, service numbers, process stops, footer labels.
+- The featured work band keeps its own type (see Motion).
 
 ## Colour
 - Light: white page, #f4f4f4 cards and fields, #303030 text.
