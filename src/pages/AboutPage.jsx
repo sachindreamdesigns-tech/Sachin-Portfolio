@@ -1,4 +1,5 @@
 import { about, certifications, education, experience, process, profile, projects, stack } from "../data.js";
+import { aboutPortrait } from "../portraits.js";
 import { usePageTitle } from "./Home.jsx";
 import { Socials } from "../components/Footer.jsx";
 import Services from "../components/Services.jsx";
@@ -31,7 +32,7 @@ export default function AboutPage() {
           {about.paragraphs.map((t) => <p className="lead" key={t.slice(0, 20)} data-appear>{t}</p>)}
           <div data-appear><Socials /></div>
         </div>
-        <img className="about-hero__img" src={profile.photo} width="800" height="1067" alt="Sachin M outdoors in Bengaluru, in aviator sunglasses, looking off to the side." data-appear />
+        <img className="about-hero__img" src={aboutPortrait.src} width={aboutPortrait.w} height={aboutPortrait.h} alt={aboutPortrait.alt} data-appear />
       </section>
 
       <Services id="what-i-do" variant="accordion" />

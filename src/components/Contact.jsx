@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { profile, services } from "../data.js";
+import { contactPortrait } from "../portraits.js";
 import { HiBubble } from "./ui.jsx";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,7 +57,7 @@ export default function Contact() {
     <section id="contact" className="block contact" aria-labelledby="contact-title">
       <div className="wrap contact__grid">
         <figure className="contact__photo" data-appear>
-          <img src={profile.photo} width="800" height="1067" alt="Sachin M outdoors in Bengaluru, in aviator sunglasses." loading="lazy" />
+          <img src={contactPortrait.src} width={contactPortrait.w} height={contactPortrait.h} alt={contactPortrait.alt} loading="lazy" />
           <HiBubble />
         </figure>
         <div>

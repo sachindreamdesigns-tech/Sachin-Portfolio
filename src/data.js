@@ -15,6 +15,14 @@ export const profile = {
   photo: "/about/sachin.webp",
 };
 
+// The large photo spots (hero card, About page, contact) each take a different one of these per visit.
+export const portraits = [
+  { src: "/about/sachin.webp", w: 800, h: 1067, alt: "Sachin M outdoors in Bengaluru, in aviator sunglasses, looking off to the side." },
+  { src: "/about/sachin-sea.webp", w: 800, h: 991, alt: "Sachin M in a black shirt and white sunglasses, standing on a cliff above the sea." },
+  { src: "/about/sachin-cafe.webp", w: 800, h: 1067, alt: "Sachin M sitting in a blue armchair in a café, chin on his hand, looking to the side." },
+  { src: "/about/sachin-night.webp", w: 800, h: 1230, alt: "Sachin M on a rooftop at night, in a white T-shirt, with lit office towers behind him." },
+];
+
 export const hero = {
   headline: "I design products and ship them in React.",
   sub: "Five years designing regulated pharma, fintech and enterprise software, from user research to production code.",

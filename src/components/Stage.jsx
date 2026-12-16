@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "../router.jsx";
 import { about, experience, facts, intro, profile } from "../data.js";
 import { gsap, MOTION, useGSAP } from "../anim.js";
+import { heroPortrait } from "../portraits.js";
 import { Count, HiBubble } from "./ui.jsx";
 import { Socials } from "./Footer.jsx";
 import Services from "./Services.jsx";
@@ -58,7 +59,7 @@ export default function Stage() {
         <div className="flip">
           <div className="flip__intro">
             <div className="flip__inner">
-              <img className="flip__face" src={profile.photo} alt="" width="800" height="1067" fetchPriority="high" />
+              <img className="flip__face" src={heroPortrait.src} alt="" width={heroPortrait.w} height={heroPortrait.h} fetchPriority="high" />
               <img className="flip__face flip__face--back" src={back.src} alt="" width={back.w} height={back.h} />
             </div>
           </div>
