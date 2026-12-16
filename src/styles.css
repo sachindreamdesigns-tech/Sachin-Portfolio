@@ -387,7 +387,7 @@ a.foot__v:hover { text-decoration: underline; }
 
 .tools { margin-top: var(--s-6); }
 .tools li { display: grid; grid-template-columns: 44px 1fr; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
-.tools__ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface); font: 700 1.3rem/1 var(--display); color: var(--accent); }
+.tools__ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface); color: var(--text); }
 .tools b { display: block; }
 .tools small { display: block; color: var(--muted); font-size: var(--step--1); }
 
@@ -516,7 +516,6 @@ a.foot__v:hover { text-decoration: underline; }
   transition: transform 300ms var(--ease-out);
 }
 .fw__arrow { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--badge-ink); color: var(--badge); transition: transform 450ms var(--ease-io); }
-.fw__arrow path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fw__btn:hover { transform: translateY(-2px); }
 .fw__btn:hover .fw__arrow { transform: rotate(45deg); }
 .fw__btn:active { transform: scale(0.97); }

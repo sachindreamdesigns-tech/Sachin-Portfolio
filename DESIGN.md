@@ -14,6 +14,9 @@ The layout, type and motion are modelled on a portfolio template the owner chose
 ## Layout
 A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, where I've worked, contact, socials; sized to its content), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. About page: heading and intro on the left, the section's list on the right (`.side`); home keeps the right-hand column free for the card (`.half`). Cards and images have a 20px radius; buttons and fields are pills. The hero card, the About page photo and the contact photo each take a different portrait from `portraits` in `src/data.js`, shuffled per visit (`src/portraits.js`); the nav avatar keeps `profile.photo`.
 
+## Icons
+Phosphor, regular weight (`react-icons/pi`), for every interface and social icon; bold only for the ↗ arrows on the cursor and project cards, which sit on small filled circles. Tool logos on the About page are Simple Icons (`react-icons/si`) in the text colour; Spline has no Simple Icons mark, so it uses Phosphor's cube. The "Hi" badge hand is Font Awesome's open hand (`react-icons/fa6`), because Phosphor's hands hide the thumb and show four digits. No hand-drawn icon SVGs.
+
 ## Motion
 GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced motion.
 - Load: the photo card swings up flat, the words either side fade in, the "Hi" badge pops.

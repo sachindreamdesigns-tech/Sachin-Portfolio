@@ -1,12 +1,12 @@
 import { profile } from "../data.js";
-import { Behance, GitHub, LinkedIn } from "./ui.jsx";
+import { PiBehanceLogo, PiGithubLogo, PiLinkedinLogo } from "react-icons/pi";
 
 export function Socials({ className = "" }) {
   return (
     <ul className={`socials ${className}`}>
-      <li><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedIn /></a></li>
-      <li><a href={profile.behance} target="_blank" rel="noreferrer" aria-label="Behance"><Behance /></a></li>
-      <li><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHub /></a></li>
+      <li><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><PiLinkedinLogo size={24} aria-hidden="true" /></a></li>
+      <li><a href={profile.behance} target="_blank" rel="noreferrer" aria-label="Behance"><PiBehanceLogo size={24} aria-hidden="true" /></a></li>
+      <li><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><PiGithubLogo size={24} aria-hidden="true" /></a></li>
     </ul>
   );
 }

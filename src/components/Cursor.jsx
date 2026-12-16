@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { FINE, gsap, MOTION } from "../anim.js";
-import { ArrowUpRight } from "./ui.jsx";
+import { PiArrowUpRightBold } from "react-icons/pi";
 
 // A small accent dot that trails the pointer. Over a project or lab card it grows into a "view" button;
 // over an outline button it blends into the fill.
@@ -24,5 +24,5 @@ export default function Cursor() {
     document.documentElement.addEventListener("pointerleave", leave);
     return () => { removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", leave); };
   }, []);
-  return <div className="cursor" ref={ref} aria-hidden="true"><ArrowUpRight size={26} /></div>;
+  return <div className="cursor" ref={ref} aria-hidden="true"><PiArrowUpRightBold size={24} /></div>;
 }

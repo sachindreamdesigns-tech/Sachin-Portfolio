@@ -1,4 +1,6 @@
 import { about, certifications, education, experience, process, profile, projects, stack } from "../data.js";
+import { PiCube } from "react-icons/pi";
+import { SiClaude, SiFigma, SiFramer, SiReact } from "react-icons/si";
 import { aboutPortrait } from "../portraits.js";
 import { usePageTitle } from "./Home.jsx";
 import { Socials } from "../components/Footer.jsx";
@@ -6,6 +8,9 @@ import Services from "../components/Services.jsx";
 import Contact from "../components/Contact.jsx";
 
 const desk = projects.find((p) => p.slug === "care").images[0];
+
+// Simple Icons has no Spline mark, so it gets a plain cube.
+const LOGOS = { Figma: SiFigma, React: SiReact, Framer: SiFramer, Claude: SiClaude, Spline: PiCube };
 
 function Rows({ items }) {
   return (
@@ -60,12 +65,15 @@ export default function AboutPage() {
           <h2 id="stack-title" className="h2" data-appear>My tech stack</h2>
           <p className="lead" data-appear>The tools I reach for every week, from the first frame to the shipped component.</p>
           <ul className="tools">
-            {stack.map((t) => (
-              <li key={t.name} data-appear>
-                <span className="tools__ic" aria-hidden="true">{t.name[0]}</span>
-                <span><b>{t.name}</b><small>{t.body}</small></span>
-              </li>
-            ))}
+            {stack.map((t) => {
+              const Logo = LOGOS[t.name];
+              return (
+                <li key={t.name} data-appear>
+                  <span className="tools__ic" aria-hidden="true"><Logo size={22} /></span>
+                  <span><b>{t.name}</b><small>{t.body}</small></span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

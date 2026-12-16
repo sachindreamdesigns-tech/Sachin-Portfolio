@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "../router.jsx";
 import { projects } from "../data.js";
 import { gsap, MOTION, useGSAP } from "../anim.js";
+import { PiArrowUpRightBold } from "react-icons/pi";
 import { Tag } from "./ui.jsx";
 
 const find = (slug) => projects.find((p) => p.slug === slug);
@@ -99,7 +100,7 @@ export default function Featured() {
                     <p className="fw__tags">{[p.sector, p.client, p.result].filter(Boolean).join(" · ")}</p>
                     <Link to={`/projects/${slug}`} className="fw__btn" data-cursor="view">
                       View case study
-                      <span className="fw__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                      <span className="fw__arrow" aria-hidden="true"><PiArrowUpRightBold size={18} /></span>
                     </Link>
                   </div>
                 </div>
