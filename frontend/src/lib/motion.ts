@@ -14,11 +14,11 @@ export const FINE = "(hover: hover) and (pointer: fine)";
 
 // Anything marked data-appear rises and fades in as it scrolls into view, in batches,
 // so items that arrive together stagger. Re-run per page.
-export function useAppear(key) {
+export function useAppear(key: string) {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
-      const els = gsap.utils.toArray("[data-appear]");
+      const els = gsap.utils.toArray<HTMLElement>("[data-appear]");
       // Opacity only (not visibility), so content that hasn't appeared yet can still take keyboard focus.
       gsap.set(els, { opacity: 0, y: 40 });
       ScrollTrigger.batch(els, {
@@ -27,8 +27,8 @@ export function useAppear(key) {
         onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, overwrite: true }),
       });
       // Tabbing into something before it has scrolled in shows it at once.
-      const onFocus = (e) => {
-        const el = e.target.closest?.("[data-appear]");
+      const onFocus = (e: FocusEvent) => {
+        const el = e.target instanceof Element ? e.target.closest("[data-appear]") : null;
         if (el) gsap.to(el, { opacity: 1, y: 0, duration: 0.3, overwrite: true });
       };
       document.addEventListener("focusin", onFocus);
@@ -36,9 +36,13 @@ export function useAppear(key) {
     });
     // Late layout changes (fonts, images) move the trigger points.
     const refresh = () => ScrollTrigger.refresh();
-    document.fonts?.ready.then(refresh);
+    document.fonts.ready.then(refresh);
     window.addEventListener("load", refresh);
     const t = setTimeout(refresh, 600);
-    return () => { mm.revert(); window.removeEventListener("load", refresh); clearTimeout(t); };
+    return () => {
+      mm.revert();
+      window.removeEventListener("load", refresh);
+      clearTimeout(t);
+    };
   }, [key]);
 }

@@ -1,16 +1,16 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 
-// Moves one underline to whichever item in `ref` matches `selector`, so a change of
-// section or tab slides from the old item to the new one. The bar is drawn in CSS from
-// --ind-x (left offset) and --ind-s (width / 100), animating transform only.
-// When the bar was hidden, it appears in place instead of sliding in from the left edge.
-export function useIndicator(ref, selector, key) {
+// Moves one underline to whichever item in `ref` matches `selector`, so a change of tab slides
+// from the old item to the new one. The bar is drawn from --ind-x (left offset) and --ind-s
+// (width / 100), animating transform only. When the bar was hidden, it appears in place instead
+// of sliding in from the left edge.
+export function useIndicator(ref: RefObject<HTMLElement | null>, selector: string, key: unknown) {
   useLayoutEffect(() => {
     const box = ref.current;
     if (!box) return;
     let raf = 0;
     const place = () => {
-      const el = box.querySelector(selector);
+      const el = box.querySelector<HTMLElement>(selector);
       const wasHidden = box.style.getPropertyValue("--ind-o") !== "1";
       if (!el || !el.offsetWidth) {
         box.style.setProperty("--ind-o", "0");
@@ -28,6 +28,9 @@ export function useIndicator(ref, selector, key) {
     place();
     const ro = new ResizeObserver(place);
     ro.observe(box);
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [ref, selector, key]);
 }
