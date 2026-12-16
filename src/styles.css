@@ -218,6 +218,28 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .aboutme .socials { margin-top: var(--s-6); }
 .aboutme .btn-o { margin-top: var(--s-6); }
 
+/* About sizes to its content; the card is centred on the last screen of the stage either way. */
+.stage .aboutme { min-height: 0; }
+/* The card sits 31% of the column right of centre (Stage.jsx), so its left edge is at 81% minus half its width. */
+.aboutme__grid {
+  display: grid; grid-template-columns: minmax(0, 470px) 200px; column-gap: var(--s-7); justify-content: start;
+  max-width: calc(81% - var(--cw) / 2 - var(--s-6));
+}
+.aboutme__grid > * { grid-column: 1; }
+.aboutme__grid > .ladder { grid-column: 2; grid-row: 2 / span 5; align-self: start; margin-top: var(--s-3); }
+.ladder__label { font-size: var(--step--1); color: var(--muted); }
+.ladder ol { margin-top: var(--s-3); border-left: var(--hair); }
+.ladder li { position: relative; display: grid; gap: 2px; padding: 0 0 var(--s-5) var(--s-5); }
+.ladder li:last-child { padding-bottom: 0; }
+.ladder li::before {
+  content: ""; position: absolute; left: -4px; top: 0.45em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border);
+}
+.ladder li:first-child::before { background: var(--accent); border-color: var(--accent); }
+.ladder__when { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ladder li:first-child .ladder__when { color: var(--accent); }
+.ladder li span:last-child { font-size: var(--step--1); }
+
 @media (max-width: 999px) {
   .stage__track { position: relative; inset: auto; }
   .stage__pin { position: relative; height: auto; padding-top: 120px; }
@@ -229,6 +251,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero__line { justify-self: center; width: auto; text-align: center; }
   .stage .block { min-height: 0; padding-block: var(--block) 0; }
   .half > * { max-width: 40rem; }
+  .aboutme__grid { grid-template-columns: minmax(0, 40rem); max-width: none; }
+  .aboutme__grid > .ladder { grid-column: 1; grid-row: auto; margin-top: var(--s-7); }
 }
 
 /* ---------- Accordion ---------- */

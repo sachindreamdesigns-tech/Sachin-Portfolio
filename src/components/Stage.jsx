@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "../router.jsx";
-import { about, facts, intro, profile } from "../data.js";
+import { about, experience, facts, intro, profile } from "../data.js";
 import { gsap, MOTION, useGSAP } from "../anim.js";
 import { Count, HiBubble } from "./ui.jsx";
 import { Socials } from "./Footer.jsx";
@@ -84,7 +84,7 @@ export default function Stage() {
       <Services />
 
       <section id="about-me" className="block aboutme" aria-labelledby="about-me-title">
-        <div className="wrap half">
+        <div className="wrap"><div className="aboutme__grid">
           <h2 id="about-me-title" className="h2" data-appear>About me</h2>
           <p className="lead" data-appear>{about.intro.split(". ").slice(0, 2).join(". ")}.</p>
           <dl className="stats" data-appear>
@@ -99,13 +99,25 @@ export default function Stage() {
               );
             })}
           </dl>
+          <div className="ladder" data-appear>
+            <p className="ladder__label">Where I've worked</p>
+            <ol>
+              {experience.map((e) => (
+                <li key={e.company}>
+                  <span className="ladder__when">{e.period}</span>
+                  <b>{e.company}</b>
+                  <span>{e.role}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <dl className="reach" data-appear>
             <div><dt>Email :</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
             <div><dt>Based in :</dt><dd>{profile.location}</dd></div>
           </dl>
           <div data-appear><Socials /></div>
           <div data-appear><Link to="/about" className="btn-o">My story</Link></div>
-        </div>
+        </div></div>
       </section>
     </div>
   );
