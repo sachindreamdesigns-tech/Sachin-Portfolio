@@ -14,29 +14,38 @@ npm run dev        # http://localhost:5173
 To check a production build:
 
 ```bash
-npm run build
-npm run preview    # serves dist/ at http://localhost:4173
+npm run build      # writes frontend/dist
+npm run preview    # serves it at http://localhost:4173
+```
+
+Before pushing:
+
+```bash
+npm run typecheck  # strict TypeScript, frontend and backend
+npm run lint       # ESLint, including a 400-line limit per file
 ```
 
 ## Where things live
 
+The repo has three parts. `shared/` holds the Zod schemas both sides use, so the form, the API and the GitHub data are checked against the same shapes.
+
 | Path | What it holds |
 | --- | --- |
-| `src/data.js` | All the copy: profile, projects, experience, services, FAQ, tech stack. Edit text here. |
-| `src/components/` | One file per section (Stage: hero, services and about me around the flip card; Featured; Results; Faq; LabTeaser; Contact) plus Nav, Footer, Cursor, ThemeToggle, ui.jsx (RollText, Count, Accordion, HiBubble, icons), the Lab page and the X-ray. |
-| `src/lab/` | The four working demos on the Lab page, and `lab.css` for their styles. |
-| `src/pages/` | Home, About (`/about`), Projects (`/projects`) and the case study page (`/projects/:slug`). The Lab is at `/lab`. |
-| `src/router.jsx` | A small router built on the History API, with view transitions where the browser supports them. |
-| `src/styles.css` | Every style, with design tokens (light and dark) at the top. |
-| `src/anim.js` | GSAP setup and `useAppear`, the scroll-in reveal for anything marked `data-appear`. |
-| `public/work/` | Project screens as WebP, 1600 px wide. |
-| `public/fonts/` | Self-hosted Archivo and B612 Mono. |
-| `api/contact.js` | Vercel function that sends the contact form through Resend. |
+| `frontend/src/content/` | All the copy: profile and portraits, projects, career, home sections. Edit text here. |
+| `frontend/src/routes/` | TanStack Router file routes: Home, `/about`, `/projects`, `/projects/$slug`, `/lab`. Old URLs (`/work`, `/contact`, `/experience`) redirect in `__root.tsx`. |
+| `frontend/src/features/` | One folder per page or section: home, about, projects, contact, services, lab. |
+| `frontend/src/components/` | Pieces used across pages (Nav, Footer, Cursor, ThemeToggle, headings, tags), and `ui/` for the shadcn-style primitives built on Radix. |
+| `frontend/src/lib/` | `cn`, shared class strings, GSAP setup and `useAppear` (the scroll-in reveal for anything marked `data-appear`). |
+| `frontend/src/index.css` | Tailwind setup and every design token, light and dark. The only CSS file. |
+| `frontend/public/` | Project screens (`work/`, WebP, 1600 px wide), photos, the CV and the favicon. |
+| `backend/` | The contact handler and the Resend call. |
+| `api/contact.ts` | The Vercel function; it re-exports `backend/contact.ts`. |
+| `shared/schemas/` | Zod schemas for the contact request and response, and the GitHub repos list. |
 
 ## Add a project
 
-1. Export the screens at 1600 px wide as WebP into `public/work/`.
-2. Add an entry to `projects` in `src/data.js`, using `img(name, width, height, alt)` for each image. Write real alt text.
+1. Export the screens at 1600 px wide as WebP into `frontend/public/work/`.
+2. Add an entry to `projects` in `frontend/src/content/projects.ts`, using `img(name, width, height, alt)` for each image. Write real alt text.
 3. Add `featured: true` to show it as one of the four tiles under Selected work; the others appear when "View all projects" is opened. The case page is built automatically.
 
 ## Contact form
@@ -48,4 +57,4 @@ The form posts to `/api/contact`, which only runs on Vercel (or under `vercel de
 
 ## Deploy
 
-Push to the branch Vercel watches. `vercel.json` rewrites every route to `index.html` so case study URLs work on refresh.
+Push to the branch Vercel watches. `vercel.json` runs `npm run build`, serves `frontend/dist`, and rewrites every route to `index.html` so case study URLs work on refresh.

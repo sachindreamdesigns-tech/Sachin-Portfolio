@@ -14,13 +14,13 @@ Modelled on the type of arvonix.framer.website, chosen by the owner.
 - Accent #5e67e6: numbers, open accordion rows, tags, outline buttons, the "Hi" badge and the footer.
 
 ## Layout
-A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, where I've worked, contact, socials; sized to its content), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. About page: heading and intro on the left, the section's list on the right (`.side`); home keeps the right-hand column free for the card (`.half`). Cards and images have a 20px radius; buttons and fields are pills. The hero card, the About page photo and the contact photo each take a different portrait from `portraits` in `src/data.js`, shuffled per visit (`src/portraits.js`); the nav avatar keeps `profile.photo`.
+A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, where I've worked, contact, socials; sized to its content), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. About page: heading and intro on the left, the section's list on the right (`side` in `frontend/src/lib/classes.ts`); home keeps the right-hand column free for the card. Cards and images have a 20px radius; buttons and fields are pills. The hero card, the About page photo and the contact photo each take a different portrait from `portraits` in `frontend/src/content/profile.ts`, shuffled per visit (`frontend/src/content/portraits.ts`); the nav avatar keeps `profile.photo`.
 
 ## Icons
 Phosphor, regular weight (`react-icons/pi`), for every interface and social icon; bold only for the ↗ arrows on the cursor and project cards, which sit on small filled circles. Tool logos on the About page are Simple Icons (`react-icons/si`) in the text colour; Spline has no Simple Icons mark, so it uses Phosphor's cube. The "Hi" badge hand is Font Awesome's open hand (`react-icons/fa6`), because Phosphor's hands hide the thumb and show four digits. No hand-drawn icon SVGs.
 
 ## Motion
-GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced motion.
+GSAP and ScrollTrigger (`frontend/src/lib/motion.ts`); everything is skipped under reduced motion.
 - Load: the photo card swings up flat, the words either side fade in, the "Hi" badge pops.
 - The photo card stays on screen through the hero, "What I can do" and "About me": it slides right and turns over to a photo of my work-from-home desk (`public/about/desk.webp`), then turns back, tilted (scrubbed to scroll, wide screens only).
 - The "Hi" badge turns over to a waving hand and back, on a loop.
@@ -34,9 +34,14 @@ GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced moti
 - What I can do (home): all four services open, written in by scroll: each title fills from faint to full colour, its rule draws across, the skills slide in as chips, and the row in the reading line gets an accent number. The About page keeps the accordion.
 - Accordion rows open with a height transition; the open row turns accent and its chevron flips.
 - How a project runs: a dashed wavy line through five stops, filled in accent up to the "Me" dot. Drag the dot along the line (it snaps to the nearest stop), click a stop, or use the arrow keys; the panel below swaps with a short rise and fade. Modelled on a third template the owner chose (the process section of tidy-nectarine).
-- Kind words: quote pins shaped like comment bubbles over a photo of me at the office (`public/about/team.webp`), placed so no pin or card covers my face; one card open at a time, the first open to start. Shows only when `kindWords` in `src/data.js` has real quotes; until then the FAQ sits in its place.
-- Toolbox: skills as bubbles on an accent band. They fall in when the band comes into view, bump and roll, and can be picked up and thrown (own small physics loop in `Toolbox.jsx`; sleeps when settled or off screen). Reduced motion lays them out already settled and still.
+- Kind words: quote pins shaped like comment bubbles over a photo of me at the office (`public/about/team.webp`), placed so no pin or card covers my face; one card open at a time, the first open to start. Shows only when `kindWords` in `frontend/src/content/home.ts` has real quotes; until then the FAQ sits in its place.
+- Toolbox: skills as bubbles on an accent band. They fall in when the band comes into view, bump and roll, and can be picked up and thrown (own small physics loop in `frontend/src/features/home/toolbox-physics.ts`; sleeps when settled or off screen). Reduced motion lays them out already settled and still.
 - Cursor: a small accent dot trails the pointer, grows into a "view" button over project and lab cards, and blends (colour-burn) over outline buttons (mouse only).
+
+## Code
+- Tailwind only. Every token lives in `frontend/src/index.css`: `@theme static` for colours, fonts, sizes, radii, easing and spacing; `:root` and `[data-theme=dark]` for the light and dark roles (`bg`, `surface`, `text`, `muted`, `line`, `border`). It is the one CSS file; components use utility classes.
+- Breakpoints are max-width variants named after the width they stop at: `to-999:`, `to-899:` … `to-380:`.
+- Repeated class strings (`wrap`, `block`, `monoLabel`, `side`) sit in `frontend/src/lib/classes.ts`. Join classes with `cn`, which knows the custom theme keys, so a later class wins over an earlier one.
 
 ## Content rules
 No invented clients, quotes, numbers or logos. Where the template has client testimonials, the site shows real clients and measured results; where it has blog posts, it shows the lab demos. Education (Don Bosco, Designerrs) is listed under Education, never Experience. Testimonials are the person's own words, edited for spelling and grammar only; the playful line above each one is the site's voice and sits outside the quotation marks.
