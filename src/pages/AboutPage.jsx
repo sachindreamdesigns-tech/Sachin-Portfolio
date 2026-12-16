@@ -37,7 +37,7 @@ export default function AboutPage() {
       <Services id="what-i-do" variant="accordion" />
 
       <section className="block" aria-labelledby="journey-title">
-        <div className="wrap half">
+        <div className="wrap side">
           <h2 id="journey-title" className="h2" data-appear>My journey in design</h2>
           <p className="lead" data-appear>Five years across consultancy, agency and in-house teams, from leading designers at Cognizant to designing and building pharma tools at Strides.</p>
           <Rows items={experience.map((e) => ({ title: e.role, where: e.company, period: e.period }))} />
@@ -45,15 +45,17 @@ export default function AboutPage() {
       </section>
 
       <section className="block" aria-labelledby="edu-title">
-        <div className="wrap half">
+        <div className="wrap side">
           <h2 id="edu-title" className="h2" data-appear>Education</h2>
-          <Rows items={education.map((e) => ({ title: e.title, where: e.school, period: e.period }))} />
-          <p className="lead certs" data-appear><b>Certifications:</b> {certifications.join(", ")}.</p>
+          <div>
+            <Rows items={education.map((e) => ({ title: e.title, where: e.school, period: e.period }))} />
+            <p className="lead certs" data-appear><b>Certifications:</b> {certifications.join(", ")}.</p>
+          </div>
         </div>
       </section>
 
       <section className="block" aria-labelledby="stack-title">
-        <div className="wrap half">
+        <div className="wrap side">
           <h2 id="stack-title" className="h2" data-appear>My tech stack</h2>
           <p className="lead" data-appear>The tools I reach for every week, from the first frame to the shipped component.</p>
           <ul className="tools">

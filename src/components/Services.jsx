@@ -30,7 +30,7 @@ export default function Services({ id = "services", variant = "list" }) {
 
   return (
     <section id={id} className={`block services services--${variant}`} ref={root} aria-labelledby={`${id}-title`}>
-      <div className="wrap half">
+      <div className={`wrap ${variant === "list" ? "half" : "side"}`}>
         <h2 id={`${id}-title`} className="h2" data-appear>What I can do for you</h2>
         <p className="lead" data-appear>As a product designer who also writes the code, I take a product from research to the React that ships it.</p>
         {variant === "list" ? (

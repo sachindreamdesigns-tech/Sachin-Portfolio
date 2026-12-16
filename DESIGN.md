@@ -12,7 +12,7 @@ The layout, type and motion are modelled on a portfolio template the owner chose
 - Accent #5e67e6: numbers, open accordion rows, tags, outline buttons, the "Hi" badge and the footer.
 
 ## Layout
-A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, where I've worked, contact, socials; sized to its content), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. Cards and images have a 20px radius; buttons and fields are pills.
+A 1120px column. Home: hero (name, "Product" and "Designer" either side of the photo card), what I can do (accordion), about me (stats, where I've worked, contact, socials; sized to its content), featured work (folder cards, below), clients and results, how a project runs, FAQ (replaced by kind words once there are real quotes), toolbox, from the lab, let's work together (photo and form), accent footer. About page: heading and intro on the left, the section's list on the right (`.side`); home keeps the right-hand column free for the card (`.half`). Cards and images have a 20px radius; buttons and fields are pills.
 
 ## Motion
 GSAP and ScrollTrigger (`src/anim.js`); everything is skipped under reduced motion.
