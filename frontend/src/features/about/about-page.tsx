@@ -2,7 +2,7 @@ import { PiCube } from "react-icons/pi";
 import { SiClaude, SiFigma, SiFramer, SiReact } from "react-icons/si";
 import { H1, H2, Lead } from "@/components/heading";
 import { Socials } from "@/components/socials";
-import { certifications, education, experience, process, stack } from "@/content/career";
+import { certifications, education, process, stack } from "@/content/career";
 import { aboutPortrait } from "@/content/portraits";
 import { about, profile } from "@/content/profile";
 import { findProject } from "@/content/featured";
@@ -12,6 +12,7 @@ import { ServicesAccordion } from "@/features/services/services";
 import { cn } from "@/lib/cn";
 import { block, monoLabel, pageHead, side, sideBody, sideLead, sideTitle, wrap } from "@/lib/classes";
 import { usePageTitle } from "@/lib/use-page-title";
+import { Journey } from "./journey";
 
 const desk = findProject("care").images[0] as Image;
 
@@ -64,17 +65,7 @@ export function AboutPage() {
 
       <ServicesAccordion />
 
-      <section aria-labelledby="journey-title" className={block}>
-        <div className={cn(wrap, side)}>
-          <H2 id="journey-title" className={sideTitle} data-appear>
-            My journey in design
-          </H2>
-          <Lead className={sideLead} data-appear>
-            Five years across consultancy, agency and in-house teams, from leading designers at Cognizant to designing and building pharma tools at Strides.
-          </Lead>
-          <Rows className={sideBody} items={experience.map((e) => ({ title: e.role, where: e.company, period: e.period }))} />
-        </div>
-      </section>
+      <Journey />
 
       <section aria-labelledby="edu-title" className={block}>
         <div className={cn(wrap, side)}>
