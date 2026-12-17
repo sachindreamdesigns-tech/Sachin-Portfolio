@@ -1,0 +1,183 @@
+/* The only stylesheet: Tailwind, the design tokens (light and dark), base element rules,
+   keyframes and the page transition. Components are styled with utilities. See DESIGN.md. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Max-width breakpoints, inclusive like the media queries they replace. Widest first, so where
+   two match, the narrower one wins. */
+@custom-variant to-999 (@media (max-width: 999px));
+@custom-variant to-900 (@media (max-width: 900px));
+@custom-variant to-899 (@media (max-width: 899px));
+@custom-variant to-860 (@media (max-width: 860px));
+@custom-variant to-760 (@media (max-width: 760px));
+@custom-variant to-700 (@media (max-width: 700px));
+@custom-variant to-640 (@media (max-width: 640px));
+@custom-variant to-560 (@media (max-width: 560px));
+@custom-variant to-520 (@media (max-width: 520px));
+@custom-variant to-480 (@media (max-width: 480px));
+@custom-variant to-380 (@media (max-width: 380px));
+
+/* Static, because many utilities read these through var() (easing in transitions, the accent). */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-accent: #5e67e6;
+  --color-ink: #303030;
+  --color-live: #22c55e;
+  --color-photo: #111111;
+  --color-night: #1c1c22;
+  --color-lime-ink: #23280c;
+  /* The featured work deck. */
+  --color-fw-blue: #2b36f2;
+  --color-fw-ink: #0c0e2b;
+  --color-fw-lime: #d9f65b;
+  --color-fw-orange: #ff6b2c;
+  --color-fw-cream: #f6f0e4;
+  --color-fw-lilac: #a3a5cc;
+  --color-fw-mist: #d6d8ff;
+
+  --font-*: initial;
+  --font-sans: "Host Grotesk Variable", "Helvetica Neue", sans-serif;
+  --font-display: "Host Grotesk Variable", "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+  --font-brico: "Bricolage Grotesque Variable", "Host Grotesk Variable", "Helvetica Neue", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-dm: "DM Mono", "Geist Mono Variable", ui-monospace, Menlo, monospace;
+
+  /* Sizes only: line height stays inherited unless a leading-* class sets it. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 2rem;
+
+  --radius-*: initial;
+  --radius-ui: 12px;
+  --radius-card: 20px;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --spacing-section: clamp(96px, 11vw, 160px);
+  --spacing-nav: 88px;
+
+  --animate-*: initial;
+  --animate-ping: ping 1.8s var(--ease-out) infinite;
+  --animate-turn: turn 5s var(--ease-io) infinite;
+  --animate-wave: wave 5s ease-in-out infinite;
+  --animate-spin: spin 16s linear infinite;
+  --animate-proc-in: proc-in 420ms var(--ease-out) both;
+  --animate-appear: appear 220ms var(--ease-out);
+
+  @keyframes ping { from { transform: scale(0.4); opacity: 0.5; } to { transform: scale(1.4); opacity: 0; } }
+  @keyframes turn { 0%, 38% { transform: none; } 48%, 88% { transform: rotateY(180deg); } 98%, 100% { transform: rotateY(360deg); } }
+  @keyframes wave { 0%, 52% { rotate: 0deg; } 58% { rotate: 16deg; } 64% { rotate: -10deg; } 70% { rotate: 14deg; } 76%, 100% { rotate: 0deg; } }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes proc-in { from { opacity: 0.3; translate: 0 10px; } }
+  @keyframes appear { from { opacity: 0; } }
+}
+
+/* Role colours switch with the theme, so utilities read the variables directly. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-border: var(--border);
+  --color-mark: var(--mark);
+  --color-on-text: var(--on-text);
+  --color-nav: var(--nav-bg);
+}
+
+:root {
+  --nav-h: 88px;
+  --max: 1120px;
+  --cw: clamp(230px, 23.6vw, 340px); /* the hero photo card */
+
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --text: #303030;
+  --muted: #6f6f6f;
+  --line: rgb(48 48 48 / 0.14);
+  --border: rgb(48 48 48 / 0.3);
+  --mark: #c4352b;
+  --on-text: #ffffff;
+  --nav-bg: rgb(255 255 255 / 0.9);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #141414;
+  --surface: #1f1f1f;
+  --text: #ececec;
+  --muted: #a3a3a3;
+  --line: rgb(236 236 236 / 0.14);
+  --border: rgb(236 236 236 / 0.3);
+  --mark: #ff7a6e;
+  --on-text: #141414;
+  --nav-bg: rgb(32 32 32 / 0.9);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--nav-h);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem/1.5 var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 400ms var(--ease-out), color 400ms var(--ease-out);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  b,
+  strong {
+    font-weight: 600;
+  }
+  /* Preflight makes form controls inherit the body's tracking and greys out placeholders;
+     the site was designed with the browser defaults. */
+  button,
+  input,
+  select,
+  textarea {
+    letter-spacing: normal;
+  }
+  ::placeholder {
+    color: revert;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 220ms var(--ease-out) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 320ms var(--ease-out) 60ms both vt-in;
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
