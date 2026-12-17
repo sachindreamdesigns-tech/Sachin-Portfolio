@@ -5,7 +5,6 @@ import { H2, Lead } from "@/components/heading";
 import { HiBubble } from "@/components/hi-bubble";
 import { Socials } from "@/components/socials";
 import { Button } from "@/components/ui/button";
-import { experience } from "@/content/career";
 import { heroPortrait } from "@/content/portraits";
 import { about, facts, intro, profile } from "@/content/profile";
 import { ServicesList } from "@/features/services/services";
@@ -123,7 +122,7 @@ function AboutMe() {
     <section id="about-me" aria-labelledby="about-me-title" className="grid content-center py-24 to-999:pt-section to-999:pb-0">
       <div className={wrap}>
         {/* The card sits 31% of the column right of centre, so its left edge is at 81% minus half its width. */}
-        <div className="grid max-w-[calc(81%-var(--cw)/2-32px)] grid-cols-[minmax(0,470px)_200px] justify-start gap-x-12 to-999:max-w-none to-999:grid-cols-[minmax(0,40rem)]">
+        <div className="grid max-w-[calc(81%-var(--cw)/2-32px)] grid-cols-[minmax(0,470px)] justify-start to-999:max-w-none to-999:grid-cols-[minmax(0,40rem)]">
           <H2 id="about-me-title" className="col-[1]" data-appear>
             About me
           </H2>
@@ -142,21 +141,6 @@ function AboutMe() {
               );
             })}
           </dl>
-          <div className="col-[2] mt-3 self-start [grid-row:2/span_5] to-999:col-[1] to-999:mt-12 to-999:[grid-row:auto]" data-appear>
-            <p className={cn(monoLabel, "text-muted")}>Where I've worked</p>
-            <ol className="mt-3 border-l border-line">
-              {experience.map((e) => (
-                <li
-                  key={e.company}
-                  className="group relative grid gap-[2px] pb-6 pl-6 last:pb-0 before:absolute before:top-[0.45em] before:left-[-4px] before:size-[7px] before:rounded-full before:border before:border-border before:bg-bg first:before:border-accent first:before:bg-accent"
-                >
-                  <span className={cn(monoLabel, "text-muted tabular-nums group-first:text-accent")}>{e.period}</span>
-                  <b>{e.company}</b>
-                  <span className="text-sm">{e.role}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
           <dl className="col-[1] mt-8 flex flex-wrap gap-x-12 gap-y-4" data-appear>
             <div>
               <dt className={monoLabel}>Email :</dt>
